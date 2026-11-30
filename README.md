@@ -9,7 +9,7 @@ A custom Online Store 2.0 theme for **Noon Candles**. It runs on Shopify, so pro
 | Cherry Red | `#4B0B19` | Primary, text, buttons, footer |
 | Natural White | `#F0EDE6` | Page background |
 | Whipped Cream | `#F8EED5` | Soft panels, cart summary |
-| Matcha Green | `#BED698` | Accents, badges, highlights |
+| Matcha Green | `#829266` | Accents, badges, highlights |
 
 The colours can be edited in **Theme settings → Brand colours**.
 

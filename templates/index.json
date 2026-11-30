@@ -12,20 +12,20 @@
     "noon-hero": {
       "type": "noon-hero",
       "settings": {
-        "line_1": "DESSERT",
-        "line_2": "CANDLES",
-        "script_1": "hand-poured",
-        "script_2": "sweet",
-        "script_3": "& slow",
+        "line_1": "Dessert",
+        "line_2": "Candles",
+        "script_1": "",
+        "script_2": "",
+        "script_3": "",
         "tag_line_1": "Hand-poured dessert candles",
         "tag_line_2": "Coupes, bubble jars and strawberry candles",
         "tag_side": "N°01",
         "scroll_label": "",
         "marquee": "Noon — hand-poured — dessert candles — small batches — sweet enough to eat — please don’t — ",
-        "sky_top": "#E8D6D2",
-        "sky_mid": "#F6E9DC",
-        "dusk": "#5B1A2B",
-        "script_color": "#C2416B",
+        "sky_top": "#F0EDE6",
+        "sky_mid": "#F8EED5",
+        "dusk": "#4B0B19",
+        "script_color": "#829266",
         "fallback_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg"
       }
     },
@@ -444,10 +444,10 @@
         "button_label": "Shop Now",
         "button_link": "shopify://collections/all",
         "button_style": "solid",
-        "bg": "#2A0710",
+        "bg": "#4B0B19",
         "ink": "#F8EED5",
-        "button_bg": "#C97B84",
-        "button_ink": "#FFFFFF",
+        "button_bg": "#829266",
+        "button_ink": "#4B0B19",
         "image": "shopify://shop_images/noon-letterboard-coupes.jpg"
       },
       "disabled": true
@@ -495,16 +495,16 @@
         "photo_2": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
         "photo_3": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg",
         "photo_4": "shopify://shop_images/noon-strawberry-matcha-bubble-jar.jpg",
-        "dark": "#3A0812",
-        "pale": "#F1E2E1",
-        "light": "#FBF8F4"
+        "dark": "#4B0B19",
+        "pale": "#F8EED5",
+        "light": "#F0EDE6"
       }
     },
     "sky-hero": {
       "type": "sky-hero",
       "settings": {
-        "line_1": "NOON",
-        "line_2": "CANDLES",
+        "line_1": "Noon",
+        "line_2": "Candles",
         "side_left": "Hand-poured dessert candles",
         "side_right": "[count] candles in the shop",
         "side_right_empty": "Made in small batches",
@@ -523,21 +523,21 @@
       "type": "big-statement",
       "settings": {
         "heading": "Dessert candles, whipped, piped and finished by hand.",
-        "image": "shopify://shop_images/noon-berry-cup-logo.jpg",
+        "image": "shopify://shop_images/noon-berry-cup-cream.jpg",
         "text": "Each one starts as soft wax, piped like cream into glass. The strawberries, raspberries and mango cubes on top are <em>wax too.</em> Light it, gift it or set it on the table, but please don’t eat it.",
-        "bg": "#FFFFFF",
+        "bg": "#F0EDE6",
         "ink": "#4B0B19",
-        "mark": "#B5122F"
+        "mark": "#829266"
       }
     },
     "feature-coupes": {
       "type": "feature-panel",
       "settings": {
-        "image": "shopify://shop_images/noon-coupe-sky.jpg",
+        "image": "shopify://shop_images/noon-coupe-cream.jpg",
         "focus_x": 20,
         "side": "right",
         "shade": "none",
-        "shade_color": "#C3D1E2",
+        "shade_color": "#F8EED5",
         "ink": "#4B0B19",
         "label": "Strawberry and raspberry",
         "title": "Whipped\ncoupes",
@@ -556,8 +556,8 @@
         "focus_x": 60,
         "side": "left",
         "shade": "on",
-        "shade_color": "#2A0710",
-        "ink": "#FFFFFF",
+        "shade_color": "#4B0B19",
+        "ink": "#F8EED5",
         "label": "The whole range, set out together",
         "title": "Dessert\ntable",
         "text": "Coupes, bubble jars, floral tins, jelly moulds and wax flowers, for a dinner, a party or a gift.",
@@ -645,9 +645,9 @@
         "inline_image": "shopify://shop_images/noon-strawberries-and-cups.jpg",
         "after": "and tins, scoops and wax flowers",
         "text": "Every piece is wax. Each one is poured or piped by hand, cured, then finished with its own toppings.",
-        "bg": "#FFFFFF",
+        "bg": "#F0EDE6",
         "ink": "#4B0B19",
-        "foot": "#C97B84"
+        "foot": "#829266"
       }
     }
   },

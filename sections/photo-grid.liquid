@@ -15,7 +15,7 @@
       {%- if s.sky_image != blank -%}
         {{ s.sky_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1400, 2000', sizes: '100vw', alt: '' }}
       {%- else -%}
-        <img src="{{ 'noon-sky.webp' | asset_url }}" alt="" width="2000" height="1333" loading="lazy">
+        <img src="{{ 'noon-sky-green.webp' | asset_url }}" alt="" width="2000" height="1333" loading="lazy">
       {%- endif -%}
     </div>
     <span data-bubbles-slot hidden></span>
@@ -54,9 +54,9 @@
     { "type": "text", "id": "after", "label": "Headline after the photo", "default": "and tins, scoops and wax flowers" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "image_picker", "id": "sky_image", "label": "Sky photo" },
-    { "type": "color", "id": "bg", "label": "Top colour", "default": "#FFFFFF" },
+    { "type": "color", "id": "bg", "label": "Top colour", "default": "#F0EDE6" },
     { "type": "color", "id": "ink", "label": "Headline colour", "default": "#4B0B19" },
-    { "type": "color", "id": "foot", "label": "Bottom colour", "default": "#C97B84" }
+    { "type": "color", "id": "foot", "label": "Bottom colour", "default": "#829266" }
   ],
   "blocks": [
     {

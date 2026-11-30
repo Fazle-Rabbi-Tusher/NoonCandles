@@ -4,8 +4,6 @@
   Visuals: assets/noon-hero.css · motion + WebGL candles: assets/noon-hero.js (three.js from jsDelivr)
 {%- endcomment -%}
 {{ 'noon-hero.css' | asset_url | stylesheet_tag }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 <script type="module" src="{{ 'noon-hero.js' | asset_url }}"></script>
 
 {%- liquid
@@ -119,10 +117,10 @@
     { "type": "text", "id": "scroll_label", "label": "Scroll prompt", "default": "Scroll down to explore" },
     { "type": "text", "id": "marquee", "label": "Moving line", "default": "Noon — hand-poured — dessert candles — small batches — sweet enough to eat — please don’t — " },
     { "type": "header", "content": "Colours" },
-    { "type": "color", "id": "sky_top", "label": "Sky top", "default": "#E8D6D2" },
-    { "type": "color", "id": "sky_mid", "label": "Sky middle", "default": "#F6E9DC" },
-    { "type": "color", "id": "dusk", "label": "Bottom", "default": "#5B1A2B" },
-    { "type": "color", "id": "script_color", "label": "Script colour", "default": "#C2416B" },
+    { "type": "color", "id": "sky_top", "label": "Sky top", "default": "#F0EDE6" },
+    { "type": "color", "id": "sky_mid", "label": "Sky middle", "default": "#F8EED5" },
+    { "type": "color", "id": "dusk", "label": "Bottom", "default": "#4B0B19" },
+    { "type": "color", "id": "script_color", "label": "Script colour", "default": "#829266" },
     {
       "type": "image_picker",
       "id": "fallback_image",

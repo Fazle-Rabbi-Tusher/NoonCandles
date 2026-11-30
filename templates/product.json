@@ -83,8 +83,8 @@
       ],
       "settings": {
         "update_url": true,
-        "bg_top": "#3A0812",
-        "bg_bottom": "#B98579",
+        "bg_top": "#4B0B19",
+        "bg_bottom": "#6A1A2C",
         "ink": "light"
       }
     },
@@ -234,7 +234,7 @@
       ],
       "settings": {
         "eyebrow": "Set the mood safely",
-        "dark_bg": "#1E0A10",
+        "dark_bg": "#4B0B19",
         "panel_bg": "#F8EED5",
         "panel_ink": "#4B0B19"
       }
@@ -246,8 +246,8 @@
         "style": "tiles",
         "limit": 3,
         "columns": 3,
-        "bg": "#4C563C",
-        "ink": "#F8EED5"
+        "bg": "#F8EED5",
+        "ink": "#4B0B19"
       }
     }
   },

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -7,20 +16,42 @@
       "blocks": {
         "msg-1": {
           "type": "announcement",
-          "settings": { "highlight": "HAND-POURED", "text": "Small batches, made to order" }
+          "settings": {
+            "highlight": "Hand-poured",
+            "text": "Small batches, made to order"
+          }
         },
         "msg-2": {
           "type": "announcement",
-          "settings": { "highlight": "GIFT-READY", "text": "Every order wrapped with care" }
+          "settings": {
+            "highlight": "Gift-ready",
+            "text": "Every order wrapped with care"
+          }
         }
       },
-      "block_order": ["msg-1", "msg-2"],
-      "settings": { "speed": 5 }
+      "block_order": [
+        "msg-1",
+        "msg-2"
+      ],
+      "settings": {
+        "speed": 5
+      }
     },
     "header": {
       "type": "header",
-      "settings": { "logo_variant": "horizontal", "menu": "main-menu", "sticky": "always", "solid": false, "tab_label": "Order", "tab_sub": "Dessert candles", "tab_link": "shopify://collections/all" }
+      "settings": {
+        "logo_variant": "horizontal",
+        "menu": "main-menu",
+        "sticky": "always",
+        "solid": false,
+        "tab_label": "Order",
+        "tab_sub": "Dessert candles",
+        "tab_link": "shopify://collections/all"
+      }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

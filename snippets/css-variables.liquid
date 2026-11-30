@@ -5,6 +5,13 @@
   assign matcha = settings.color_matcha
 -%}
 <style>
+  @font-face {
+    font-family: 'Noon Display';
+    src: url('{{ 'noon-display.woff2' | asset_url }}') format('woff2');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --c-cherry: {{ cherry }};
     --c-cherry-rgb: {{ cherry.red }}, {{ cherry.green }}, {{ cherry.blue }};
@@ -24,9 +31,9 @@
     --c-line: rgba(var(--c-cherry-rgb), 0.14);
     --c-surface: rgba(255, 255, 255, 0.55);
 
-    --font-heavy: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-    --font-display: 'Instrument Serif', 'Times New Roman', serif;
-    --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-heavy: 'Noon Display', 'Fraunces', 'Times New Roman', serif;
+    --font-display: 'Fraunces', 'Times New Roman', serif;
+    --font-body: 'Fraunces', Georgia, 'Times New Roman', serif;
 
     --logo-width: {{ settings.logo_width }}px;
     --page-width: 1320px;
