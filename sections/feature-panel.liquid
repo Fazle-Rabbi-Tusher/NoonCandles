@@ -1,0 +1,68 @@
+{%- comment -%} Feature panel: one full-screen photo, a big title on its calm side, a call-out and a small photo at the foot {%- endcomment -%}
+{%- assign s = section.settings -%}
+{{ 'home-sky.css' | asset_url | stylesheet_tag }}
+<section class="feat feat--{{ s.side }} feat--shade-{{ s.shade }}" style="--feat-ink: {{ s.ink }}; --feat-shade: {{ s.shade_color }}; --feat-x: {{ s.focus_x }}%;">
+  <div class="feat__bg" aria-hidden="true">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}
+    {%- endif -%}
+  </div>
+  <div class="feat__in">
+    <div class="feat__copy">
+      {%- if s.label != blank -%}<p class="feat__label">{{ s.label | escape }}</p>{%- endif -%}
+      <h2 class="feat__title heavy" data-split>{{ s.title | escape | newline_to_br }}</h2>
+      {%- if s.text != blank -%}<p class="feat__text" data-reveal>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="feat__cards">
+      {%- if s.cta_label != blank -%}
+        <a class="feat__cta press heavy" href="{{ s.cta_link | default: routes.all_products_collection_url }}">{{ s.cta_label | escape | newline_to_br }}</a>
+      {%- endif -%}
+      {%- if s.card_image != blank -%}
+        <a class="feat__photo zoom" href="{{ s.card_link | default: routes.all_products_collection_url }}" aria-label="{{ s.card_alt | escape }}">
+          {{ s.card_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 750px) 340px, 50vw', alt: '' }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature panel",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Full-screen photo" },
+    { "type": "range", "id": "focus_x", "label": "Photo focus, left to right", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    {
+      "type": "select",
+      "id": "side",
+      "label": "Words on the",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "shade",
+      "label": "Shade behind the words",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "on", "label": "Shade" }
+      ],
+      "default": "none"
+    },
+    { "type": "color", "id": "shade_color", "label": "Shade colour", "default": "#2A0710" },
+    { "type": "color", "id": "ink", "label": "Text colour", "default": "#FFFFFF" },
+    { "type": "text", "id": "label", "label": "Small line", "default": "Strawberry and raspberry" },
+    { "type": "textarea", "id": "title", "label": "Title", "default": "Whipped\ncoupes" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "cta_label", "label": "Call-out label", "default": "See the\ncoupes" },
+    { "type": "url", "id": "cta_link", "label": "Call-out link" },
+    { "type": "image_picker", "id": "card_image", "label": "Small photo" },
+    { "type": "text", "id": "card_alt", "label": "Small photo: what the link opens", "default": "See the candle" },
+    { "type": "url", "id": "card_link", "label": "Small photo link" }
+  ],
+  "presets": [{ "name": "Feature panel" }]
+}
+{% endschema %}

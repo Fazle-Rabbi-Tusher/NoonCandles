@@ -5,17 +5,25 @@
 {%- endcomment -%}
 {{ 'noon-hero.css' | asset_url | stylesheet_tag }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 <script type="module" src="{{ 'noon-hero.js' | asset_url }}"></script>
 
-{%- assign s = section.settings -%}
-<section class="nh" data-noon-hero style="--nh-sky-top: {{ s.sky_top }}; --nh-sky-mid: {{ s.sky_mid }}; --nh-dusk: {{ s.dusk }}; --nh-script: {{ s.script_color }};">
+{%- liquid
+  assign s = section.settings
+  assign tag = 'h2'
+  if section.index == 1
+    assign tag = 'h1'
+  endif
+-%}
+<section class="nh" data-noon-hero data-bubbles="16" data-bubbles-max="50" style="--nh-sky-top: {{ s.sky_top }}; --nh-sky-mid: {{ s.sky_mid }}; --nh-dusk: {{ s.dusk }}; --nh-script: {{ s.script_color }};">
   <div class="nh__sky" aria-hidden="true">
     <span class="nh__cloud nh__cloud--1"></span>
     <span class="nh__cloud nh__cloud--2"></span>
     <span class="nh__cloud nh__cloud--3"></span>
     <span class="nh__cloud nh__cloud--4"></span>
   </div>
+
+  <span data-bubbles-slot hidden></span>
 
   {%- comment -%} Candles behind the card (seen through the oval and below the card) {%- endcomment -%}
   <canvas class="nh__gl nh__gl--back" data-nh-back aria-hidden="true"></canvas>
@@ -45,10 +53,12 @@
     <div class="nh__corner" data-nh-in aria-hidden="true"><span></span></div>
     <span class="nh__cross nh__cross--center" aria-hidden="true"></span>
     <div class="nh__progress" aria-hidden="true"><span data-nh-progress></span><i></i><i></i><i></i></div>
-    <a class="nh__explore" href="#{{ section.id }}-after" data-nh-explore data-nh-in>
-      <span class="nh__explore-label">{{ s.scroll_label | escape }}</span>
-      <span class="nh__explore-btn">{% render 'icon', name: 'arrow-down' %}</span>
-    </a>
+    {%- if s.scroll_label != blank -%}
+      <a class="nh__explore" href="#{{ section.id }}-after" data-nh-explore data-nh-in>
+        <span class="nh__explore-label">{{ s.scroll_label | escape }}</span>
+        <span class="nh__explore-btn">{% render 'icon', name: 'arrow-down' %}</span>
+      </a>
+    {%- endif -%}
   </div>
 
   {%- comment -%} Same render, in front of the card above the oval's middle — so the candles pass through {%- endcomment -%}
@@ -70,7 +80,7 @@
     </div>
   </div>
 
-  <h1 class="nh__type" data-nh-type>
+  <{{ tag }} class="nh__type" data-nh-type>
     <span class="visually-hidden">{{ s.line_1 | escape }} {{ s.line_2 | escape }} — {{ s.script_1 | escape }}, {{ s.script_2 | escape }} {{ s.script_3 | escape }}</span>
     <span class="nh__line" aria-hidden="true">
       <span class="nh__word" data-nh-word>{{ s.line_1 | escape }}</span>
@@ -83,7 +93,7 @@
         {%- if s.script_3 != blank -%}<i class="nh__dash"></i>{{ s.script_3 | escape }}{%- endif -%}
       </span>
     </span>
-  </h1>
+  </{{ tag }}>
 </section>
 <span id="{{ section.id }}-after" class="nh__anchor" aria-hidden="true"></span>
 

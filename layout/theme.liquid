@@ -31,12 +31,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap"
       rel="stylesheet"
     >
 
     {% render 'css-variables' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'big-type.css' | asset_url | stylesheet_tag }}
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
@@ -64,6 +65,7 @@
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     <script type="module" src="{{ 'smooth-scroll.js' | asset_url }}"></script>
+    <script src="{{ 'bubbles.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
   </head>

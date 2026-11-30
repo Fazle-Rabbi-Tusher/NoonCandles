@@ -1,0 +1,27 @@
+{%- comment -%} Big statement: a headline from edge to edge, a photo set over its foot, a heavy paragraph {%- endcomment -%}
+{%- assign s = section.settings -%}
+{{ 'home-sky.css' | asset_url | stylesheet_tag }}
+<section class="bigs" style="--bigs-bg: {{ s.bg }}; --bigs-ink: {{ s.ink }}; --bigs-mark: {{ s.mark }};">
+  <h2 class="bigs__title heavy" data-split>{{ s.heading | escape }}</h2>
+  {%- if s.image != blank -%}
+    <div class="bigs__photo zoom">
+      {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 750px) 560px, 78vw', alt: s.image.alt }}
+    </div>
+  {%- endif -%}
+  {%- if s.text != blank -%}<p class="bigs__text heavy" data-split>{{ s.text }}</p>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Big statement",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Dessert candles, whipped, piped and finished by hand." },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "inline_richtext", "id": "text", "label": "Paragraph", "info": "Words in italics take the highlight colour.", "default": "Each one starts as soft wax, piped like cream into glass. The berries on top are <em>wax too</em>." },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "ink", "label": "Headline colour", "default": "#4B0B19" },
+    { "type": "color", "id": "mark", "label": "Highlight colour", "default": "#B5122F" }
+  ],
+  "presets": [{ "name": "Big statement" }]
+}
+{% endschema %}

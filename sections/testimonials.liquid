@@ -5,7 +5,7 @@
     assign half = section.blocks.size
   endif
 -%}
-<section class="section testimonials{% if s.background == 'cream' %} section--cream{% endif %}">
+<section data-bubbles="10" data-bubbles-max="40" class="section testimonials{% if s.background == 'cream' %} section--cream{% endif %}">
   <div class="page-width section-header section-header--center" data-reveal>
     {%- if s.eyebrow != blank -%}<span class="eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
     <h2>{{ s.heading }}</h2>

@@ -1,0 +1,97 @@
+{%- comment -%} Photo grid: a headline with a photo set in the line, then the range on a sky {%- endcomment -%}
+{%- assign s = section.settings -%}
+{{ 'home-sky.css' | asset_url | stylesheet_tag }}
+<section class="grid-sky" style="--gs-bg: {{ s.bg }}; --gs-ink: {{ s.ink }}; --gs-foot: {{ s.foot }};">
+  <div class="grid-sky__head">
+    {%- if s.label != blank -%}<p class="grid-sky__label">{{ s.label | escape }}</p>{%- endif -%}
+    <h2 class="grid-sky__title heavy" data-split>
+      {{- s.before | escape }}
+      {%- if s.inline_image != blank %} <span class="grid-sky__inline zoom" data-split-skip>{{ s.inline_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 400, 600', sizes: '20vw', alt: '' }}</span>{%- endif %} {{ s.after | escape -}}
+    </h2>
+    {%- if s.text != blank -%}<p class="grid-sky__text" data-reveal>{{ s.text | escape }}</p>{%- endif -%}
+  </div>
+  <div class="grid-sky__body" data-bubbles="14" data-bubbles-max="46">
+    <div class="grid-sky__sky" aria-hidden="true">
+      {%- if s.sky_image != blank -%}
+        {{ s.sky_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1400, 2000', sizes: '100vw', alt: '' }}
+      {%- else -%}
+        <img src="{{ 'noon-sky.webp' | asset_url }}" alt="" width="2000" height="1333" loading="lazy">
+      {%- endif -%}
+    </div>
+    <span data-bubbles-slot hidden></span>
+    <div class="grid-sky__tiles">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if block.type == 'photo' -%}
+          {%- if b.link != blank -%}
+            <a class="gs-tile gs-tile--{{ b.place }} zoom" href="{{ b.link }}" {{ block.shopify_attributes }}>
+          {%- else -%}
+            <div class="gs-tile gs-tile--{{ b.place }} zoom" {{ block.shopify_attributes }}>
+          {%- endif -%}
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 48vw, 92vw', alt: b.image.alt }}
+            {%- endif -%}
+            <h3 class="gs-tile__title heavy">{{ b.title | escape | newline_to_br }}</h3>
+          {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        {%- else -%}
+          <a class="gs-tile gs-tile--cta gs-tile--corner press" href="{{ b.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+            <span class="gs-tile__title heavy">{{ b.title | escape | newline_to_br }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo grid",
+  "max_blocks": 7,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small line", "default": "The range" },
+    { "type": "text", "id": "before", "label": "Headline before the photo", "default": "Coupes, jars" },
+    { "type": "image_picker", "id": "inline_image", "label": "Photo in the headline" },
+    { "type": "text", "id": "after", "label": "Headline after the photo", "default": "and tins, scoops and wax flowers" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "sky_image", "label": "Sky photo" },
+    { "type": "color", "id": "bg", "label": "Top colour", "default": "#FFFFFF" },
+    { "type": "color", "id": "ink", "label": "Headline colour", "default": "#4B0B19" },
+    { "type": "color", "id": "foot", "label": "Bottom colour", "default": "#C97B84" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "textarea", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "place",
+          "label": "Place in the grid",
+          "options": [
+            { "value": "wide", "label": "Top, wide" },
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" },
+            { "value": "tall", "label": "Middle, tall" },
+            { "value": "small", "label": "Middle, small" },
+            { "value": "foot", "label": "Bottom, wide" }
+          ],
+          "default": "wide"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Call-out",
+      "limit": 1,
+      "settings": [
+        { "type": "textarea", "id": "title", "label": "Title", "default": "Order for\nyour table" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Photo grid" }]
+}
+{% endschema %}

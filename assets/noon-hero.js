@@ -471,7 +471,6 @@ function initHero(root) {
   const progressBar = root.querySelector('[data-nh-progress]');
   const explore = root.querySelector('[data-nh-explore]');
 
-  requestAnimationFrame(() => root.classList.add('is-in'));
   if (explore) {
     explore.addEventListener('click', (e) => {
       const target = document.getElementById(explore.getAttribute('href').slice(1));
@@ -574,7 +573,8 @@ function initHero(root) {
 
   const flicker = (t, seed) => Math.sin(t * 9.1 + seed) * 0.5 + Math.sin(t * 15.7 + seed * 2) * 0.3 + Math.sin(t * 3.3 + seed) * 0.2;
   const tmp = new THREE.Vector3();
-  const start = performance.now();
+  let start = performance.now();
+  let seen = false;
 
   function frame(now) {
     const t = (now - start) / 1000;
@@ -617,10 +617,16 @@ function initHero(root) {
   let running = false;
   let raf = 0;
   const loop = (now) => {
-    frame(now);
+    if (!document.documentElement.classList.contains('motion-paused')) frame(now);
     if (running) raf = requestAnimationFrame(loop);
   };
   const io = new IntersectionObserver(([entry]) => {
+    // the entrance plays when the section is first reached
+    if (entry.isIntersecting && !seen) {
+      seen = true;
+      start = performance.now();
+      root.classList.add('is-in');
+    }
     if (entry.isIntersecting && !running && !reduceMotion) {
       running = true;
       raf = requestAnimationFrame(loop);
@@ -637,8 +643,15 @@ function initHero(root) {
   if (reduceMotion) window.addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
 }
 
-document.querySelectorAll('[data-noon-hero]').forEach(initHero);
-document.addEventListener('shopify:section:load', (e) => e.target.querySelectorAll('[data-noon-hero]').forEach(initHero));
+// build the models only once the section is about a screen away
+const near = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (!en.isIntersecting) return;
+  near.unobserve(en.target);
+  initHero(en.target);
+}), { rootMargin: '120% 0px' });
+const watch = (root) => root.querySelectorAll('[data-noon-hero]').forEach((el) => near.observe(el));
+watch(document);
+document.addEventListener('shopify:section:load', (e) => watch(e.target));
 
 // for the model checker page
 export { strawberryCoupe, mangoMatchaJar, strawberryMatchaJar, strawberryCandle, studioEnvironment, flameTexture, haloTexture };

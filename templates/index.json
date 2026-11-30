@@ -12,15 +12,15 @@
     "noon-hero": {
       "type": "noon-hero",
       "settings": {
-        "line_1": "NOON",
+        "line_1": "DESSERT",
         "line_2": "CANDLES",
         "script_1": "hand-poured",
         "script_2": "sweet",
         "script_3": "& slow",
         "tag_line_1": "Hand-poured dessert candles",
-        "tag_line_2": "Keeping homes sweet / one candle at a time",
+        "tag_line_2": "Coupes, bubble jars and strawberry candles",
         "tag_side": "N°01",
-        "scroll_label": "Scroll down to explore",
+        "scroll_label": "",
         "marquee": "Noon — hand-poured — dessert candles — small batches — sweet enough to eat — please don’t — ",
         "sky_top": "#E8D6D2",
         "sky_mid": "#F6E9DC",
@@ -35,8 +35,8 @@
         "stat-1": {
           "type": "stat",
           "settings": {
-            "label": "Dessert designs",
-            "value": "20+"
+            "label": "The range",
+            "value": "Coupes, jars, scoops and flowers"
           }
         },
         "stat-2": {
@@ -49,8 +49,8 @@
         "stat-3": {
           "type": "stat",
           "settings": {
-            "label": "Wax",
-            "value": "Soy blend · cotton wicks"
+            "label": "Wicks",
+            "value": "Cotton and wood"
           }
         }
       },
@@ -227,21 +227,6 @@
     "about": {
       "type": "image-with-text",
       "blocks": {
-        "c1": {
-          "type": "counter",
-          "settings": {
-            "number": 1000,
-            "suffix": "+",
-            "label": "candles found a home"
-          }
-        },
-        "c2": {
-          "type": "counter",
-          "settings": {
-            "number": 24,
-            "label": "scents in rotation"
-          }
-        },
         "c3": {
           "type": "counter",
           "settings": {
@@ -252,8 +237,6 @@
         }
       },
       "block_order": [
-        "c1",
-        "c2",
         "c3"
       ],
       "settings": {
@@ -274,14 +257,14 @@
           "type": "step",
           "settings": {
             "title": "Melt & colour",
-            "text": "Soy wax is melted slowly and tinted by hand in small batches."
+            "text": "Wax is melted slowly and tinted by hand in small batches."
           }
         },
         "p2": {
           "type": "step",
           "settings": {
             "title": "Scent & pour",
-            "text": "Premium, phthalate-free fragrance oils are blended in, then poured into glass or moulds."
+            "text": "Fragrance is blended in, then the wax is poured into glass or moulds, or piped like cream."
           }
         },
         "p3": {
@@ -439,7 +422,8 @@
         "heading": "Your messages, <em>our favourite part</em>",
         "text": "Notes that land in our inbox and DMs.",
         "speed": 60
-      }
+      },
+      "disabled": true
     },
     "newsletter": {
       "type": "newsletter",
@@ -482,7 +466,8 @@
         "button_bg": "#4B0B19",
         "button_ink": "#F8EED5",
         "image": "shopify://shop_images/noon-bubble-jars-table.jpg"
-      }
+      },
+      "disabled": true
     },
     "sweet": {
       "type": "sweet-sequence",
@@ -514,9 +499,164 @@
         "pale": "#F1E2E1",
         "light": "#FBF8F4"
       }
+    },
+    "sky-hero": {
+      "type": "sky-hero",
+      "settings": {
+        "line_1": "NOON",
+        "line_2": "CANDLES",
+        "side_left": "Hand-poured dessert candles",
+        "side_right": "[count] candles in the shop",
+        "side_right_empty": "Made in small batches",
+        "ink": "#4B0B19",
+        "foot_left": "Wax that looks like whipped cream, berries and ice cream.",
+        "foot_right": "Each candle is whipped, piped and finished by hand in small batches.",
+        "button_label": "Order candles",
+        "button_link": "shopify://collections/all",
+        "card_title": "How we\nmake them",
+        "card_image": "shopify://shop_images/noon-scoop-cups.jpg",
+        "card_link": "#how-its-made",
+        "moving_line": "Whipped coupes, Bubble jars, Ice-cream scoops, Floral tins, Strawberry candles, Wax peonies"
+      }
+    },
+    "statement": {
+      "type": "big-statement",
+      "settings": {
+        "heading": "Dessert candles, whipped, piped and finished by hand.",
+        "image": "shopify://shop_images/noon-berry-cup-logo.jpg",
+        "text": "Each one starts as soft wax, piped like cream into glass. The strawberries, raspberries and mango cubes on top are <em>wax too.</em> Light it, gift it or set it on the table, but please don’t eat it.",
+        "bg": "#FFFFFF",
+        "ink": "#4B0B19",
+        "mark": "#B5122F"
+      }
+    },
+    "feature-coupes": {
+      "type": "feature-panel",
+      "settings": {
+        "image": "shopify://shop_images/noon-coupe-sky.jpg",
+        "focus_x": 20,
+        "side": "right",
+        "shade": "none",
+        "shade_color": "#C3D1E2",
+        "ink": "#4B0B19",
+        "label": "Strawberry and raspberry",
+        "title": "Whipped\ncoupes",
+        "text": "Ribbed glass, a piped rosette of white wax and berries on top.",
+        "cta_label": "See the\ncoupes",
+        "cta_link": "shopify://collections/whipped-coupes",
+        "card_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
+        "card_alt": "See the Strawberry Whipped Coupe",
+        "card_link": "shopify://products/strawberry-whipped-coupe"
+      }
+    },
+    "feature-table": {
+      "type": "feature-panel",
+      "settings": {
+        "image": "shopify://shop_images/noon-dessert-table-wide.jpg",
+        "focus_x": 60,
+        "side": "left",
+        "shade": "on",
+        "shade_color": "#2A0710",
+        "ink": "#FFFFFF",
+        "label": "The whole range, set out together",
+        "title": "Dessert\ntable",
+        "text": "Coupes, bubble jars, floral tins, jelly moulds and wax flowers, for a dinner, a party or a gift.",
+        "cta_label": "See all\ncandles",
+        "cta_link": "shopify://collections/all",
+        "card_image": "shopify://shop_images/noon-letterboard-coupes.jpg",
+        "card_alt": "See the whipped coupes",
+        "card_link": "shopify://collections/whipped-coupes"
+      }
+    },
+    "grid": {
+      "type": "photo-grid",
+      "blocks": {
+        "tins": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-floral-tins.jpg",
+            "title": "Floral tins\nwith wooden wicks",
+            "place": "wide"
+          }
+        },
+        "raspberry": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
+            "title": "Raspberry\nwhipped coupe",
+            "link": "shopify://products/raspberry-whipped-coupe",
+            "place": "left"
+          }
+        },
+        "figure": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-woodland-figure.jpg",
+            "title": "Woodland\nfigure",
+            "place": "right"
+          }
+        },
+        "mango": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg",
+            "title": "Mango matcha\nbubble jar",
+            "link": "shopify://products/mango-matcha-bubble-jar",
+            "place": "tall"
+          }
+        },
+        "flowers": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-hearts-peonies-strawberries.jpg",
+            "title": "Hearts and\npeonies",
+            "place": "small"
+          }
+        },
+        "jars": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/noon-bubble-jars-overhead.jpg",
+            "title": "Bubble jars\nand coupes",
+            "link": "shopify://collections/bubble-jars",
+            "place": "foot"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "title": "Order for\nyour table",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "tins",
+        "raspberry",
+        "figure",
+        "mango",
+        "flowers",
+        "jars",
+        "cta"
+      ],
+      "settings": {
+        "label": "The range",
+        "before": "Coupes, jars",
+        "inline_image": "shopify://shop_images/noon-strawberries-and-cups.jpg",
+        "after": "and tins, scoops and wax flowers",
+        "text": "Every piece is wax. Each one is poured or piped by hand, cured, then finished with its own toppings.",
+        "bg": "#FFFFFF",
+        "ink": "#4B0B19",
+        "foot": "#C97B84"
+      }
     }
   },
   "order": [
+    "sky-hero",
+    "statement",
+    "feature-coupes",
+    "feature-table",
+    "grid",
     "noon-hero",
     "story",
     "sweet",

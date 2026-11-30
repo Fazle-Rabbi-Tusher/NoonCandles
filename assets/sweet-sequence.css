@@ -87,24 +87,23 @@
   margin: 0;
   transform: translate(-50%, -50%);
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-variation-settings: "SOFT" 100, "opsz" 144;
-  font-size: clamp(3rem, 8.2vw, 8.6rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-family: var(--font-heavy);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 8.4vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.056em;
   color: var(--c-cherry);
   opacity: 0;
   z-index: 20;
 }
-.sq__big em { font-style: italic; }
 .sq__words { position: absolute; right: var(--gutter); bottom: 8vh; margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 3rem); letter-spacing: -0.02em; color: var(--c-cherry); opacity: 0; }
 .sq__words span { opacity: 0.18; transition: opacity 0.25s; }
 .sq__words span.is-on { opacity: 1; }
 
 /* 5 · statement */
 .sq__promise { position: absolute; left: 53%; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4vw; align-items: start; opacity: 0; }
-.sq__label { margin: 0; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 3rem); letter-spacing: -0.03em; }
+.sq__label { margin: 0; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1; letter-spacing: -0.03em; }
 .sq__statement { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.7vw, 2.8rem); line-height: 1.08; letter-spacing: -0.03em; }
 .sq__end { position: absolute; left: 66%; bottom: 8vh; display: grid; gap: 16px; justify-items: start; opacity: 0; }
 .sq__end > .icon-spark { width: 56px; height: 56px; color: var(--c-matcha-deep); animation: spark-twinkle 4s ease-in-out infinite; }

@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Big type — the heavy headline face, the condensed serif beside it, and headlines
+   that rise out of the line below as they come into view (theme.js, initReveal).
+   ========================================================================== */
+
+/* ---------- Headlines ---------- */
+.h-display, h1, h2, h3, .h1, .h2, .h3, .h4,
+.split__heading, .features__h, .care__title, .tile__name, .pdp__title,
+.usp__value, .counter__value, .trust-item__name, .footer__heading, .heavy {
+  font-family: var(--font-heavy);
+  font-weight: 900;
+  font-style: normal;
+  font-variation-settings: normal;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  word-spacing: 0.07em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+.h-display { font-size: clamp(2.9rem, 8.2vw, 8rem); font-weight: 900; }
+h1, .h1 { font-size: clamp(2.5rem, 6.4vw, 6rem); }
+h2, .h2 { font-size: clamp(2.2rem, 5.2vw, 5rem); }
+h3, .h3 { font-size: clamp(1.15rem, 1.6vw, 1.5rem); letter-spacing: -0.03em; line-height: 0.98; }
+.h4 { letter-spacing: -0.03em; line-height: 1; }
+.rte h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.rte h3 { font-size: 1.3rem; }
+.split__heading { font-size: clamp(2.4rem, 5.4vw, 5.2rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.045em; }
+.features__h, .care__title { font-weight: 900; line-height: 0.88; letter-spacing: -0.045em; }
+.features__h { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+.pdp__title { font-weight: 900; font-variation-settings: normal; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 0.88; letter-spacing: -0.045em; }
+.tile__name { font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 0.92; letter-spacing: -0.04em; }
+.usp__value, .counter__value { line-height: 0.9; }
+.footer__heading { font-size: 1.05rem; letter-spacing: -0.03em; }
+.section-header__title sup { letter-spacing: 0; font-weight: 400; text-transform: none; }
+
+/* a line in the condensed serif inside a heavy headline */
+.h-display em, h1 em, h2 em, h3 em, .h1 em, .h2 em, .split__heading em, .story__title em, .sq__big em {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.035em;
+}
+
+/* small lines: the condensed serif, sentence case */
+.eyebrow, .story__eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: inherit;
+}
+.eyebrow::before { display: none; }
+.btn { font-weight: 800; letter-spacing: -0.02em; }
+.header__menu-link { font-weight: 600; letter-spacing: -0.015em; }
+
+/* ---------- Headlines rise from below ---------- */
+[data-split] .word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.1em 0.06em 0.14em;
+  margin: -0.1em -0.06em -0.14em;
+}
+@supports (overflow: clip) {
+  [data-split] .word { overflow: clip; vertical-align: baseline; }
+}
+[data-split] .char {
+  display: inline-block;
+  opacity: 1;
+  filter: none;
+  transform: translateY(124%);
+  transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--l, 0) * 110ms + var(--k, 0) * 42ms + var(--split-delay, 0ms));
+}
+[data-split="chars"] .char { transition-delay: calc(var(--l, 0) * 160ms + var(--k, 0) * 34ms + var(--split-delay, 0ms)); }
+[data-split].is-split-in .char { transform: none; }
+/* text beside a headline follows it up */
+.has-reveal.js [data-reveal] { transition-delay: calc(var(--reveal-delay, 0) * 1ms + 120ms); }
+
+@media (max-width: 749px) {
+  h1, .h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+  h2, .h2, .split__heading { font-size: clamp(2.1rem, 10.5vw, 3.2rem); }
+  .h-display { font-size: clamp(2.6rem, 13.5vw, 4.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-split] .char { transform: none; transition: none; }
+}
+
+/* ---------- Header tab ---------- */
+.header__tab {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 3px;
+  width: clamp(176px, 13.4vw, 280px);
+  height: calc(var(--header-h) - 12px);
+  padding: 0 12px 13px;
+  transform: translateX(-50%);
+  background: var(--c-cherry);
+  color: var(--c-cream);
+  text-decoration: none;
+  transition: height 0.45s var(--ease-out), background-color 0.3s;
+}
+.header__tab:hover { height: calc(var(--header-h) - 2px); background: var(--c-cherry-soft); }
+.header__tab:active { height: calc(var(--header-h) - 18px); }
+.header__tab b { font-family: var(--font-heavy); font-weight: 900; font-size: 1.45rem; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+.header__tab span { font-family: var(--font-display); font-size: 1.2rem; line-height: 1; letter-spacing: -0.02em; }
+.header--tab .header__inner { grid-template-columns: auto 1fr auto; }
+.header--tab .header__nav { justify-self: start; }
+.header--tab .header__menu { gap: 0; }
+.header--tab .header__menu-link { padding: 10px 11px; }
+@media (max-width: 1379px) { .header__tab { display: none; } }
+
+/* ---------- Bubbles ---------- */
+.bubbles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-bubbles] { position: relative; }
+
+/* ---------- Moving line ---------- */
+.line { position: relative; overflow: hidden; background: var(--c-cherry); color: var(--c-cream); }
+.line__track { display: flex; width: max-content; animation: marquee var(--speed, 46s) linear infinite; }
+.line__group { display: flex; align-items: center; flex: none; }
+.line__item { display: inline-flex; align-items: center; font-family: var(--font-heavy); font-weight: 900; font-size: clamp(1.7rem, 4.3vw, 4.2rem); line-height: 1; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; padding: 0.36em 0; }
+.line__item:nth-child(even) .line__word { font-family: var(--font-display); font-weight: 400; text-transform: none; letter-spacing: -0.03em; font-size: 1.08em; }
+/* a soap bubble between the words: it swells, wobbles and lifts off, over and over */
+.line__bubble { position: relative; flex: none; width: 1.15em; height: 1em; margin: 0 0.42em; }
+.line__bubble i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--b, 0.86em);
+  height: var(--b, 0.86em);
+  margin: calc(var(--b, 0.86em) / -2) 0 0 calc(var(--b, 0.86em) / -2);
+  border-radius: 50%;
+  background: var(--bubble, radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 4%, rgba(255, 255, 255, 0.12) 18%, transparent 55%, rgba(255, 214, 224, 0.5) 92%, rgba(255, 255, 255, 0.7) 98%, transparent 100%)) center / 100% 100% no-repeat;
+  animation: bubble-swell 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--n, 0) * -1.3s);
+}
+.line__bubble i + i { --b: 0.4em; left: 88%; top: 72%; animation-duration: 4.6s; }
+.line__bubble i + i + i { --b: 0.24em; left: 8%; top: 22%; animation-duration: 5.3s; animation-delay: calc(var(--n, 0) * -0.9s - 2s); }
+@keyframes bubble-swell {
+  0% { transform: translate(0, 0.5em) scale(0.1); opacity: 0; }
+  12% { opacity: 1; }
+  34% { transform: translate(0.03em, 0.04em) scale(1.04, 0.97); }
+  50% { transform: translate(-0.03em, -0.03em) scale(0.97, 1.03); }
+  66% { transform: translate(0.03em, -0.06em) scale(1.03, 0.98); opacity: 1; }
+  84% { transform: translate(0, -0.34em) scale(1); opacity: 1; }
+  90% { transform: translate(0, -0.44em) scale(1.22); opacity: 0; }
+  100% { transform: translate(0, -0.44em) scale(1.22); opacity: 0; }
+}
+.motion-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-cream);
+  color: var(--c-cherry);
+  transition: transform 0.3s var(--ease-spring);
+}
+.motion-btn:hover { transform: scale(1.07); }
+.motion-btn:active { transform: scale(0.95); }
+.motion-btn::before { content: ""; width: 12px; height: 13px; border: solid currentColor; border-width: 0 4px; }
+.motion-paused .motion-btn::before { width: 0; height: 0; margin-left: 3px; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+.motion-paused .line__track, .motion-paused .line__bubble i, .motion-paused .marquee__track, .motion-paused .nh__marquee-track, .motion-paused .nh__cloud, .motion-paused .sky__cup-in { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .line__track, .line__bubble i { animation: none; }
+  .motion-btn { display: none; }
+}

@@ -83,6 +83,14 @@
 
   /* --------------------------------------------------------- Reveal */
   function initReveal(root = document) {
+    // every headline in the page rises in, except where a scroll section moves it itself
+    const main = document.getElementById('MainContent');
+    $$('h1, h2, .h-display', root).forEach((el) => {
+      if (!main || !main.contains(el) || el.matches('.visually-hidden, [data-no-split], .is-split')) return;
+      if (el.closest('[data-story], [data-sweet], [data-noon-hero], .rte, .drawer, .search-modal')) return;
+      el.setAttribute('data-split', el.getAttribute('data-split') || '');
+      el.removeAttribute('data-reveal');
+    });
     const items = $$('[data-reveal]:not(.is-revealed)', root);
     const splits = $$('[data-split]:not(.is-split)', root);
     splits.forEach(splitText);
@@ -102,9 +110,11 @@
     splits.forEach((el) => io.observe(el));
   }
 
+  /* Headlines: each word (or letter, data-split="chars") sits in a mask and rises into it from below,
+     line after line. --l is the line, --k the place in the line. */
   function splitText(el) {
     el.classList.add('is-split');
-    let i = 0;
+    const byLetter = el.dataset.split === 'chars';
     const walk = (node) => {
       Array.from(node.childNodes).forEach((child) => {
         if (child.nodeType === 3) {
@@ -114,11 +124,10 @@
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
             const word = document.createElement('span');
             word.className = 'word';
-            Array.from(part).forEach((ch) => {
+            (byLetter ? Array.from(part) : [part]).forEach((text) => {
               const c = document.createElement('span');
               c.className = 'char';
-              c.style.setProperty('--i', i++);
-              c.textContent = ch;
+              c.textContent = text;
               word.appendChild(c);
             });
             frag.appendChild(word);
@@ -129,9 +138,20 @@
         }
       });
     };
-    el.setAttribute('aria-label', el.textContent.trim());
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
     walk(el);
-    $$('.word', el).forEach((w) => w.setAttribute('aria-hidden', 'true'));
+    let top = null;
+    let line = -1;
+    let k = 0;
+    $$('.word', el).forEach((w) => {
+      w.setAttribute('aria-hidden', 'true');
+      if (top === null || Math.abs(w.offsetTop - top) > w.offsetHeight * 0.4) { top = w.offsetTop; line += 1; k = 0; }
+      $$('.char', w).forEach((c) => {
+        c.style.setProperty('--l', line);
+        c.style.setProperty('--k', k);
+        k += 1;
+      });
+    });
   }
 
   /* -------------------------------------------------------- Counters */

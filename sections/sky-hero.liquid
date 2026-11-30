@@ -1,0 +1,113 @@
+{%- comment -%}
+  Sky hero: the brand name set huge on a photographed sky, with the candle held up in front of it.
+  Two screens tall: the name and the candle, then what Noon makes. A moving line closes it.
+  Visuals: assets/home-sky.css. Depth on scroll: assets/home-sky.js. Bubbles: assets/bubbles.js.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign count = collections.all.products_count | default: 0
+  assign side_right = s.side_right | replace: '[count]', count
+  if count == 0
+    assign side_right = s.side_right_empty
+  endif
+-%}
+{{ 'home-sky.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'home-sky.js' | asset_url }}" defer></script>
+
+<section class="sky" data-sky data-bubbles="18" data-bubbles-max="58" style="--sky-ink: {{ s.ink }};">
+  <div class="sky__bg" data-sky-bg aria-hidden="true">
+    {%- if s.sky_image != blank -%}
+      {{ s.sky_image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '900, 1400, 2000, 2400', sizes: '100vw', alt: '' }}
+    {%- else -%}
+      <img src="{{ 'noon-sky.webp' | asset_url }}" alt="" width="2000" height="1333" fetchpriority="high">
+    {%- endif -%}
+  </div>
+
+  <div class="sky__head" data-sky-head>
+    <h1 class="sky__title heavy" data-split="chars" style="--split-delay: 150ms">
+      <span class="sky__row">{{ s.line_1 | escape }}</span>
+      <span class="sky__row">{{ s.line_2 | escape }}</span>
+    </h1>
+    <div class="sky__sides" data-sky-sides>
+      <p>{{ s.side_left | escape }}</p>
+      <p>{{ side_right | escape }}</p>
+    </div>
+  </div>
+
+  <span data-bubbles-slot hidden></span>
+
+  <div class="sky__cup" data-sky-cup>
+    <div class="sky__cup-in">
+      {%- if s.cup_image != blank -%}
+        {{ s.cup_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '700, 1000, 1400', sizes: '(min-width: 990px) 52vw, 100vw', alt: s.cup_image.alt }}
+      {%- else -%}
+        <img src="{{ 'noon-held-cup.webp' | asset_url }}" alt="A hand holding up a strawberry whipped cup candle with the Noon mark on the glass" width="936" height="1544" fetchpriority="high">
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="sky__foot">
+    <div class="sky__col">
+      <p class="sky__serif" data-split>{{ s.foot_left | escape }}</p>
+    </div>
+    {%- if s.card_title != blank -%}
+      <a class="sky__card press" href="{{ s.card_link | default: routes.all_products_collection_url }}">
+        {%- if s.card_image != blank -%}
+          {{ s.card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '340px', alt: '' }}
+        {%- endif -%}
+        <span class="heavy">{{ s.card_title | escape | newline_to_br }}</span>
+      </a>
+    {%- endif -%}
+    <div class="sky__col sky__col--end">
+      <p class="sky__text" data-reveal>{{ s.foot_right | escape }}</p>
+      {%- if s.button_label != blank -%}
+        <a class="btn" href="{{ s.button_link | default: routes.all_products_collection_url }}" data-reveal style="--reveal-delay: 100"><span>{{ s.button_label | escape }}</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- assign words = s.moving_line | split: ',' -%}
+  {%- if words.size > 0 -%}
+    <div class="line" style="--speed: {{ words.size | times: 8 }}s">
+      <div class="line__track">
+        {%- for copy in (1..2) -%}
+          <div class="line__group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            {%- for word in words -%}
+              <span class="line__item"><span class="line__word">{{ word | strip | escape }}</span><span class="line__bubble" aria-hidden="true" style="--n: {{ forloop.index }}"><i></i><i></i><i></i></span></span>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <button class="motion-btn" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause the moving line and bubbles" data-label-pause="Pause the moving line and bubbles" data-label-play="Play the moving line and bubbles"></button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Sky hero",
+  "class": "sky-section",
+  "settings": [
+    { "type": "header", "content": "First screen" },
+    { "type": "text", "id": "line_1", "label": "Big word 1", "default": "NOON" },
+    { "type": "text", "id": "line_2", "label": "Big word 2", "default": "CANDLES" },
+    { "type": "text", "id": "side_left", "label": "Line on the left", "default": "Hand-poured dessert candles" },
+    { "type": "text", "id": "side_right", "label": "Line on the right", "default": "[count] candles in the shop", "info": "[count] becomes the number of products in the store." },
+    { "type": "text", "id": "side_right_empty", "label": "Line on the right, when the shop is empty", "default": "Made in small batches" },
+    { "type": "image_picker", "id": "cup_image", "label": "Candle cut-out", "info": "A picture with a see-through background. Leave empty to use the held cup." },
+    { "type": "image_picker", "id": "sky_image", "label": "Sky photo" },
+    { "type": "color", "id": "ink", "label": "Text colour", "default": "#4B0B19" },
+    { "type": "header", "content": "Second screen" },
+    { "type": "textarea", "id": "foot_left", "label": "Serif line", "default": "Wax that looks like whipped cream, berries and ice cream." },
+    { "type": "textarea", "id": "foot_right", "label": "Text", "default": "Each candle is whipped, piped and finished by hand in small batches." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Order candles" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "textarea", "id": "card_title", "label": "Card title", "default": "How we\nmake them" },
+    { "type": "image_picker", "id": "card_image", "label": "Card photo" },
+    { "type": "text", "id": "card_link", "label": "Card link", "info": "A path such as /pages/about, or #how-its-made to jump to that section." },
+    { "type": "header", "content": "Moving line" },
+    { "type": "textarea", "id": "moving_line", "label": "Words, separated by commas", "default": "Whipped coupes, Bubble jars, Ice-cream scoops, Floral tins, Wax peonies, Strawberry candles" }
+  ],
+  "presets": [{ "name": "Sky hero" }]
+}
+{% endschema %}

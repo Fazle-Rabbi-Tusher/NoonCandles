@@ -197,18 +197,18 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   color: var(--c-cherry);
 }
 .story__hero-inner { display: grid; justify-items: start; gap: 20px; max-width: 640px; }
-.story__eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(var(--c-cream-rgb), 0.75); }
+.story__eyebrow { font-family: var(--font-display); font-size: clamp(1.15rem, 1.5vw, 1.45rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; color: rgba(var(--c-cream-rgb), 0.75); }
 .story__hero .story__eyebrow { color: rgba(var(--c-cherry-rgb), 0.7); display: inline-flex; align-items: center; gap: 10px; }
 .story__hero .story__eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
 .story__eyebrow--dot { display: inline-flex; align-items: center; gap: 10px; }
 .story__eyebrow--dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffb35c; box-shadow: 0 0 10px #ffb35c; }
 .story__title {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
-  font-weight: 420;
-  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: var(--font-heavy);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 5.4vw, 5.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
   color: var(--story-ink);
   text-wrap: balance;
   text-shadow: 0 2px 40px rgba(20, 2, 6, 0.45);
@@ -216,7 +216,7 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
 .story__title em { font-style: italic; color: #ffcf8a; font-weight: 380; }
 .story__hero .story__title { color: var(--c-cherry); text-shadow: none; }
 .story__hero .story__title em { color: color-mix(in srgb, var(--c-cherry) 70%, #c97b84); }
-.story__title--md { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.02; }
+.story__title--md { font-size: clamp(1.9rem, 4vw, 3.8rem); line-height: 0.88; }
 .story__sub { font-size: clamp(1rem, 1.3vw, 1.15rem); color: rgba(var(--c-cream-rgb), 0.75); max-width: 44ch; line-height: 1.5; }
 .story__hero .story__sub { color: rgba(var(--c-cherry-rgb), 0.75); }
 .story__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 4px; }
@@ -314,7 +314,7 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
 }
 .story__mark .noon-logo { width: 100%; height: auto; }
 .story__mark .noon-flame { filter: drop-shadow(0 0 18px rgba(255, 160, 80, 0.8)); animation: flame-flicker 1.6s ease-in-out infinite; }
-.story__mark-caption { font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.6rem); color: var(--c-cherry); }
+.story__mark-caption { font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.9rem); letter-spacing: -0.02em; color: var(--c-cherry); }
 
 /* ---------- Finale ---------- */
 .story__final { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; }
@@ -331,13 +331,13 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
 .story__stats { position: absolute; right: var(--gutter); top: 30%; width: min(380px, 32vw); margin: 0; display: grid; }
 .story__stat { padding: 18px 0 20px; border-top: 1px solid rgba(var(--c-cream-rgb), 0.22); }
 .story__stat dt { font-size: 0.88rem; color: rgba(var(--c-cream-rgb), 0.7); }
-.story__stat dd { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.1vw, 1.9rem); line-height: 1.1; color: var(--c-cream); }
+.story__stat dd { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1; letter-spacing: -0.02em; color: var(--c-cream); }
 
 /* ---------- Phones: text on top, arch below ---------- */
 @media (max-width: 899px) {
   .story__hero { top: var(--header-h); bottom: auto; width: 100%; padding: 14px var(--gutter) 0; align-items: flex-start; }
   .story__hero-inner { justify-items: center; text-align: center; gap: 14px; margin: 0 auto; }
-  .story__title { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+  .story__title { font-size: clamp(2rem, 9.4vw, 3.2rem); }
   .story__sub { font-size: 0.95rem; }
   .story__actions { justify-content: center; }
   .story__chip { display: none; }

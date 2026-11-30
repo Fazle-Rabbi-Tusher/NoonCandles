@@ -19,7 +19,7 @@
     },
     "header": {
       "type": "header",
-      "settings": { "logo_variant": "horizontal", "menu": "main-menu", "sticky": "always", "solid": false }
+      "settings": { "logo_variant": "horizontal", "menu": "main-menu", "sticky": "always", "solid": false, "tab_label": "Order", "tab_sub": "Dessert candles", "tab_link": "shopify://collections/all" }
     }
   },
   "order": ["announcement", "header"]
