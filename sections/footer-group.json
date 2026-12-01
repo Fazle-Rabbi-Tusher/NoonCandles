@@ -21,8 +21,9 @@
       "block_order": ["shop", "help", "legal"],
       "settings": {
         "show_stage": true,
-        "line_1": "All our",
-        "line_2": "candles",
+        "line_ar": "نوّرتونا",
+        "line": "You brought the light.",
+        "line_note": "Nawwartoona is said in Arabic to a welcome guest. It begins with our letter.",
         "tagline": "",
         "button_label": "Shop candles",
         "button_link": "shopify://collections/all",

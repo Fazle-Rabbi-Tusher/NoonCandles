@@ -51,7 +51,17 @@
         </div>
       {%- endif -%}
 
-      <p class="fs__type heavy"><span>{{ s.line_1 | escape }}</span> <span>{{ s.line_2 | escape }}</span></p>
+      {%- if s.line_ar != blank or s.line != blank -%}
+        <div class="fs__type">
+          {%- if s.line_ar != blank -%}
+            {%- comment -%} only the letters in this line are fetched, so it costs a few kilobytes {%- endcomment -%}
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&display=swap&text={{ s.line_ar | url_encode }}" media="print" onload="this.media='all'">
+            <p class="fs__ar" lang="ar" dir="rtl"><span>{{ s.line_ar | escape }}</span></p>
+          {%- endif -%}
+          {%- if s.line != blank -%}<p class="fs__line heavy"><span>{{ s.line | escape }}</span></p>{%- endif -%}
+          {%- if s.line_note != blank -%}<p class="fs__note"><span>{{ s.line_note | escape }}</span></p>{%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   {%- endif -%}
 
@@ -174,8 +184,9 @@
   "settings": [
     { "type": "header", "content": "3D candles" },
     { "type": "checkbox", "id": "show_stage", "label": "Show the 3D candles", "info": "Never shown on the cart and account pages.", "default": true },
-    { "type": "text", "id": "line_1", "label": "Big word 1", "default": "All our" },
-    { "type": "text", "id": "line_2", "label": "Big word 2", "default": "Candles" },
+    { "type": "text", "id": "line_ar", "label": "Sign-off in Arabic", "default": "نوّرتونا" },
+    { "type": "text", "id": "line", "label": "Sign-off in English", "default": "You brought the light." },
+    { "type": "text", "id": "line_note", "label": "Small line under it", "default": "Nawwartoona is said in Arabic to a welcome guest. It begins with our letter." },
     { "type": "textarea", "id": "tagline", "label": "Line on the card", "default": "Sweet enough to eat.\nPlease don’t." },
     { "type": "text", "id": "button_label", "label": "Button on the card", "default": "Shop candles" },
     { "type": "url", "id": "button_link", "label": "Button link" },

@@ -414,13 +414,15 @@
     "statement": {
       "type": "big-statement",
       "settings": {
-        "heading": "Every kind of candle, desserts included.",
-        "image": "shopify://shop_images/noon-berry-cup-cream.jpg",
-        "text": "Some scent a room, some are there to be looked at, and a few pass so well for pudding that we have to ask: <em>please don’t eat them.</em>",
-        "bg": "#F0EDE6",
-        "ink": "#4B0B19",
+        "heading": "Candles almost too pretty to light.",
+        "image": "shopify://shop_images/noon-market-table.jpg",
+        "text": "We make jars, tins, flowers and hearts, and desserts so convincing we have to ask: <em>please don’t eat them.</em>",
+        "bg": "#4B0B19",
+        "ink": "#F8EED5",
         "mark": "#829266",
-        "candles": true
+        "candles": true,
+        "seal": "shopify://shop_images/noon-tin-lid.jpg",
+        "glow": "#D98B4A"
       }
     },
     "feature-coupes": {

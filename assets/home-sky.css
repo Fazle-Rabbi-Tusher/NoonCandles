@@ -75,15 +75,26 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
 .sky .line { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: var(--line-h); display: flex; align-items: center; }
 .sky .line .line__item { font-size: var(--t-sub); }
 
-/* ---------- Big statement ---------- */
+/* ---------- Statement ---------- */
 .bigs { position: relative; isolation: isolate; overflow: clip; padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(64px, 8vw, 130px); background: var(--bigs-bg, var(--c-white)); text-align: center; }
 .bigs__title, .bigs__text { position: relative; z-index: 3; }
 .bigs__gl { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 .bigs.is-nogl .bigs__gl { display: none; }
+/* candlelight on the wall behind the arch; the top is a shade deeper, so the moving line above stays a line */
+.bigs--dark {
+  background:
+    radial-gradient(52% 44% at 50% 47%, color-mix(in srgb, var(--bigs-glow) 42%, transparent) 0%, color-mix(in srgb, var(--bigs-glow) 14%, transparent) 48%, transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bigs-bg) 62%, #000) 0%, var(--bigs-bg) 34%, var(--bigs-bg) 72%, color-mix(in srgb, var(--bigs-bg) 72%, #000) 100%);
+}
 .bigs__title { margin: 0 auto; max-width: 30em; font-size: var(--t-h); line-height: 1.25; letter-spacing: 0; color: var(--bigs-ink); }
-.bigs__photo { position: relative; z-index: 1; width: min(560px, 78vw); aspect-ratio: 1; margin: 1.6vw auto 0; }
+.bigs__frame { position: relative; z-index: 1; width: min(430px, 60vw); margin: clamp(22px, 2.4vw, 40px) auto 0; }
+.bigs__photo { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.6); transform: translateZ(0); }
+.bigs__seal { position: absolute; left: 50%; bottom: 0; width: 35%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; transform: translate(-50%, 50%); border: 5px solid var(--bigs-bg); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65); }
+.bigs__seal img { width: 100%; height: 100%; object-fit: cover; }
+.bigs--seal .bigs__text { margin-top: calc(min(430px, 60vw) * 0.175 + 26px); }
 .bigs__text { margin: 22px auto 0; max-width: 36em; font-size: var(--t-sub); line-height: 1.25; letter-spacing: 0; color: var(--bigs-ink); text-wrap: balance; }
-.bigs__text em { font-style: normal; padding: 0 0.16em; margin: 0 -0.06em; background: linear-gradient(var(--bigs-mark), var(--bigs-mark)) 0 62% / 100% 0.92em no-repeat; }
+.bigs--dark .bigs__text em { font-style: normal; color: color-mix(in srgb, var(--bigs-mark) 72%, var(--bigs-ink)); }
+.bigs:not(.bigs--dark) .bigs__text em { font-style: normal; padding: 0 0.16em; margin: 0 -0.06em; background: linear-gradient(var(--bigs-mark), var(--bigs-mark)) 0 62% / 100% 0.92em no-repeat; }
 
 /* ---------- Feature panel ---------- */
 .feat { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; color: var(--feat-ink, var(--c-cream)); isolation: isolate; background: var(--feat-shade); }
@@ -160,8 +171,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .grid-sky--candles .grid-sky__head:not(.is-nogl) { padding-bottom: 40vw; }
   .grid-sky--candles .grid-sky__head:not(.is-nogl) + .grid-sky__body { padding-top: 5vw; }
   .grid-sky__gl { inset: 0 0 -4vw; height: calc(100% + 4vw); }
-  .bigs--candles .bigs__photo { width: min(480px, 58vw); }
-  .bigs--candles .bigs__text { margin-top: 15vw; }
+  .bigs--candles .bigs__text, .bigs--seal .bigs__text { margin-top: 16vw; }
   .grid-sky__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 56vw; grid-template-areas: "w w" "a d" "t s" "f f" "c c"; gap: 10px; }
   .grid-sky__body { padding-top: 14vw; }
   .gs-tile--corner { align-self: start; height: 20vw; }
@@ -209,8 +219,9 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .sky__col--end { justify-items: center; text-align: center; }
   .sky__text { text-wrap: balance; }
   .bigs__title { font-size: var(--t-h); }
-  .bigs--candles .bigs__photo { margin-top: 8vw; }
-  .bigs--candles .bigs__text { margin-top: 24vw; }
+  .bigs__frame { margin-top: 7vw; }
+  .bigs--candles .bigs__text, .bigs--seal .bigs__text { margin-top: 22vw; }
+  .bigs__seal { border-width: 4px; }
   .bigs__text { font-size: var(--t-sub); line-height: 1.22; }
   .feat__in, .feat--right .feat__in { width: auto; padding: calc(var(--header-h) + 14px) var(--gutter) 18px; }
   .feat__title, .feat--right .feat__title { font-size: var(--t-h); }

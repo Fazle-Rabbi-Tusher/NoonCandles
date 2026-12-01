@@ -42,28 +42,17 @@
 .fs__tagline { position: absolute; left: clamp(18px, 2.2vw, 40px); top: clamp(16px, 2vw, 34px); margin: 0; color: var(--c-cherry); font-size: var(--t-sub); line-height: 1.25; }
 .fs__btn { position: absolute; right: clamp(18px, 2.2vw, 40px); bottom: clamp(16px, 2vw, 34px); }
 .footer .fs__btn { color: var(--c-cream); }
-.fs__type {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 4;
-  display: flex;
-  justify-content: center;
-  gap: 0.2em;
-  margin: 0;
-  overflow: hidden;
-  padding: 0.3em 0 0.4em;
-  font-size: var(--t-h);
-  line-height: 1.25;
-  letter-spacing: 0;
-  color: var(--c-cream);
-  white-space: nowrap;
-  pointer-events: none;
-}
+/* the sign-off at the foot of the stage: Arabic, English, and what it means */
+.fs__type { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: grid; justify-items: center; gap: 2px; padding: 0 var(--gutter) clamp(14px, 1.6vw, 24px); color: var(--c-cream); text-align: center; pointer-events: none; }
+.fs__type p { margin: 0; overflow: hidden; }
 .fs__type span { display: block; transition: transform 1.1s var(--ease-out); }
-.fs__type span + span { transition-delay: 0.12s; }
+.fs__type p:nth-of-type(2) span { transition-delay: 0.12s; }
+.fs__type p:nth-of-type(3) span { transition-delay: 0.22s; }
 .js .fs:not(.is-in) .fs__type span { transform: translateY(125%); }
+/* Arabic letters are drawn smaller than Latin ones, so the line is set larger to look the same size */
+.fs__ar { font-family: 'Rakkas', 'Geeza Pro', 'Noto Naskh Arabic', 'Segoe UI', serif; font-weight: 400; font-size: calc(var(--t-h) * 1.7); line-height: 1.5; }
+.fs__line { font-size: var(--t-h); line-height: 1.25; letter-spacing: 0; padding-bottom: 0.06em; }
+.fs__note { max-width: 44ch; padding-top: 8px; font-size: var(--t-body); line-height: 1.45; text-wrap: balance; color: rgba(var(--c-cream-rgb), 0.82); }
 
 /* ---------- Directory ---------- */
 .footer__body { padding-top: clamp(36px, 4vw, 64px); padding-bottom: 26px; }
@@ -110,7 +99,7 @@
   .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 749px) {
-  .fs { height: clamp(500px, 78svh, 680px); }
+  .fs { height: clamp(570px, 80svh, 700px); }
   .fs__card { left: 4%; right: 4%; top: 10%; height: 36%; }
   .fs__tagline, .fs__btn { display: none; }
 
@@ -122,4 +111,7 @@
   .footer__heading { font-size: var(--t-sub); margin-bottom: 8px; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 359px) { .footer__cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359px) {
+  .footer__cols { grid-template-columns: minmax(0, 1fr); }
+  .fs__ar { font-size: calc(var(--t-h) * 1.4); }
+}

@@ -1,16 +1,27 @@
 {%- comment -%}
-  Big statement: a headline from edge to edge, a photo set over its foot, a heavy paragraph,
-  and Noon's candles in 3D floating beside the photo (assets/candles-3d.js).
+  Statement: a headline, a photo in an arch with a round photo set at its foot like a seal, a short
+  paragraph, and Noon's candles in 3D floating beside the arch (assets/candles-3d.js).
+  Looks after itself on a dark or a pale background (bigs--dark).
 {%- endcomment -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign lightness = s.bg | color_extract: 'lightness' | plus: 0
+-%}
 {{ 'home-sky.css' | asset_url | stylesheet_tag }}
 {%- if s.candles -%}<script type="module" src="{{ 'candles-3d.js' | asset_url }}"></script>{%- endif -%}
-<section class="bigs{% if s.candles %} bigs--candles{% endif %}"{% if s.candles %} data-candles="float" data-shapes="{{ 'candles-shapes.js' | asset_url }}"{% endif %} style="--bigs-bg: {{ s.bg }}; --bigs-ink: {{ s.ink }}; --bigs-mark: {{ s.mark }};">
+<section class="bigs{% if lightness < 45 %} bigs--dark{% endif %}{% if s.image != blank and s.seal != blank %} bigs--seal{% endif %}{% if s.candles %} bigs--candles{% endif %}"{% if s.candles %} data-candles="float" data-shapes="{{ 'candles-shapes.js' | asset_url }}"{% endif %} style="--bigs-bg: {{ s.bg }}; --bigs-ink: {{ s.ink }}; --bigs-mark: {{ s.mark }}; --bigs-glow: {{ s.glow }};">
   {%- if s.candles -%}<canvas class="bigs__gl" data-c3-float aria-hidden="true"></canvas>{%- endif -%}
   <h2 class="bigs__title heavy" data-split>{{ s.heading | escape }}</h2>
   {%- if s.image != blank -%}
-    <div class="bigs__photo zoom" data-c3-around>
-      {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 750px) 560px, 78vw', alt: s.image.alt }}
+    <div class="bigs__frame" data-c3-around>
+      <div class="bigs__photo zoom">
+        {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 990px) 430px, 60vw', alt: s.image.alt }}
+      </div>
+      {%- if s.seal != blank -%}
+        <div class="bigs__seal">
+          {{ s.seal | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200, 350, 500', sizes: '(min-width: 990px) 150px, 26vw', alt: s.seal.alt }}
+        </div>
+      {%- endif -%}
     </div>
   {%- endif -%}
   {%- if s.text != blank -%}<p class="bigs__text heavy" data-split>{{ s.text }}</p>{%- endif -%}
@@ -20,12 +31,14 @@
 {
   "name": "Big statement",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Headline", "default": "Every kind of candle, desserts included." },
-    { "type": "image_picker", "id": "image", "label": "Photo" },
-    { "type": "inline_richtext", "id": "text", "label": "Paragraph", "info": "Words in italics take the highlight colour.", "default": "Some scent a room, some are there to be looked at, and a few pass so well for pudding that we have to ask: <em>please don’t eat them.</em>" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Candles almost too pretty to light." },
+    { "type": "image_picker", "id": "image", "label": "Photo in the arch", "info": "Upright photos work best." },
+    { "type": "image_picker", "id": "seal", "label": "Round photo at its foot", "info": "Square photos work best." },
+    { "type": "inline_richtext", "id": "text", "label": "Paragraph", "info": "Words in italics take the highlight colour.", "default": "We make jars, tins, flowers and hearts, and desserts so convincing we have to ask: <em>please don’t eat them.</em>" },
     { "type": "checkbox", "id": "candles", "label": "Float 3D candles beside the photo", "info": "Needs a photo.", "default": true },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#F0EDE6" },
-    { "type": "color", "id": "ink", "label": "Headline colour", "default": "#4B0B19" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#4B0B19" },
+    { "type": "color", "id": "glow", "label": "Glow behind the photo", "default": "#D98B4A" },
+    { "type": "color", "id": "ink", "label": "Headline colour", "default": "#F8EED5" },
     { "type": "color", "id": "mark", "label": "Highlight colour", "default": "#829266" }
   ],
   "presets": [{ "name": "Big statement" }]

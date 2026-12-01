@@ -664,8 +664,8 @@ async function initWindow(root) {
   // m = the portrait (phone) placement, in world units
   const stage = createStage(back, [
     { make: strawberryCoupe, scale: 1.0, pos: [0.2, 0.36, 0], m: { scale: 0.66, pos: [0, 0.56, 0] }, tilt: -0.16, lean: 0.2, spin: 0.3, rise: 0.7, delay: 0, flameBlend: THREE.NormalBlending, haloOpacity: 0.3 },
-    { make: jellyBundt, scale: 0.62, pos: [2.6, -1.38, -0.6], m: { scale: 0.4, pos: [0.66, -0.92, -0.2] }, tilt: 0.2, lean: 0.24, spin: -0.24, rise: 0.1, delay: 0.25 },
-    { make: mangoMatchaJar, scale: 0.7, pos: [-2.45, -1.42, -0.8], m: { scale: 0.46, pos: [-0.7, -0.88, 0] }, tilt: -0.24, lean: 0.1, spin: 0.26, rise: 0.1, delay: 0.4 },
+    { make: jellyBundt, scale: 0.62, pos: [2.6, -1.38, -0.6], m: { scale: 0.36, pos: [0.68, -0.66, -0.2] }, tilt: 0.2, lean: 0.24, spin: -0.24, rise: 0.1, delay: 0.25 },
+    { make: mangoMatchaJar, scale: 0.7, pos: [-2.45, -1.42, -0.8], m: { scale: 0.4, pos: [-0.7, -0.64, 0] }, tilt: -0.24, lean: 0.1, spin: 0.26, rise: 0.1, delay: 0.4 },
     { make: roundPeony('red'), scale: 0.56, pos: [-2.5, 1.62, 0.5], m: { scale: 0.34, pos: [-0.74, 1.56, 0.4] }, tilt: 0.14, lean: 1, spin: 0.16, rise: 0.9, delay: 0.5 },
     { make: heartPeony('lavender'), scale: 0.5, pos: [2.55, 1.6, 0.7], m: { scale: 0.31, pos: [0.76, 1.54, 0.5] }, tilt: -0.12, lean: 1.15, sway: 0.4, rise: 1.1, delay: 0.55 },
     { make: strawberryCandle, scale: 0.46, pos: [-3.5, -0.98, 0], m: null, tilt: -0.3, lean: 0.2, spin: 0.36, rise: 0.2, delay: 0.6 },
@@ -687,14 +687,18 @@ async function initWindow(root) {
     front.width = Math.round(W * dpr);
     front.height = Math.round(H * dpr);
     const aspect = W / H;
-    const portrait = aspect < 0.85;
-    rig.scale.setScalar(portrait ? 1 : clamp(aspect / 1.55, 0.5, 1));
+    const portrait = aspect < 1;
+    const fit = portrait ? 1 : clamp(aspect / 1.55, 0.5, 1);
+    rig.scale.setScalar(fit);
     const spread = clamp(aspect / 0.46, 1, 1.5);
     items.forEach((it) => {
       const c = portrait ? it.m : it;
       it.show(!!c);
       if (!c) return;
-      it.at = portrait ? [c.pos[0] * spread, c.pos[1], c.pos[2]] : c.pos;
+      // on narrower screens everything shrinks and draws in, but keeps its height on the stage: the flowers
+      // stay above the card's cut, and the others below it
+      const low = W > 749 && c.pos[1] < 0 ? 0.28 : 0; // the card reaches further down on tablets than on phones
+      it.at = portrait ? [c.pos[0] * spread, c.pos[1] - low, c.pos[2]] : [c.pos[0], c.pos[1] / fit, c.pos[2]];
       it.holder.scale.setScalar(c.scale);
     });
     const r = card.getBoundingClientRect();
@@ -734,17 +738,17 @@ async function initWindow(root) {
 // photo, h is the candle's height as a share of the photo, y its centre (0 = photo's top, 1 = its foot).
 // On narrow screens the candles hang over the photo's edges instead (m: x, y in photo widths/heights).
 const FLOATERS = [
-  { make: strawberryCoupe, side: -1, x: 0.6, y: 0.5, h: 0.8, m: { x: 0.0, y: 0.84, h: 0.62 }, tilt: 0.12, lean: 0.16, spin: 0.26, drift: 1, delay: 0.05 },
-  { make: jellyBundt, side: 1, x: 0.44, y: 0.58, h: 0.62, m: { x: 1.0, y: 0.88, h: 0.46 }, tilt: -0.1, lean: 0.26, spin: -0.2, drift: 0.8, delay: 0.18 },
-  { make: roundPeony('red'), side: 1, x: 0.78, y: 0.08, h: 0.34, m: { x: 1.04, y: 0.2, h: 0.34 }, tilt: 0.12, lean: 0.92, spin: 0.14, drift: 1.6, delay: 0.32 },
-  { make: heartPeony('lavender'), side: -1, x: 0.2, y: 0.1, h: 0.3, m: { x: -0.03, y: 0.2, h: 0.32 }, tilt: -0.1, lean: 1.15, sway: 0.45, drift: 1.8, delay: 0.4 },
+  { make: strawberryCoupe, side: -1, x: 0.6, y: 0.5, h: 0.8, m: { x: -0.06, y: 0.86, h: 0.52 }, tilt: 0.12, lean: 0.16, spin: 0.26, drift: 1, delay: 0.05 },
+  { make: jellyBundt, side: 1, x: 0.44, y: 0.58, h: 0.62, m: { x: 1.04, y: 0.89, h: 0.385 }, tilt: -0.1, lean: 0.26, spin: -0.2, drift: 0.8, delay: 0.18 },
+  { make: roundPeony('peach'), side: 1, x: 0.78, y: 0.08, h: 0.34, m: { x: 1.04, y: 0.13, h: 0.27 }, tilt: 0.12, lean: 0.92, spin: 0.14, drift: 1.6, delay: 0.32 },
+  { make: heartPeony('lavender'), side: -1, x: 0.2, y: 0.1, h: 0.3, m: { x: -0.05, y: 0.12, h: 0.26 }, tilt: -0.1, lean: 1.15, sway: 0.45, drift: 1.8, delay: 0.4 },
   { make: strawberryMatchaJar, side: -1, x: 0.16, y: 0.96, h: 0.34, m: null, tilt: -0.24, lean: 0.12, spin: -0.3, drift: 1.4, delay: 0.42 },
   { make: mangoMatchaJar, side: 1, x: 0.83, y: 1.0, h: 0.33, m: null, tilt: 0.2, lean: 0.14, spin: 0.26, drift: 1.3, delay: 0.5 }
 ];
 
 // The photo grid's headline. x and y are shares of the canvas, w the candle's size as a share of its width.
 const FIELD = [
-  { make: roundPeony('peach'), x: 0.13, y: 0.76, w: 0.185, m: { x: 0.2, y: 0.81, w: 0.28 }, tilt: 0.16, lean: 0.92, spin: 0.13, drift: 1, delay: 0.05 },
+  { make: roundPeony('red'), x: 0.13, y: 0.76, w: 0.185, m: { x: 0.2, y: 0.81, w: 0.28 }, tilt: 0.16, lean: 0.92, spin: 0.13, drift: 1, delay: 0.05 },
   { make: heartPeony('peach'), x: 0.87, y: 0.75, w: 0.17, m: { x: 0.79, y: 0.805, w: 0.27 }, tilt: -0.14, lean: 1.15, sway: 0.4, drift: 1.2, delay: 0.15 },
   { make: heartPeony('lavender'), x: 0.145, y: 0.13, w: 0.115, m: { x: 0.13, y: 0.075, w: 0.17 }, tilt: 0.2, lean: 1.15, sway: 0.5, drift: 1.2, delay: 0.3 },
   { make: roundPeony('lavender'), x: 0.86, y: 0.13, w: 0.125, m: { x: 0.87, y: 0.075, w: 0.17 }, tilt: -0.2, lean: 0.95, spin: -0.15, drift: 1.2, delay: 0.38 },
@@ -758,8 +762,9 @@ async function initFloat(root, list) {
   const around = root.querySelector('[data-c3-around]');
   const field = list === FIELD;
   if (!canvas || (!around && !field)) return;
-  // light behind the flame, so it is drawn as it is rather than added to the pale background
-  const stage = createStage(canvas, list.map((f) => ({ ...f, flameBlend: THREE.NormalBlending, haloOpacity: 0.35 })));
+  // on a pale background the flame is drawn as it is; on a dark one it adds its light, as a real one does
+  const dark = root.classList.contains('bigs--dark');
+  const stage = createStage(canvas, list.map((f) => ({ ...f, flameBlend: dark ? THREE.AdditiveBlending : THREE.NormalBlending, haloOpacity: dark ? 0.85 : 0.35 })));
   if (!stage) {
     root.classList.add('is-nogl');
     return;
