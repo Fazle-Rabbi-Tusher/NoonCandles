@@ -1,8 +1,13 @@
-{%- comment -%} Photo grid: a headline with a photo set in the line, then the range on a sky {%- endcomment -%}
+{%- comment -%}
+  Photo grid: a headline with a photo set in the line, then the range on a sky.
+  Flower and fruit candles in 3D can float round the headline (assets/candles-3d.js).
+{%- endcomment -%}
 {%- assign s = section.settings -%}
 {{ 'home-sky.css' | asset_url | stylesheet_tag }}
-<section class="grid-sky" style="--gs-bg: {{ s.bg }}; --gs-ink: {{ s.ink }}; --gs-foot: {{ s.foot }};">
-  <div class="grid-sky__head">
+{%- if s.candles -%}<script type="module" src="{{ 'candles-3d.js' | asset_url }}"></script>{%- endif -%}
+<section class="grid-sky{% if s.candles %} grid-sky--candles{% endif %}" style="--gs-bg: {{ s.bg }}; --gs-ink: {{ s.ink }}; --gs-foot: {{ s.foot }};">
+  <div class="grid-sky__head"{% if s.candles %} data-candles="field" data-shapes="{{ 'candles-shapes.js' | asset_url }}"{% endif %}>
+    {%- if s.candles -%}<canvas class="grid-sky__gl" data-c3-float aria-hidden="true"></canvas>{%- endif -%}
     {%- if s.label != blank -%}<p class="grid-sky__label">{{ s.label | escape }}</p>{%- endif -%}
     <h2 class="grid-sky__title heavy" data-split>
       {{- s.before | escape }}
@@ -53,6 +58,7 @@
     { "type": "image_picker", "id": "inline_image", "label": "Photo in the headline" },
     { "type": "text", "id": "after", "label": "Headline after the photo", "default": "like flowers, fruit and hearts" },
     { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "candles", "label": "Float 3D flower candles round the headline", "default": true },
     { "type": "image_picker", "id": "sky_image", "label": "Sky photo" },
     { "type": "color", "id": "bg", "label": "Top colour", "default": "#F0EDE6" },
     { "type": "color", "id": "ink", "label": "Headline colour", "default": "#4B0B19" },

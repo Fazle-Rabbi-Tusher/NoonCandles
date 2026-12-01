@@ -55,7 +55,15 @@ They show in the Events section on the home page (`sections/events.liquid`), on 
 
 ## 3D candles
 
-`assets/candles-3d.js` (three.js from jsDelivr) draws Noon's candles in two places: beside the photo in the big statement, and passing through the oval in the footer. Both are still under reduced motion, stop off screen, and fall back when the browser has no WebGL.
+`assets/candles-3d.js` (three.js from jsDelivr) draws Noon's candles in three places: beside the photo in the big statement, round the photo grid's headline, and passing through the oval in the footer. They are still under reduced motion, stop off screen, and fall back when the browser has no WebGL.
+
+`assets/candles-shapes.js` holds the forms, modelled from the product photos. The petals of the heart and round peonies are traced from the photos point by point. It runs in a background worker, so scrolling stays smooth while the candles are built, and each section passes its address in `data-shapes`.
+
+To add a candle: write its form in `candles-shapes.js` and list it in `SHAPES`, give it wax in `candles-3d.js` (see `jellyBundt`), then place it in `FLOATERS`, `FIELD` or the footer's list.
+
+## Scroll story
+
+`sections/scroll-story.liquid`: the lit candle in its arch, the zoom into the flame, then the Noon mark. The photo is the setting "Lit candle photo", and the flame's position in it is set beside it. Phones get the same story; the stage is as tall as the screen with the address bar hidden.
 
 ## Features
 

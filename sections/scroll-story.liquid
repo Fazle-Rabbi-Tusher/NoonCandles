@@ -2,8 +2,7 @@
   Scroll story — scrubbed frame by frame by scroll.
   1 bright hero: headline + product photo in an arch → 2 the room dims, the arch becomes a window
   onto a real candle photo → 3 the candle lights, the arch opens and we zoom into the flame
-  → 4 its light floods the screen, the Noon ن appears (the flame is its dot)
-  → 5 the light splits into two orbs (product photos) → 6 a cluster of photo orbs + stats.
+  → 4 its light floods the screen and the Noon ن appears (the flame is its dot).
   Timeline: assets/scroll-story.js · visuals: assets/scroll-story.css
 {%- endcomment -%}
 {{ 'scroll-story.css' | asset_url | stylesheet_tag }}
@@ -45,8 +44,8 @@
           data-fx="{{ s.flame_x | divided_by: 100.0 }}"
           data-fy="{{ s.flame_y | divided_by: 100.0 }}"
         >
-          {{ zoom_img | image_url: width: 1600 | image_tag: loading: 'eager', class: 'story__photo-sharp', widths: '800, 1200, 1600', sizes: '100vw', alt: '' }}
-          {{ zoom_img | image_url: width: 90 | image_tag: loading: 'eager', class: 'story__photo-soft', data-sq-soft: '', alt: '' }}
+          {{ zoom_img | image_url: width: 1600 | image_tag: loading: 'eager', class: 'story__photo-sharp', widths: '800, 1200, 1600', sizes: '(min-width: 900px) 100vw, 160vw', alt: '' }}
+          {{ zoom_img | image_url: width: 480 | image_tag: loading: 'eager', class: 'story__photo-soft', data-sq-soft: '', alt: '' }}
         </div>
         <div class="story__shade" data-layer="shade"></div>
       {%- endif -%}
@@ -95,67 +94,13 @@
       {%- if s.statement_text != blank -%}<p class="story__sub">{{ s.statement_text | escape }}</p>{%- endif -%}
     </div>
 
-    {%- comment -%} 4–6 · light floods the screen {%- endcomment -%}
+    {%- comment -%} 4 · light floods the screen, and the mark appears {%- endcomment -%}
     <div class="story__flood" data-layer="flood" aria-hidden="true"></div>
     <div class="story__fill" data-layer="fill" aria-hidden="true">
-      <div class="story__dusk" data-layer="dusk"></div>
-      <div class="story__dim" data-layer="dim"></div>
-
       <div class="story__mark" data-layer="mark">
         {% render 'logo', variant: 'mark' %}
         {%- if s.mark_caption != blank -%}<p class="story__mark-caption">{{ s.mark_caption | escape }}</p>{%- endif -%}
       </div>
-
-      {%- for pair in (1..2) -%}
-        {%- if pair == 1 -%}{%- assign orb_img = s.orb_b_image -%}{%- assign orb_id = 'b' -%}{%- else -%}{%- assign orb_img = s.orb_a_image -%}{%- assign orb_id = 'a' -%}{%- endif -%}
-        <div class="story__orb orb {% if orb_img %}orb--photo{% else %}orb--lit{% endif %}" data-orb="{{ orb_id }}">
-          {%- if orb_img -%}
-            {{ orb_img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '90vmin', alt: '' }}
-          {%- else -%}
-            <span class="orb__flame"></span>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-
-      {%- for i in (1..10) -%}
-        {%- liquid
-          assign photo = nil
-          if i <= 6
-            assign key = 'photo_' | append: i
-            assign photo = s[key]
-          endif
-        -%}
-        <div class="story__orb orb {% if photo %}orb--photo{% else %}orb--lit orb--small{% endif %}" data-orb="s{{ i }}">
-          {%- if photo -%}
-            {{ photo | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 500, 700', sizes: '40vw', alt: '' }}
-          {%- else -%}
-            <span class="orb__flame"></span>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-    </div>
-
-    {%- comment -%} 6 · finale {%- endcomment -%}
-    <div class="story__final" data-layer="final">
-      <div class="story__final-copy">
-        {%- if s.final_eyebrow != blank -%}<span class="story__eyebrow story__eyebrow--dot">{{ s.final_eyebrow | escape }}</span>{%- endif -%}
-        <h2 class="story__title story__title--md">{{ s.final_heading }}</h2>
-        {%- if s.final_button_label != blank -%}
-          <a class="btn btn--light" href="{{ s.final_button_link | default: routes.all_products_collection_url }}">
-            <span>{{ s.final_button_label | escape }}</span>
-          </a>
-        {%- endif -%}
-      </div>
-      {%- if section.blocks.size > 0 -%}
-        <dl class="story__stats">
-          {%- for block in section.blocks -%}
-            <div class="story__stat" {{ block.shopify_attributes }}>
-              <dt>{{ block.settings.label | escape }}</dt>
-              <dd>{{ block.settings.value | escape }}</dd>
-            </div>
-          {%- endfor -%}
-        </dl>
-      {%- endif -%}
     </div>
   </div>
 </section>
@@ -164,7 +109,6 @@
 {
   "name": "Scroll story",
   "class": "story-section",
-  "max_blocks": 3,
   "settings": [
     {
       "type": "paragraph",
@@ -175,11 +119,11 @@
       "id": "length",
       "label": "Scroll length",
       "info": "Longer = slower animation.",
-      "min": 400,
-      "max": 1200,
+      "min": 250,
+      "max": 800,
       "step": 50,
       "unit": "vh",
-      "default": 800
+      "default": 400
     },
     { "type": "header", "content": "1 · Hero" },
     { "type": "image_picker", "id": "hero_photo", "label": "Hero photo (in the arch)", "info": "A bright product photo. Portrait works best." },
@@ -200,8 +144,6 @@
     },
     { "type": "range", "id": "flame_x", "label": "Flame position across", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 51 },
     { "type": "range", "id": "flame_y", "label": "Flame position down", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 49 },
-    { "type": "image_picker", "id": "orb_a_image", "label": "Split orb photo 1", "info": "The light splits into two orbs. Show a product in each." },
-    { "type": "image_picker", "id": "orb_b_image", "label": "Split orb photo 2" },
     { "type": "header", "content": "3 · Into the flame" },
     {
       "type": "inline_richtext",
@@ -210,48 +152,8 @@
       "default": "Noon is the Arabic letter ن."
     },
     { "type": "text", "id": "statement_text", "label": "Text", "default": "Sweet enough to eat. Please don’t." },
-    { "type": "text", "id": "mark_caption", "label": "Caption under the logo", "default": "Our flame is the dot of the ن." },
-    { "type": "header", "content": "4 · Finale" },
-    { "type": "text", "id": "final_eyebrow", "label": "Eyebrow", "default": "What we make" },
-    {
-      "type": "inline_richtext",
-      "id": "final_heading",
-      "label": "Heading",
-      "default": "A good first burn melts right to the edge."
-    },
-    { "type": "text", "id": "final_button_label", "label": "Button label", "default": "Shop candles" },
-    { "type": "url", "id": "final_button_link", "label": "Button link" },
-    {
-      "type": "header",
-      "content": "Photos in the final orbs",
-      "info": "Square-ish product photos work best. Empty slots show glowing flames."
-    },
-    { "type": "image_picker", "id": "photo_1", "label": "Photo 1 (large, left)" },
-    { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
-    { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
-    { "type": "image_picker", "id": "photo_4", "label": "Photo 4" },
-    { "type": "image_picker", "id": "photo_5", "label": "Photo 5" },
-    { "type": "image_picker", "id": "photo_6", "label": "Photo 6" }
+    { "type": "text", "id": "mark_caption", "label": "Caption under the logo", "default": "Our flame is the dot of the ن." }
   ],
-  "blocks": [
-    {
-      "type": "stat",
-      "name": "Stat",
-      "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Wick" },
-        { "type": "text", "id": "value", "label": "Value", "default": "20+" }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Scroll story",
-      "blocks": [
-        { "type": "stat", "settings": { "label": "Wick", "value": "Trim it to 5 mm" } },
-        { "type": "stat", "settings": { "label": "Each burn", "value": "Three hours at most" } },
-        { "type": "stat", "settings": { "label": "Wax", "value": "Soy blend · cotton wicks" } }
-      ]
-    }
-  ]
+  "presets": [{ "name": "Scroll story" }]
 }
 {% endschema %}

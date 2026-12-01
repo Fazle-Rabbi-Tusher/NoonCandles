@@ -1,6 +1,6 @@
 /* ==========================================================================
    Noon Candles — Scroll story
-   Bright hero → arch window onto a lit candle → zoom into the flame → light floods → orbs.
+   Bright hero → arch window onto a lit candle → zoom into the flame → light floods → the mark.
    Positions / opacity are driven by assets/scroll-story.js
    ========================================================================== */
 
@@ -9,7 +9,7 @@
   --fx: 50%;
   --fy: 50%;
   position: relative;
-  height: var(--story-length, 800vh);
+  height: var(--story-length, 400vh);
   background: var(--c-white);
   color: var(--story-ink);
 }
@@ -19,7 +19,7 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh; /* the tallest the screen gets, so no strip shows below when a phone's address bar hides */
   overflow: hidden;
   isolation: isolate;
   contain: layout paint;
@@ -91,7 +91,7 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  background: radial-gradient(circle, var(--c-white) 0%, var(--c-cream) 30%, var(--c-cream) 50%, rgba(248, 238, 213, 0.6) 62%, rgba(248, 238, 213, 0) 72%);
+  background: radial-gradient(circle, var(--c-cream) 0%, var(--c-cream) 30%, var(--c-cream) 50%, rgba(var(--c-cream-rgb), 0.6) 62%, rgba(var(--c-cream-rgb), 0) 72%);
   will-change: transform, opacity;
 }
 .story__glow::after {
@@ -156,32 +156,6 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   opacity: 0.75;
 }
 .orb--bokeh { background: radial-gradient(circle at 50% 60%, rgba(255, 190, 120, 0.16), rgba(75, 11, 25, 0.12) 60%, rgba(248, 238, 213, 0.05)); }
-.orb--lit {
-  background:
-    radial-gradient(circle at 50% 56%, rgba(255, 230, 170, 0.55) 0%, rgba(255, 180, 100, 0.22) 20%, rgba(255, 140, 60, 0.06) 42%, transparent 60%),
-    linear-gradient(180deg, rgba(22, 2, 7, 0.32) 0%, rgba(75, 11, 25, 0.12) 55%, rgba(248, 238, 213, 0.14) 100%);
-}
-.orb--photo { overflow: hidden; background: var(--c-cream); }
-.orb--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.orb--small::after { padding: 1px; }
-.orb__flame {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 36%;
-  height: 36%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 247, 228, 0.92) 0%, rgba(255, 216, 156, 0.55) 16%, rgba(255, 172, 92, 0.22) 38%, rgba(255, 140, 60, 0.06) 56%, transparent 70%);
-  filter: blur(3px);
-  animation: orb-glow 3.6s ease-in-out infinite;
-}
-@keyframes orb-glow {
-  0%, 100% { opacity: 0.82; transform: translate(-50%, -50%) scale(1); }
-  31% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
-  57% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.98); }
-  79% { opacity: 0.97; transform: translate(-50%, -50%) scale(1.03); }
-}
 
 /* ---------- Hero copy (bright) ---------- */
 .story__hero {
@@ -248,7 +222,7 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
 .story__down {
   position: absolute;
   left: 50%;
-  bottom: clamp(18px, 4vh, 40px);
+  bottom: calc(100lvh - 100svh + clamp(18px, 4vh, 40px));
   width: 58px;
   height: 58px;
   margin-left: -29px;
@@ -289,15 +263,8 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   inset: 0;
   z-index: 5;
   opacity: 0;
-  background: radial-gradient(circle at 50% 46%, var(--c-white) 0%, var(--c-cream) 55%, var(--c-cream) 100%);
+  background: radial-gradient(circle at 50% 46%, var(--c-cream) 0%, var(--c-cream) 30%, var(--c-white) 78%);
 }
-.story__dusk {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c-cherry) 62%, #000) 0%, var(--c-cherry) 36%, color-mix(in srgb, var(--c-cherry) 88%, var(--c-cream)) 74%, color-mix(in srgb, var(--c-cherry) 72%, var(--c-cream)) 100%);
-}
-.story__dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-cherry) 55%, #000); opacity: 0; }
 .story__mark {
   position: absolute;
   left: 50%;
@@ -315,23 +282,6 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
 .story__mark .noon-flame { filter: drop-shadow(0 0 18px rgba(255, 160, 80, 0.8)); animation: flame-flicker 1.6s ease-in-out infinite; }
 .story__mark-caption { font-family: var(--font-heavy); font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: 0; color: var(--c-cherry); }
 
-/* ---------- Finale ---------- */
-.story__final { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; }
-.story__final.is-live { pointer-events: auto; }
-.story__final-copy {
-  position: absolute;
-  left: var(--gutter);
-  bottom: clamp(28px, 7vh, 72px);
-  width: min(680px, calc(100% - var(--gutter) * 2));
-  display: grid;
-  gap: 20px;
-  justify-items: start;
-}
-.story__stats { position: absolute; right: var(--gutter); top: 30%; width: min(380px, 32vw); margin: 0; display: grid; }
-.story__stat { padding: 18px 0 20px; border-top: 1px solid rgba(var(--c-cream-rgb), 0.22); }
-.story__stat dt { font-size: 0.95rem; color: var(--c-cream); text-shadow: 0 0 14px rgba(var(--c-cherry-rgb), 0.95); }
-.story__stat dd { margin: 6px 0 0; font-family: var(--font-heavy); font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.1; letter-spacing: 0; color: var(--c-cream); text-shadow: 0 0 18px rgba(var(--c-cherry-rgb), 0.95), 0 1px 3px rgba(var(--c-cherry-rgb), 0.7); }
-
 /* ---------- Phones: text on top, arch below ---------- */
 @media (max-width: 899px) {
   .story__hero { top: var(--header-h); bottom: auto; width: 100%; padding: 14px var(--gutter) 0; align-items: flex-start; }
@@ -340,14 +290,10 @@ main > .story-section:first-child .story { margin-top: calc(-1 * var(--header-h)
   .story__sub { font-size: 0.95rem; }
   .story__actions { justify-content: center; }
   .story__chip { display: none; }
-  .story__stats { left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + 8px); width: auto; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .story__stat { padding: 10px 0 0; }
-  .story__stat dt { font-size: 0.72rem; }
-  .story__stat dd { font-size: 1rem; }
 }
 
 /* Without JS: just the bright hero */
 html.no-js .story { height: auto; }
 html.no-js .story__stage { position: relative; min-height: 100vh; }
 html.no-js .story__frame { left: 58%; top: 12%; width: 34vw; height: 76vh; border-radius: 999px 999px 24px 24px; }
-html.no-js .story__photo, html.no-js .story__shade, html.no-js .story__fill, html.no-js .story__final, html.no-js .story__down, html.no-js .story__statement, html.no-js .story__night { display: none; }
+html.no-js .story__photo, html.no-js .story__shade, html.no-js .story__fill, html.no-js .story__down, html.no-js .story__statement, html.no-js .story__night { display: none; }

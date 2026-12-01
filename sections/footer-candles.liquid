@@ -24,7 +24,7 @@
 <footer class="footer{% if stage %} footer--stage{% endif %}" style="--fs-mid: {{ s.mid }}; --fs-base: {{ s.base }}; --fs-card: {{ s.card }};">
   {%- if stage -%}
     <script type="module" src="{{ 'candles-3d.js' | asset_url }}"></script>
-    <div class="fs" data-candles="window">
+    <div class="fs" data-candles="window" data-shapes="{{ 'candles-shapes.js' | asset_url }}">
       <canvas class="fs__gl fs__gl--back" data-c3-back aria-hidden="true"></canvas>
 
       <div class="fs__card" data-c3-card>

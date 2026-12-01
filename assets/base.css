@@ -208,7 +208,6 @@ h3, .h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 /* the icons inherit the header's colour; fading it again on them made the cart lag seconds behind */
 .header__icons .icon-btn { transition: background-color 0.35s; }
 .header-wrapper.is-on-dark .header { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--c-cream); }
-.header-wrapper.is-on-dark.is-over-story .header { background: color-mix(in srgb, var(--c-cherry) 62%, #000); }
 .header-wrapper.is-on-dark .header__logo { color: var(--c-cream); }
 .header-wrapper.is-on-dark .header__menu { gap: 6px; }
 .header-wrapper.is-on-dark .header__menu-link { background: rgba(var(--c-cherry-rgb), 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--c-cream); }

@@ -5,7 +5,7 @@
 {%- assign s = section.settings -%}
 {{ 'home-sky.css' | asset_url | stylesheet_tag }}
 {%- if s.candles -%}<script type="module" src="{{ 'candles-3d.js' | asset_url }}"></script>{%- endif -%}
-<section class="bigs{% if s.candles %} bigs--candles{% endif %}"{% if s.candles %} data-candles="float"{% endif %} style="--bigs-bg: {{ s.bg }}; --bigs-ink: {{ s.ink }}; --bigs-mark: {{ s.mark }};">
+<section class="bigs{% if s.candles %} bigs--candles{% endif %}"{% if s.candles %} data-candles="float" data-shapes="{{ 'candles-shapes.js' | asset_url }}"{% endif %} style="--bigs-bg: {{ s.bg }}; --bigs-ink: {{ s.ink }}; --bigs-mark: {{ s.mark }};">
   {%- if s.candles -%}<canvas class="bigs__gl" data-c3-float aria-hidden="true"></canvas>{%- endif -%}
   <h2 class="bigs__title heavy" data-split>{{ s.heading | escape }}</h2>
   {%- if s.image != blank -%}
