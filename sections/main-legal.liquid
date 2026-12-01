@@ -1,0 +1,24 @@
+{%- comment -%} A legal document: every legal page listed beside the text. Used by templates/page.legal.json {%- endcomment -%}
+{{ 'legal.css' | asset_url | stylesheet_tag }}
+<div class="legal">
+  <div class="page-width legal__grid">
+    <nav class="legal__nav" aria-label="{{ 'legal.title' | t }}">
+      <p class="legal__nav-title">{{ 'legal.title' | t }}</p>
+      <ul class="list-unstyled" role="list">{% render 'legal-links', current: page.url %}</ul>
+    </nav>
+    <article class="legal__doc">
+      <h1 class="legal__title">{{ page.title | escape }}</h1>
+      <div class="rte legal__text">{{ page.content }}</div>
+      {%- if pages['contact'].title != blank -%}
+        <p class="legal__help">{{ 'legal.help_html' | t: link: pages['contact'].url }}</p>
+      {%- endif -%}
+    </article>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Legal page",
+  "settings": []
+}
+{% endschema %}

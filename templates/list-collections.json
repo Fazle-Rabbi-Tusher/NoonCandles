@@ -1,4 +1,4 @@
 {
-  "sections": { "main": { "type": "main-list-collections", "settings": { "heading": "Shop by collection" } } },
+  "sections": { "main": { "type": "main-list-collections", "settings": { "heading": "Candle collections" } } },
   "order": ["main"]
 }

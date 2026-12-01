@@ -1,5 +1,5 @@
 {%- comment -%}
-  Sky hero: the brand name set huge on a photographed sky, with the candle held up in front of it.
+  Hero: the brand name set huge on one flat colour (or a sky photo), with the candle held up in front of it.
   Two screens tall: the name and the candle, then what Noon makes. A moving line closes it.
   Visuals: assets/home-sky.css. Depth on scroll: assets/home-sky.js. Bubbles: assets/bubbles.js.
 {%- endcomment -%}
@@ -14,14 +14,12 @@
 {{ 'home-sky.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'home-sky.js' | asset_url }}" defer></script>
 
-<section class="sky" data-sky data-bubbles="18" data-bubbles-max="58" style="--sky-ink: {{ s.ink }};">
-  <div class="sky__bg" data-sky-bg aria-hidden="true">
-    {%- if s.sky_image != blank -%}
+<section class="sky" data-sky data-bubbles="18" data-bubbles-max="58" style="--sky-ink: {{ s.ink }}; --sky-bg: {{ s.bg }};">
+  {%- if s.sky_image != blank -%}
+    <div class="sky__bg" data-sky-bg aria-hidden="true">
       {{ s.sky_image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '900, 1400, 2000, 2400', sizes: '100vw', alt: '' }}
-    {%- else -%}
-      <img src="{{ 'noon-sky.webp' | asset_url }}" alt="" width="2000" height="1333" fetchpriority="high">
-    {%- endif -%}
-  </div>
+    </div>
+  {%- endif -%}
 
   <div class="sky__head" data-sky-head>
     <h1 class="sky__title heavy" data-split="chars" style="--split-delay: 150ms">
@@ -36,7 +34,7 @@
 
   <span data-bubbles-slot hidden></span>
 
-  <div class="sky__cup" data-sky-cup>
+  <div class="sky__cup{% if s.cup_image == blank %} sky__cup--held{% endif %}" data-sky-cup>
     <div class="sky__cup-in">
       {%- if s.cup_image != blank -%}
         {{ s.cup_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '700, 1000, 1400', sizes: '(min-width: 990px) 52vw, 100vw', alt: s.cup_image.alt }}
@@ -91,22 +89,23 @@
     { "type": "header", "content": "First screen" },
     { "type": "text", "id": "line_1", "label": "Big word 1", "default": "Noon" },
     { "type": "text", "id": "line_2", "label": "Big word 2", "default": "Candles" },
-    { "type": "text", "id": "side_left", "label": "Line on the left", "default": "Hand-poured dessert candles" },
-    { "type": "text", "id": "side_right", "label": "Line on the right", "default": "[count] candles in the shop", "info": "[count] becomes the number of products in the store." },
-    { "type": "text", "id": "side_right_empty", "label": "Line on the right, when the shop is empty", "default": "Made in small batches" },
+    { "type": "text", "id": "side_left", "label": "Line on the left", "default": "Handmade scented candles" },
+    { "type": "text", "id": "side_right", "label": "Line on the right", "default": "Made in Bahrain", "info": "[count] becomes the number of products in the store." },
+    { "type": "text", "id": "side_right_empty", "label": "Line on the right, when the shop is empty", "default": "Made in Bahrain" },
     { "type": "image_picker", "id": "cup_image", "label": "Candle cut-out", "info": "A picture with a see-through background. Leave empty to use the held cup." },
-    { "type": "image_picker", "id": "sky_image", "label": "Sky photo" },
+    { "type": "color", "id": "bg", "label": "Background colour", "default": "#F8ECD5" },
+    { "type": "image_picker", "id": "sky_image", "label": "Background photo", "info": "Leave empty for the plain colour." },
     { "type": "color", "id": "ink", "label": "Text colour", "default": "#4B0B19" },
     { "type": "header", "content": "Second screen" },
-    { "type": "textarea", "id": "foot_left", "label": "Serif line", "default": "Wax that looks like whipped cream, berries and ice cream." },
-    { "type": "textarea", "id": "foot_right", "label": "Text", "default": "Each candle is whipped, piped and finished by hand in small batches." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Order candles" },
+    { "type": "textarea", "id": "foot_left", "label": "Serif line", "default": "Candles for every room, table and gift." },
+    { "type": "textarea", "id": "foot_right", "label": "Text", "default": "Light one on an ordinary evening, set a few out for guests, or wrap one for someone you love." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop candles" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "textarea", "id": "card_title", "label": "Card title", "default": "How we\nmake them" },
     { "type": "image_picker", "id": "card_image", "label": "Card photo" },
     { "type": "text", "id": "card_link", "label": "Card link", "info": "A path such as /pages/about, or #how-its-made to jump to that section." },
     { "type": "header", "content": "Moving line" },
-    { "type": "textarea", "id": "moving_line", "label": "Words, separated by commas", "default": "Whipped coupes, Bubble jars, Ice-cream scoops, Floral tins, Wax peonies, Strawberry candles" }
+    { "type": "textarea", "id": "moving_line", "label": "Words, separated by commas", "default": "Jar candles, Floral tins, Flower candles, Fruit candles, Wax melts, Dessert candles" }
   ],
   "presets": [{ "name": "Sky hero" }]
 }

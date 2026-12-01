@@ -1,0 +1,20 @@
+{
+  "note": "What the store said before 1 December 2026, kept so any change can be undone.",
+  "products": {
+    "strawberry-whipped-coupe": "<p>A fluted coupe glass filled with piped whipped wax and crowned with hand-sculpted strawberries. Every swirl is piped by hand, so no two coupes are quite the same.</p><p>Sweet enough to eat. Please don’t — it’s a candle.</p>",
+    "raspberry-whipped-coupe": "<p>A tall swirl of piped whipped wax in a fluted coupe glass, dotted with hand-sculpted raspberries. Every swirl is piped by hand, so no two coupes are quite the same.</p><p>Sweet enough to eat. Please don’t — it’s a candle.</p>",
+    "mango-matcha-bubble-jar": "<p>Layers of mango and matcha wax poured into a bubble glass jar and finished with a whipped matcha top and mango pieces. Glows like sunset when it’s lit.</p>",
+    "strawberry-matcha-bubble-jar": "<p>Layers of strawberry-pink and matcha wax poured into a bubble glass jar, topped with whipped matcha and a sculpted strawberry. Glows like sunset when it’s lit.</p>"
+  },
+  "collections": {
+    "whipped-coupes": "<p>Piped whipped wax in fluted coupe glasses, crowned with hand-sculpted berries.</p>",
+    "bubble-jars": "<p>Layered wax in bubble glass jars, finished with a whipped top. They glow like sunset when lit.</p>"
+  },
+  "seo_fields": "all empty",
+  "menu_main": ["Home /", "Catalog /collections/all", "Contact /pages/contact"],
+  "photo_descriptions": {
+    "noon-dessert-table-full.jpg": "The full Noon dessert candle range on a wooden table",
+    "noon-dessert-table-flatlay.jpg": "Noon dessert candles: strawberries, peonies, hearts, scoops and wax melts",
+    "noon-dessert-table-jars.jpg": "Noon bubble jars, scoops, strawberries and hearts on a table"
+  }
+}

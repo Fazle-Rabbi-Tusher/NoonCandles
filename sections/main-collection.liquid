@@ -9,9 +9,13 @@
 <section class="collection-hero">
   <div class="page-width collection-hero__inner">
     <span class="eyebrow" data-reveal>{{ 'collections.eyebrow' | t }}</span>
-    <h1 data-split>{{ collection.title | escape }}</h1>
+    {%- assign heading = collection.title -%}
+    {%- if collection.handle == 'all' and settings.catalog_heading != blank -%}{%- assign heading = settings.catalog_heading -%}{%- endif -%}
+    <h1 data-split>{{ heading | escape }}</h1>
     {%- if collection.description != blank -%}
       <div class="rte lead" data-reveal>{{ collection.description }}</div>
+    {%- elsif collection.handle == 'all' and settings.catalog_description != blank -%}
+      <div class="rte lead" data-reveal><p>{{ settings.catalog_description | escape }}</p></div>
     {%- endif -%}
   </div>
 </section>

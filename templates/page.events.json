@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "events": {
+      "type": "events",
+      "settings": {
+        "heading": "Events",
+        "text": "Where to meet Noon’s candles in person.",
+        "limit": 50,
+        "show_past": true,
+        "when_empty": "signup",
+        "empty_heading": "No dates announced yet.",
+        "empty_text": "Leave your email and you’ll hear about the next one.",
+        "empty_button": "Tell me",
+        "bg": "#F0EDE6",
+        "ink": "#4B0B19"
+      }
+    }
+  },
+  "order": ["events"]
+}

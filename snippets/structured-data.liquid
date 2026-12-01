@@ -1,0 +1,92 @@
+{%- comment -%}
+  Facts about the store and the page for search engines (schema.org, JSON-LD).
+  Products, articles and events print their own in their sections.
+  Usage: {% render 'structured-data', title: seo_title, description: seo_description, brand: brand %}
+{%- endcomment -%}
+{%- liquid
+  assign store_id = shop.url | append: '/#store'
+  assign site_id = shop.url | append: '/#website'
+  assign here = shop.url | append: request.path
+-%}
+{%- if request.page_type == 'index' -%}
+  {%- capture same -%}
+    {{- settings.social_instagram -}}|{{- settings.social_tiktok -}}|{{- settings.social_snapchat -}}|{{- settings.social_facebook -}}|{{- settings.social_pinterest -}}|{{- settings.social_youtube -}}
+  {%- endcapture -%}
+  {%- assign same_parts = same | split: '|' -%}
+  {%- capture same_json -%}
+    {%- for part in same_parts -%}{%- assign link = part | strip -%}{%- if link != blank -%}{{ link | json }},{%- endif -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign same_json = same_json | strip | append: '#' | remove: ',#' | remove: '#' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "OnlineStore",
+        "@id": {{ store_id | json }},
+        "name": {{ brand | json }},
+        "url": {{ shop.url | json }},
+        {%- if settings.logo_image != blank -%}
+          {%- assign logo_src = settings.logo_image | image_url: width: 600 | prepend: 'https:' -%}
+        {%- else -%}
+          {%- assign logo_src = 'favicon.svg' | asset_url | prepend: 'https:' -%}
+        {%- endif -%}
+        "logo": {{ logo_src | json }},
+        {%- if settings.share_image != blank -%}
+          {%- assign share_src = settings.share_image | image_url: width: 1200 | prepend: 'https:' -%}
+          "image": {{ share_src | json }},
+        {%- endif -%}
+        {%- if same_json != blank -%}"sameAs": [{{ same_json }}],{%- endif -%}
+        {%- if shop.address.country_code != blank -%}"address": { "@type": "PostalAddress", "addressCountry": {{ shop.address.country_code | json }} },{%- endif -%}
+        "description": {{ description | default: brand | strip_html | json }}
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ site_id | json }},
+        "name": {{ brand | json }},
+        "url": {{ shop.url | append: '/' | json }},
+        "inLanguage": {{ request.locale.iso_code | default: 'en' | json }},
+        "publisher": { "@id": {{ store_id | json }} }
+      }
+    ]
+  }
+  </script>
+{%- elsif request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page' -%}
+  {%- liquid
+    assign middle_name = ''
+    assign middle_url = ''
+    assign last_name = title
+    if request.page_type == 'product'
+      assign last_name = product.title
+      for c in product.collections
+        if c.handle != 'frontpage' and c.handle != 'all'
+          assign middle_name = c.title
+          assign middle_url = shop.url | append: c.url
+          break
+        endif
+      endfor
+    elsif request.page_type == 'collection'
+      assign last_name = collection.title
+      if collection.handle == 'all' and settings.catalog_heading != blank
+        assign last_name = settings.catalog_heading
+      endif
+    elsif request.page_type == 'page'
+      assign last_name = page.title
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ brand | json }}, "item": {{ shop.url | append: '/' | json }} },
+      {%- if middle_name != blank -%}
+        { "@type": "ListItem", "position": 2, "name": {{ middle_name | json }}, "item": {{ middle_url | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ last_name | json }}, "item": {{ here | json }} }
+      {%- else -%}
+        { "@type": "ListItem", "position": 2, "name": {{ last_name | json }}, "item": {{ here | json }} }
+      {%- endif -%}
+    ]
+  }
+  </script>
+{%- endif -%}

@@ -100,6 +100,14 @@
     const start = 0.82 + i * 0.008;
     T['s' + (i + 1)] = [[start, K(dx, dy + 0.06, 0, 0)], [start + 0.07, K(dx, dy, d, 1)]];
   });
+  // Phones: the pair ends evenly spaced either side of the middle, and no orb sits behind the headline or the facts
+  const GONE = [[0, K(0, 0, 0, 0)], [1, K(0, 0, 0, 0)]];
+  const NARROW = {
+    a: T.a.slice(0, -1).concat([[0.88, K(-0.19, -0.16, 0.5)]]),
+    b: T.b.slice(0, -1).concat([[0.88, K(0.19, 0.12, 0.5)]]),
+    s1: GONE, s6: GONE, s10: GONE
+  };
+  const CLUSTER = { top: -0.55, bottom: 0.37 }; // how far the last group of orbs reaches, in stage widths
   const STATS_START = 0.9;
   const maxD = (track) => Math.max(...track.map(([, v]) => v.d || 0));
 
@@ -151,7 +159,7 @@
     destroy() {
       window.removeEventListener('scroll', this.onScroll);
       window.removeEventListener('resize', this.onResize);
-      if (this.header) this.header.classList.remove('is-on-dark');
+      if (this.header) this.header.classList.remove('is-on-dark', 'is-over-story');
     }
 
     measure() {
@@ -182,6 +190,17 @@
         this.layer.photo.style.width = this.photo.iw * this.photoS0 + 'px';
         this.layer.photo.style.height = this.photo.ih * this.photoS0 + 'px';
       }
+      // Phones: the last group of orbs is sized to the gap between the facts and the headline
+      this.fit = null;
+      const copy = this.layer.final && this.layer.final.querySelector('.story__final-copy');
+      const facts = this.layer.final && this.layer.final.querySelector('.story__stats');
+      if (!this.wide && copy) {
+        const top = (facts ? facts.offsetTop + facts.offsetHeight : this.headerH) + 14;
+        const room = copy.offsetTop - 14 - top;
+        const tall = (CLUSTER.bottom - CLUSTER.top) * this.U;
+        const k = clamp(room / tall, 0.35, 1);
+        this.fit = { k, y: top + room / 2 - ((CLUSTER.bottom + CLUSTER.top) / 2) * this.U * k - H / 2 };
+      }
     }
 
     progress() {
@@ -209,8 +228,11 @@
     placeOrb(name, p, v) {
       const el = this.orbs[name];
       if (!el) return;
-      v = v || sample(T[name], p);
-      this.place(el, this.W / 2 + v.dx * this.U, this.H / 2 + v.dy * this.U, v.d * this.U, v.o, this.base[name]);
+      v = v || sample((!this.wide && NARROW[name]) || T[name], p);
+      const t = this.fit ? ease(clamp((p - 0.78) / 0.08)) : 0;
+      const k = t ? lerp(1, this.fit.k, t) : 1;
+      const y = t ? this.fit.y * t : 0;
+      this.place(el, this.W / 2 + v.dx * this.U * lerp(1, k, 0.4), this.H / 2 + y + v.dy * this.U * k, v.d * this.U * k, v.o, this.base[name]);
     }
 
     render(p, rect) {
@@ -220,6 +242,8 @@
         const under = rect.top <= this.headerH + 1 && rect.bottom > this.headerH;
         const bright = (!this.noBright && p < 0.06) || (p > 0.28 && p < 0.47);
         this.header.classList.toggle('is-on-dark', under && !bright);
+        // once the stage scrolls away its headline would slide behind the logo: give the header a ground
+        this.header.classList.toggle('is-over-story', under && rect.bottom < this.H - 24);
       }
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
@@ -316,7 +340,8 @@
       L.final.classList.toggle('is-live', fin.o > 0.6);
       this.stats.forEach((el, i) => {
         const t = ease(clamp((p - (STATS_START + i * 0.025)) / 0.05));
-        el.style.opacity = t;
+        // on phones the facts sit right under the header, so they fade before they would slide beneath it
+        el.style.opacity = this.wide ? t : t * clamp(1 - (H - rect.bottom) / 36);
         el.style.transform = `translateY(${((1 - t) * 16).toFixed(1)}px)`;
       });
     }

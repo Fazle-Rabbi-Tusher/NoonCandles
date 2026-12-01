@@ -1,0 +1,42 @@
+{%- comment -%}
+  One event in a list. Usage: {% render 'event-row', event: event, starts: starts, ends: ends %}
+  starts and ends are Unix seconds. Don't write @@ or ## in here: sections/events.liquid splits on them.
+{%- endcomment -%}
+{%- liquid
+  assign title = event.title.value | escape
+  assign status = event.status.value | default: 'Scheduled'
+  assign link = event.system.url
+  assign image = event.image.value
+  assign open = true
+  if status == 'Cancelled' or status == 'Sold out'
+    assign open = false
+  endif
+-%}
+<li class="ev{% if status == 'Cancelled' %} ev--cancelled{% endif %}" data-event data-starts="{{ starts }}" data-ends="{{ ends }}">
+  <div class="ev__date" aria-hidden="true">
+    <span class="ev__day">{{ event.starts_at.value | date: '%-d' }}</span>
+    <span class="ev__month">{{ event.starts_at.value | date: '%B' }}</span>
+  </div>
+  <div class="ev__main">
+    <h3 class="ev__title">{%- if link != blank -%}<a href="{{ link }}">{{ title }}</a>{%- else -%}{{ title }}{%- endif -%}</h3>
+    <p class="ev__when">{% render 'event-when', event: event %}</p>
+    {%- if event.venue.value != blank -%}<p class="ev__where">{{ event.venue.value | escape }}</p>{%- endif -%}
+    {%- if event.summary.value != blank -%}<p class="ev__summary">{{ event.summary.value | escape | newline_to_br }}</p>{%- endif -%}
+    <div class="ev__actions">
+      {%- if status != 'Scheduled' -%}<span class="ev__status">{{ status | escape }}</span>{%- endif -%}
+      {%- if open and event.button_link.value != blank -%}
+        <a class="btn" href="{{ event.button_link.value }}"><span>{{ event.button_label.value | default: 'Book a place' | escape }}</span><span class="visually-hidden">: {{ title }}</span></a>
+      {%- elsif link != blank -%}
+        <a class="btn" href="{{ link }}"><span>{{ 'events.details' | t }}</span><span class="visually-hidden">: {{ title }}</span></a>
+      {%- endif -%}
+      {%- if status != 'Cancelled' -%}
+        <button class="ev__cal" type="button" data-event-ics data-title="{{ title }}" data-place="{{ event.venue.value | escape }}{% if event.address.value != blank %}, {{ event.address.value | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}" data-url="{{ shop.url }}{{ link }}" hidden>{% render 'icon', name: 'calendar' %}<span>{{ 'events.calendar' | t }}</span><span class="visually-hidden">: {{ title }}</span></button>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if image != blank -%}
+    <div class="ev__photo">
+      {{ image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400, 700, 1100', sizes: '(min-width: 990px) 420px, 92vw', alt: image.alt }}
+    </div>
+  {%- endif -%}
+</li>

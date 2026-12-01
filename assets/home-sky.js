@@ -18,7 +18,7 @@
       if (r.bottom < 0) return;
       const y = Math.max(0, -r.top);
       head.style.transform = `translate3d(0, ${(y * 0.34).toFixed(1)}px, 0)`;
-      bg.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
+      if (bg) bg.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
       sides.style.opacity = String(Math.max(0, 1 - y / 360));
     };
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

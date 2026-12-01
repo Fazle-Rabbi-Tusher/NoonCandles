@@ -20,12 +20,11 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   min-height: 1240px;
   overflow: hidden;
   isolation: isolate;
-  background: #c3d1e2;
+  background: var(--sky-bg, #f8ecd5);
   color: var(--sky-ink, var(--c-cherry));
 }
 .sky__bg { position: absolute; inset: -6% 0; z-index: -2; will-change: transform; }
 .sky__bg img { width: 100%; height: 100%; object-fit: cover; }
-.sky__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #9cbde6 0%, #b4cdec 34%, #d3deec 70%, #e3dfe2 100%); mix-blend-mode: multiply; opacity: 0.72; }
 .sky__head { position: absolute; left: 0; right: 0; top: max(calc(var(--header-h) + 3vh), 15vh); z-index: 1; will-change: transform; }
 .sky__title {
   margin: 0;
@@ -48,7 +47,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   height: 143svh;
   min-height: 860px;
   aspect-ratio: 936 / 1544;
-  transform: translateX(-50%);
+  transform: translateX(calc(var(--cup-axis, 50%) * -1));
   pointer-events: none;
 }
 .sky__cup-in { height: 100%; animation: sky-hold 7s ease-in-out infinite; }
@@ -77,7 +76,10 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
 .sky .line .line__item { font-size: calc(var(--line-h) * 0.56); }
 
 /* ---------- Big statement ---------- */
-.bigs { padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(64px, 8vw, 130px); background: var(--bigs-bg, var(--c-white)); text-align: center; }
+.bigs { position: relative; isolation: isolate; overflow: clip; padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(64px, 8vw, 130px); background: var(--bigs-bg, var(--c-white)); text-align: center; }
+.bigs__title, .bigs__text { position: relative; z-index: 3; }
+.bigs__gl { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.bigs.is-nogl .bigs__gl { display: none; }
 .bigs__title { margin: 0 auto; max-width: 13.4em; font-size: clamp(2.5rem, 7vw, 9rem); line-height: 1; letter-spacing: -0.02em; color: var(--bigs-ink); }
 .bigs__photo { position: relative; z-index: 1; width: min(560px, 78vw); aspect-ratio: 1; margin: 1.6vw auto 0; }
 .bigs__text { margin: 22px auto 0; max-width: 36em; font-size: clamp(1.3rem, 2.1vw, 2.5rem); line-height: 1.18; letter-spacing: -0.005em; color: var(--bigs-ink); text-wrap: balance; }
@@ -144,24 +146,37 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .sky__sides p { max-width: 9em; }
   .sky__sides p:last-child { max-width: 6.4em; text-align: right; }
   .feat--right .feat__in { width: 36%; }
-  .sky__foot { bottom: var(--line-h); padding-top: 90px; padding-bottom: 30px; background: linear-gradient(180deg, transparent 0, #dcdfe8 84px); }
+  .sky__foot { bottom: var(--line-h); padding-top: 90px; padding-bottom: 30px; background: linear-gradient(180deg, transparent 0, var(--sky-bg, #f8ecd5) 84px); }
 }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 989px) {
+  .bigs--candles .bigs__photo { width: min(480px, 58vw); }
+  .bigs--candles .bigs__text { margin-top: 15vw; }
   .grid-sky__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 56vw; grid-template-areas: "w w" "a d" "t s" "f f" "c c"; gap: 10px; }
   .grid-sky__body { padding-top: 14vw; }
   .gs-tile--corner { align-self: start; height: 34vw; }
   .gs-tile__title { left: 12px; right: 12px; bottom: 12px; font-size: clamp(1.15rem, 4.6vw, 2rem); }
 }
 @media (max-width: 989px) {
-  .sky { --cup-top: calc(var(--header-h) + 78px + 26.5vw); height: auto; min-height: 0; padding-top: calc(var(--cup-top) + 196vw); }
-  .sky__head { top: calc(var(--header-h) + 72px); }
-  .sky__title { font-size: 24vw; line-height: 0.86; letter-spacing: -0.02em; }
+  /* One middle line for the whole first screen. --t is the size of the name and --cup-w the width of the photo;
+     everything below them follows. The glass sits at 56% of its own picture, so it is hung from there. */
+  .sky {
+    --t: min(22vw, 27svh);
+    --cup-w: min(90vw, 78svh);
+    --head-top: calc(var(--header-h) + 48px);
+    --cup-top: calc(var(--head-top) + var(--t) * 1.47);
+    height: auto;
+    min-height: 0;
+    padding-top: calc(var(--cup-top) + var(--cup-w) * 1.16);
+  }
+  .sky__head { top: var(--head-top); }
+  .sky__title { font-size: var(--t); line-height: 0.86; letter-spacing: -0.02em; }
   .sky__sides { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); width: auto; margin: 0; padding: 0 var(--gutter); }
   .sky__sides p { font-family: var(--font-display); font-weight: 600; font-size: min(0.86rem, 3.3vw); white-space: nowrap; }
-  .sky__cup { top: var(--cup-top); bottom: auto; height: auto; min-height: 0; width: 132vw; }
-  .sky__foot { position: relative; bottom: auto; padding-bottom: calc(var(--line-h) + 28px); padding-top: 64px; grid-template-columns: 1fr; gap: 18px; background: linear-gradient(180deg, transparent 0, #e6e6ec 58px); }
+  .sky__cup { top: var(--cup-top); bottom: auto; height: auto; min-height: 0; width: var(--cup-w); }
+  .sky__cup--held { --cup-axis: 55.8%; }
+  .sky__foot { position: relative; bottom: auto; padding-bottom: calc(var(--line-h) + 28px); padding-top: 112px; grid-template-columns: 1fr; gap: 18px; background: linear-gradient(180deg, transparent 0, var(--sky-bg, #f8ecd5) 104px); }
   .sky__card { width: 100%; aspect-ratio: 2.4; grid-row: auto; order: 3; }
   .sky__serif { max-width: 11em; font-size: 1.95rem; }
   .sky__col--end { justify-items: start; text-align: left; gap: 14px; }
@@ -169,10 +184,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .sky__col--end .btn { width: 100%; }
 }
 @media (min-width: 750px) and (max-width: 989px) {
-  .sky { --cup-top: calc(var(--header-h) + 106px + 26.5vw); padding-top: calc(var(--cup-top) + 148vw); }
-  .sky__head { top: calc(var(--header-h) + 100px); }
-  .sky__title { font-size: 22vw; }
-  .sky__cup { width: 98vw; }
+  .sky { --t: min(20vw, 27svh); --cup-w: min(72vw, max(60svh, 320px)); --head-top: calc(var(--header-h) + 72px); }
   .sky__sides p { font-family: var(--font-heavy); font-weight: 400; font-size: 1.5rem; }
   .sky__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
   .sky__serif { font-size: 2.5rem; }
@@ -183,7 +195,14 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .feat--shade-none .feat__bg { inset: 30% 0 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
 }
 @media (max-width: 749px) {
+  .sky__foot { text-align: center; justify-items: center; }
+  .sky__foot > * { width: 100%; }
+  .sky__serif { margin-inline: auto; text-wrap: balance; }
+  .sky__col--end { justify-items: center; text-align: center; }
+  .sky__text { text-wrap: balance; }
   .bigs__title { font-size: 11.2vw; }
+  .bigs--candles .bigs__photo { margin-top: 8vw; }
+  .bigs--candles .bigs__text { margin-top: 24vw; }
   .bigs__text { font-size: 1.28rem; line-height: 1.22; }
   .feat__in, .feat--right .feat__in { width: auto; padding: calc(var(--header-h) + 14px) var(--gutter) 18px; }
   .feat__title, .feat--right .feat__title { font-size: 15.4vw; }
@@ -193,6 +212,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .feat__cta, .feat__photo { flex: 1; width: auto; }
   .feat--shade-on::before, .feat--shade-on.feat--right::before { background: linear-gradient(180deg, color-mix(in srgb, var(--feat-shade) 90%, transparent) 0%, color-mix(in srgb, var(--feat-shade) 60%, transparent) 46%, transparent 74%); transform: none; }
   .grid-sky__title { font-size: 11.4vw; }
+  .grid-sky__text { text-wrap: balance; }
   .grid-sky__inline { display: block; width: 64vw; height: 25vw; margin: 0.06em auto 0.1em; }
 }
 @media (prefers-reduced-motion: reduce) {

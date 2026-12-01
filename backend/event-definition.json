@@ -1,0 +1,30 @@
+{
+  "name": "Event",
+  "type": "event",
+  "description": "Pop-ups, markets and other events. Shown on the home page and on the Events page.",
+  "displayNameKey": "title",
+  "access": { "storefront": "PUBLIC_READ" },
+  "capabilities": {
+    "publishable": { "enabled": true },
+    "translatable": { "enabled": true },
+    "renderable": { "enabled": true, "data": { "metaTitleKey": "title", "metaDescriptionKey": "summary" } },
+    "onlineStore": { "enabled": true, "data": { "urlHandle": "event" } }
+  },
+  "fieldDefinitions": [
+    { "key": "title", "name": "Title", "type": "single_line_text_field", "required": true },
+    { "key": "starts_at", "name": "Starts", "type": "date_time", "required": true },
+    { "key": "ends_at", "name": "Ends", "type": "date_time", "description": "Optional. The event comes off the list at this time. Without it, three hours after it starts." },
+    { "key": "show_from", "name": "Show from", "type": "date_time", "description": "Optional. Keeps the event off the website until this date and time." },
+    { "key": "status", "name": "Status", "type": "single_line_text_field", "description": "Leave empty or Scheduled for a normal event.", "validations": [{ "name": "choices", "value": "[\"Scheduled\",\"Sold out\",\"Postponed\",\"Cancelled\"]" }] },
+    { "key": "venue", "name": "Place", "type": "single_line_text_field", "description": "For example the name of the market, shop or hotel." },
+    { "key": "address", "name": "Address", "type": "multi_line_text_field" },
+    { "key": "map_link", "name": "Map link", "type": "url" },
+    { "key": "summary", "name": "Short text", "type": "multi_line_text_field", "description": "One or two sentences for the list." },
+    { "key": "details", "name": "Details", "type": "rich_text_field", "description": "Everything else, for the event's own page." },
+    { "key": "image", "name": "Photo", "type": "file_reference", "validations": [{ "name": "file_type_options", "value": "[\"Image\"]" }] },
+    { "key": "price_note", "name": "Price", "type": "single_line_text_field", "description": "For example: Free entry." },
+    { "key": "button_label", "name": "Button label", "type": "single_line_text_field", "description": "For example: Book a place. Used only with a button link." },
+    { "key": "button_link", "name": "Button link", "type": "url", "description": "Where people book or buy a ticket." },
+    { "key": "rsvp", "name": "Take reservations by email", "type": "boolean", "description": "Puts a form on the event's page. Each request is emailed to the shop." }
+  ]
+}

@@ -87,7 +87,7 @@
     const main = document.getElementById('MainContent');
     $$('h1, h2, .h-display', root).forEach((el) => {
       if (!main || !main.contains(el) || el.matches('.visually-hidden, [data-no-split], .is-split')) return;
-      if (el.closest('[data-story], [data-sweet], [data-noon-hero], .rte, .drawer, .search-modal')) return;
+      if (el.closest('[data-story], [data-sweet], .rte, .drawer, .search-modal')) return;
       el.setAttribute('data-split', el.getAttribute('data-split') || '');
       el.removeAttribute('data-reveal');
     });
@@ -559,6 +559,21 @@
     if (!progressTick && progressEls.size) { progressTick = true; requestAnimationFrame(updateProgress); }
   }, { passive: true });
 
+  /* ----------------------------------------------- Cookie preferences */
+  // the link appears only while Shopify's cookie banner is on the page
+  function initCookiePrefs() {
+    const items = $$('[data-cookie-prefs]');
+    if (!items.length) return;
+    const show = () => {
+      if (!(window.privacyBanner && window.privacyBanner.showPreferences)) return false;
+      items.forEach((el) => { el.hidden = false; });
+      return true;
+    };
+    items.forEach((el) => el.addEventListener('click', () => window.privacyBanner.showPreferences()));
+    let tries = 0;
+    const timer = setInterval(() => { tries += 1; if (show() || tries > 12) clearInterval(timer); }, 500);
+  }
+
   /* ------------------------------------------------------------ Init */
   function init(root = document) {
     initProgress(root);
@@ -576,6 +591,7 @@
     initAnnouncement();
     initRecommendations();
     initFacets();
+    initCookiePrefs();
     init();
   });
 

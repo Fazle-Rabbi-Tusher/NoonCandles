@@ -1,0 +1,11 @@
+{%- comment -%}
+  One list item per social link filled in under Theme settings → Social media.
+  Usage: <ul class="social list-unstyled">{% render 'social-links' %}</ul>
+{%- endcomment -%}
+{%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}<span>Instagram</span></a></li>{%- endif -%}
+{%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %}<span>TikTok</span></a></li>{%- endif -%}
+{%- if settings.social_whatsapp != blank -%}<li><a href="{{ settings.social_whatsapp | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %}<span>WhatsApp</span></a></li>{%- endif -%}
+{%- if settings.social_snapchat != blank -%}<li><a href="{{ settings.social_snapchat | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'snapchat' %}<span>Snapchat</span></a></li>{%- endif -%}
+{%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'facebook' %}<span>Facebook</span></a></li>{%- endif -%}
+{%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'pinterest' %}<span>Pinterest</span></a></li>{%- endif -%}
+{%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube | escape }}" target="_blank" rel="noopener">{% render 'icon', name: 'youtube' %}<span>YouTube</span></a></li>{%- endif -%}

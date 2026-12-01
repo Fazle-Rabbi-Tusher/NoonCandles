@@ -35,7 +35,29 @@
     "view_all": "All {{ title }}"
   },
   "footer": {
-    "country": "Country / region"
+    "country": "Country / region",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "title": "Legal",
+    "help_html": "Something unclear? <a href=\"{{ link }}\">Write to us</a> and we’ll help."
+  },
+  "events": {
+    "all": "All events",
+    "past": "Past events",
+    "details": "Details",
+    "calendar": "Add to calendar",
+    "when": "When",
+    "where": "Where",
+    "price": "Price",
+    "map": "Open the map",
+    "over": "This event has ended",
+    "rsvp": "Reserve a place",
+    "rsvp_send": "Send",
+    "rsvp_success": "Thank you. We’ve got your request and will reply by email.",
+    "guests": "How many people",
+    "soon_title": "Not announced yet",
+    "soon_text": "This event isn’t open to the public yet. Please look again soon."
   },
   "onboarding": {
     "product_title": "Your candle's name"

@@ -1,0 +1,132 @@
+{%- comment -%}
+  One event's own page, /pages/event/{handle}. Used by templates/metaobject/event.json.
+  Every field comes from the Event entry in Shopify admin.
+{%- endcomment -%}
+{{ 'events.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'events.js' | asset_url }}" defer></script>
+{%- liquid
+  assign event = metaobject
+  assign status = event.status.value | default: 'Scheduled'
+  assign now = 'now' | date: '%s' | plus: 0
+  assign starts = event.starts_at.value | date: '%s' | plus: 0
+  assign ends = starts | plus: 10800
+  if event.ends_at.value != blank
+    assign ends = event.ends_at.value | date: '%s' | plus: 0
+  endif
+  assign over = false
+  if ends <= now
+    assign over = true
+  endif
+  assign held = false
+  if event.show_from.value != blank
+    assign show_from = event.show_from.value | date: '%s' | plus: 0
+    if show_from > now
+      assign held = true
+    endif
+  endif
+  assign open = true
+  if over or status == 'Cancelled' or status == 'Sold out'
+    assign open = false
+  endif
+  assign image = event.image.value
+-%}
+{%- if held and request.design_mode == false -%}
+  <section class="section">
+    <div class="page-width page-width--narrow stack" style="--stack: 1.2rem">
+      <h1>{{ 'events.soon_title' | t }}</h1>
+      <p>{{ 'events.soon_text' | t }}</p>
+      {%- if pages['events'].title != blank -%}<p><a class="btn" href="{{ pages['events'].url }}"><span>{{ 'events.all' | t }}</span></a></p>{%- endif -%}
+    </div>
+  </section>
+{%- else -%}
+<article class="evp" data-event data-starts="{{ starts }}" data-ends="{{ ends }}">
+  <div class="page-width">
+    {%- if pages['events'].title != blank -%}<p class="evp__back"><a href="{{ pages['events'].url }}">{{ 'events.all' | t }}</a></p>{%- endif -%}
+    <h1 class="evp__title">{{ event.title.value | escape }}</h1>
+    <div class="evp__grid{% if image == blank %} evp__grid--plain{% endif %}">
+      {%- if image != blank -%}
+        <div class="evp__photo">{{ image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 56vw, 92vw', alt: image.alt }}</div>
+      {%- endif -%}
+      <div class="evp__info">
+        {%- if over -%}
+          <p class="ev__status">{{ 'events.over' | t }}</p>
+        {%- elsif status != 'Scheduled' -%}
+          <p class="ev__status">{{ status | escape }}</p>
+        {%- endif -%}
+        <dl class="evp__facts">
+          <div><dt>{{ 'events.when' | t }}</dt><dd>{% render 'event-when', event: event %}</dd></div>
+          {%- if event.venue.value != blank or event.address.value != blank -%}
+            <div><dt>{{ 'events.where' | t }}</dt><dd>{{ event.venue.value | escape }}{% if event.venue.value != blank and event.address.value != blank %}<br>{% endif %}{{ event.address.value | escape | newline_to_br }}{% if event.map_link.value != blank %}<br><a href="{{ event.map_link.value }}" target="_blank" rel="noopener">{{ 'events.map' | t }}</a>{% endif %}</dd></div>
+          {%- endif -%}
+          {%- if event.price_note.value != blank -%}<div><dt>{{ 'events.price' | t }}</dt><dd>{{ event.price_note.value | escape }}</dd></div>{%- endif -%}
+        </dl>
+        <div class="ev__actions">
+          {%- if open and event.button_link.value != blank -%}
+            <a class="btn" href="{{ event.button_link.value }}"><span>{{ event.button_label.value | default: 'Book a place' | escape }}</span></a>
+          {%- elsif open and event.rsvp.value -%}
+            <a class="btn" href="#rsvp"><span>{{ 'events.rsvp' | t }}</span></a>
+          {%- endif -%}
+          {%- if over == false and status != 'Cancelled' -%}
+            <button class="ev__cal" type="button" data-event-ics data-title="{{ event.title.value | escape }}" data-place="{{ event.venue.value | escape }}{% if event.address.value != blank %}, {{ event.address.value | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}" data-url="{{ shop.url }}{{ event.system.url }}" hidden>{% render 'icon', name: 'calendar' %}<span>{{ 'events.calendar' | t }}</span></button>
+          {%- endif -%}
+        </div>
+        {%- if event.details.value != blank -%}
+          <div class="rte evp__details">{{ event.details | metafield_tag }}</div>
+        {%- elsif event.summary.value != blank -%}
+          <div class="rte evp__details"><p>{{ event.summary.value | escape | newline_to_br }}</p></div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if open and event.rsvp.value -%}
+      <section class="evp__rsvp" id="rsvp">
+        <h2>{{ 'events.rsvp' | t }}</h2>
+        {%- form 'contact', id: 'EventRsvp', class: 'form-grid' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success" role="status">{{ 'events.rsvp_success' | t }}</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <input type="hidden" name="contact[Event]" value="{{ event.title.value | escape }}">
+            <input type="hidden" name="contact[Event date]" value="{{ event.starts_at.value | date: '%-d %B %Y, %-I:%M %p' }}">
+            <div class="form-grid form-grid--2">
+              <label class="field"><span class="field__label">{{ 'contact.name' | t }} *</span><input class="input" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | default: customer.name }}"></label>
+              <label class="field"><span class="field__label">{{ 'contact.email' | t }} *</span><input class="input" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email }}"></label>
+            </div>
+            <label class="field evp__count"><span class="field__label">{{ 'events.guests' | t }}</span><input class="input" type="number" name="contact[Guests]" min="1" max="20" value="1" inputmode="numeric"></label>
+            <label class="field"><span class="field__label">{{ 'contact.message' | t }}</span><textarea class="textarea" name="contact[body]">{{ form.body }}</textarea></label>
+            <div><button class="btn" type="submit"><span>{{ 'events.rsvp_send' | t }}</span></button></div>
+          {%- endif -%}
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ event.title.value | json }},
+  "startDate": {{ event.starts_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+  {%- if event.ends_at.value != blank -%}"endDate": {{ event.ends_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},{%- endif -%}
+  {%- case status -%}
+    {%- when 'Cancelled' -%}"eventStatus": "https://schema.org/EventCancelled",
+    {%- when 'Postponed' -%}"eventStatus": "https://schema.org/EventPostponed",
+    {%- else -%}"eventStatus": "https://schema.org/EventScheduled",
+  {%- endcase -%}
+  {%- if image != blank -%}{%- assign image_src = image | image_url: width: 1200 -%}"image": {{ image_src | prepend: 'https:' | json }},{%- endif -%}
+  {%- if event.summary.value != blank -%}"description": {{ event.summary.value | json }},{%- endif -%}
+  {%- if event.venue.value != blank or event.address.value != blank -%}"location": { "@type": "Place", "name": {{ event.venue.value | default: event.address.value | json }}, "address": {{ event.address.value | default: event.venue.value | json }} },{%- endif -%}
+  "organizer": { "@type": "Organization", "name": {{ settings.brand_name | default: shop.name | json }}, "url": {{ shop.url | json }} }
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Event",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the fields of the Event entry: Content → Metaobjects → Event." }
+  ]
+}
+{% endschema %}

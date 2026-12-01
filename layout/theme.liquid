@@ -14,19 +14,34 @@
       <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
     {%- endif -%}
 
+    {%- liquid
+      assign brand = settings.brand_name | default: shop.name
+      assign seo_title = page_title
+      assign seo_description = page_description
+      if request.page_type == 'index'
+        if page_title == blank or page_title == shop.name
+          assign seo_title = settings.home_title | default: brand
+        endif
+        assign seo_description = page_description | default: settings.home_description
+      elsif request.page_type == 'collection' and collection.handle == 'all'
+        assign seo_title = settings.catalog_title | default: page_title
+        assign seo_description = page_description | default: settings.catalog_description
+      endif
+    -%}
     <title>
-      {{ page_title }}
+      {{ seo_title }}
       {%- if current_tags -%}
         {%- assign tag_list = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: tag_list }}
       {%- endif -%}
       {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless seo_title contains brand %} &ndash; {{ brand }}{% endunless -%}
     </title>
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- if seo_description != blank -%}
+      <meta name="description" content="{{ seo_description | newline_to_br | replace: '<br />', ' ' | strip_html | strip_newlines | truncate: 320 | escape }}">
     {%- endif -%}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', title: seo_title, description: seo_description, brand: brand %}
+    {% render 'structured-data', title: seo_title, description: seo_description, brand: brand %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +102,20 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="main" role="main" tabindex="-1">
-      {{ content_for_layout }}
+      {%- if request.page_type == 'policy' -%}
+        {{ 'legal.css' | asset_url | stylesheet_tag }}
+        <div class="legal">
+          <div class="page-width legal__grid">
+            <nav class="legal__nav" aria-label="{{ 'legal.title' | t }}">
+              <p class="legal__nav-title">{{ 'legal.title' | t }}</p>
+              <ul class="list-unstyled" role="list">{% render 'legal-links', current: request.path %}</ul>
+            </nav>
+            {{ content_for_layout }}
+          </div>
+        </div>
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

@@ -9,48 +9,28 @@
  */
 {
   "sections": {
-    "noon-hero": {
-      "type": "noon-hero",
-      "settings": {
-        "line_1": "Dessert",
-        "line_2": "Candles",
-        "script_1": "",
-        "script_2": "",
-        "script_3": "",
-        "tag_line_1": "Hand-poured dessert candles",
-        "tag_line_2": "Coupes, bubble jars and strawberry candles",
-        "tag_side": "N°01",
-        "scroll_label": "",
-        "marquee": "Noon — hand-poured — dessert candles — small batches — sweet enough to eat — please don’t — ",
-        "sky_top": "#F0EDE6",
-        "sky_mid": "#F8EED5",
-        "dusk": "#4B0B19",
-        "script_color": "#829266",
-        "fallback_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg"
-      }
-    },
     "story": {
       "type": "scroll-story",
       "blocks": {
         "stat-1": {
           "type": "stat",
           "settings": {
-            "label": "The range",
-            "value": "Coupes, jars, scoops and flowers"
+            "label": "Wick",
+            "value": "Trim to 5 mm"
           }
         },
         "stat-2": {
           "type": "stat",
           "settings": {
-            "label": "Made",
-            "value": "By hand, in small batches"
+            "label": "Each burn",
+            "value": "Three hours at most"
           }
         },
         "stat-3": {
           "type": "stat",
           "settings": {
-            "label": "Wicks",
-            "value": "Cotton and wood"
+            "label": "Keep it",
+            "value": "Out of the draught"
           }
         }
       },
@@ -64,24 +44,24 @@
         "hero_eyebrow": "",
         "hero_heading": "",
         "hero_text": "",
-        "statement_heading": "Every candle is whipped, piped and finished by hand.",
-        "statement_text": "Sweet enough to eat. Please don’t.",
-        "mark_caption": "Our flame is the dot of the ن.",
-        "final_eyebrow": "What we make",
-        "final_heading": "Dessert candles. From the first pour to your front door.",
+        "statement_heading": "Noon is the Arabic letter ن.",
+        "statement_text": "You’ll find it in our mark.",
+        "mark_caption": "Its dot became our flame.",
+        "final_eyebrow": "Candle care",
+        "final_heading": "A good first burn melts right to the edge.",
         "final_button_label": "Shop candles",
         "final_button_link": "shopify://collections/all",
-        "photo_1": "shopify://shop_images/noon-dessert-table-full.jpg",
-        "photo_2": "shopify://shop_images/noon-letterboard-coupes.jpg",
-        "photo_3": "shopify://shop_images/noon-hearts-peonies-strawberries.jpg",
-        "photo_4": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
-        "photo_5": "shopify://shop_images/noon-strawberry-matcha-bubble-jar.jpg",
-        "photo_6": "shopify://shop_images/noon-scoops-and-cups.jpg",
+        "photo_1": "shopify://shop_images/noon-coupe-sky.jpg",
+        "photo_2": "shopify://shop_images/noon-bubble-jars-table.jpg",
+        "photo_3": "shopify://shop_images/noon-dessert-table-flatlay.jpg",
+        "photo_4": "shopify://shop_images/noon-berry-cup-logo.jpg",
+        "photo_5": "shopify://shop_images/noon-scoops-and-cups.jpg",
+        "photo_6": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
         "hero_image": "shopify://shop_images/noon-candle-glow-night.jpg",
         "flame_x": 51,
         "flame_y": 49,
-        "orb_a_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
-        "orb_b_image": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg",
+        "orb_a_image": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
+        "orb_b_image": "shopify://shop_images/noon-strawberry-matcha-bubble-jar.jpg",
         "hero_product": "strawberry-whipped-coupe",
         "hero_button_label": "",
         "hero_button_link": "shopify://collections/all",
@@ -129,9 +109,9 @@
       "settings": {
         "badge": "Freshly poured this week",
         "reverse": false,
-        "eyebrow": "Hand-poured candles",
+        "eyebrow": "Handmade scented candles",
         "heading": "A little <em>light</em> for every moment.",
-        "text": "<p>Small-batch candles that look as good as they smell. Each one is poured, finished and wrapped by hand — no two are quite the same.</p>",
+        "text": "<p>Jars, tins, flowers, wax melts and desserts, made to order in Bahrain.</p>",
         "button_label": "Shop all candles",
         "button_link": "shopify://collections/all",
         "button_label_2": "Our story",
@@ -191,7 +171,7 @@
         "tab-all": {
           "type": "collection",
           "settings": {
-            "label": "All"
+            "label": "All candles"
           }
         },
         "tab-coupes": {
@@ -215,39 +195,28 @@
         "tab-jars"
       ],
       "settings": {
-        "eyebrow": "The shop",
-        "heading": "All candles",
+        "eyebrow": "",
+        "heading": "Candles to order now",
         "show_count": true,
         "products_to_show": 8,
         "columns": 4,
-        "view_all_label": "See every candle",
+        "view_all_label": "Shop all candles",
         "view_all_link": "shopify://collections/all"
       }
     },
     "about": {
       "type": "image-with-text",
-      "blocks": {
-        "c3": {
-          "type": "counter",
-          "settings": {
-            "number": 100,
-            "suffix": "%",
-            "label": "poured by hand"
-          }
-        }
-      },
-      "block_order": [
-        "c3"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "sticker": "Poured by hand",
+        "sticker": "",
         "reverse": false,
         "background": "none",
         "eyebrow": "Our story",
-        "heading": "Behind every candle, <em>a pair of hands</em>",
-        "text": "<p>Noon began at a kitchen table with one pot of wax and a lot of patience. Our mark is the Arabic letter <strong>ن</strong> (noon) — its dot became our flame.</p><p>Every candle is still poured, shaped and finished by hand, which is why each one is a little different from the last.</p>",
-        "button_label": "Read our story",
-        "image": "shopify://shop_images/noon-candle-glow-night.jpg"
+        "heading": "Behind every candle, <em>two hands</em>",
+        "text": "<p>We pour, pipe, mould and decorate each one ourselves, so no two come out exactly alike.</p><p>The same hands make the tins, the flowers, the hearts and the figures.</p>",
+        "button_label": "",
+        "image": "shopify://shop_images/noon-dessert-table-jars.jpg"
       }
     },
     "process": {
@@ -256,29 +225,29 @@
         "p1": {
           "type": "step",
           "settings": {
-            "title": "Melt & colour",
-            "text": "Wax is melted slowly and tinted by hand in small batches."
+            "title": "Melt and colour",
+            "text": "Wax is melted slowly and tinted one batch at a time."
           }
         },
         "p2": {
           "type": "step",
           "settings": {
-            "title": "Scent & pour",
-            "text": "Fragrance is blended in, then the wax is poured into glass or moulds, or piped like cream."
+            "title": "Scent and pour",
+            "text": "Fragrance goes in, then the wax is poured into glass, tins or moulds, or piped like cream."
           }
         },
         "p3": {
           "type": "step",
           "settings": {
-            "title": "Cure & finish",
-            "text": "Each candle cures for days before it is decorated, trimmed and checked by hand."
+            "title": "Cure and finish",
+            "text": "It rests for days before we trim, decorate and check it."
           }
         },
         "p4": {
           "type": "step",
           "settings": {
-            "title": "Wrap & send",
-            "text": "Packed gift-ready with a care card, so it arrives looking as good as it left."
+            "title": "Wrap and send",
+            "text": "It leaves with a care card, packed so the toppings arrive in one piece."
           }
         }
       },
@@ -290,9 +259,9 @@
       ],
       "settings": {
         "background": "cream",
-        "eyebrow": "How it's made",
-        "heading": "Slow-made, <em>on purpose</em>",
-        "text": "<p>It takes longer this way — and that's the point. Two candles from the same batch are never quite identical. That's what handmade looks like.</p>"
+        "eyebrow": "",
+        "heading": "How our candles <em>are made</em>",
+        "text": ""
       }
     },
     "reels": {
@@ -301,43 +270,36 @@
         "r1": {
           "type": "reel",
           "settings": {
-            "caption": "Strawberry whipped coupe",
-            "image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg"
+            "caption": "Mango matcha bubble jar",
+            "image": "shopify://shop_images/noon-bubble-jars-table.jpg"
           }
         },
         "r2": {
           "type": "reel",
           "settings": {
-            "caption": "Raspberry swirl coupe",
-            "image": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg"
+            "caption": "Hearts, peonies and wax melts",
+            "image": "shopify://shop_images/noon-dessert-table-flatlay.jpg"
           }
         },
         "r3": {
           "type": "reel",
           "settings": {
-            "caption": "Mango matcha bubble jar",
-            "image": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg"
+            "caption": "Raspberry whipped coupe",
+            "image": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg"
           }
         },
         "r4": {
           "type": "reel",
           "settings": {
-            "caption": "Strawberry matcha bubble jar",
-            "image": "shopify://shop_images/noon-strawberry-matcha-bubble-jar.jpg"
+            "caption": "Strawberry cup",
+            "image": "shopify://shop_images/noon-berry-cup-logo.jpg"
           }
         },
         "r5": {
           "type": "reel",
           "settings": {
-            "caption": "Peonies, hearts & berries",
-            "image": "shopify://shop_images/noon-hearts-peonies-strawberries.jpg"
-          }
-        },
-        "r6": {
-          "type": "reel",
-          "settings": {
-            "caption": "Berry cups",
-            "image": "shopify://shop_images/noon-strawberries-and-cups.jpg"
+            "caption": "A full market table",
+            "image": "shopify://shop_images/noon-dessert-table-full.jpg"
           }
         }
       },
@@ -346,15 +308,15 @@
         "r2",
         "r3",
         "r4",
-        "r5",
-        "r6"
+        "r5"
       ],
       "settings": {
-        "eyebrow": "Inside the studio",
-        "heading": "A peek at the pour",
-        "handle": "@nooncandles",
+        "eyebrow": "On Instagram",
+        "heading": "More candles <em>from our table</em>",
+        "handle": "@nadafatima_art",
         "slide_width": 260
-      }
+      },
+      "disabled": true
     },
     "testimonials": {
       "type": "testimonials",
@@ -429,8 +391,8 @@
       "type": "newsletter",
       "settings": {
         "eyebrow": "The glow list",
-        "heading": "First dibs on <em>new scents</em>",
-        "text": "<p>Small batches sell out fast. Join to hear about new drops, restocks and members-only offers.</p>",
+        "heading": "New candles, <em>by email</em>",
+        "text": "<p>We write when there’s a new candle, a restock or an event date.</p>",
         "button": "Subscribe",
         "small": "No spam. Unsubscribe anytime."
       }
@@ -439,9 +401,9 @@
       "type": "split-banner",
       "settings": {
         "layout": "image-left",
-        "heading": "Sweet enough to eat. <em>Please don’t.</em>",
-        "text": "Whipped, piped and finished by hand — dessert candles for every table.",
-        "button_label": "Shop Now",
+        "heading": "Dessert <em>candles</em>",
+        "text": "Whipped coupes, scoops and layered jars.",
+        "button_label": "Shop dessert candles",
         "button_link": "shopify://collections/all",
         "button_style": "solid",
         "bg": "#4B0B19",
@@ -456,9 +418,9 @@
       "type": "split-banner",
       "settings": {
         "layout": "image-left",
-        "heading": "Better Together",
-        "text": "Build a dessert table — mix coupes, scoops and strawberries.",
-        "button_label": "Mix & Match",
+        "heading": "Candle sets",
+        "text": "Mix jars, tins, flowers and desserts in one box.",
+        "button_label": "Shop candles",
         "button_link": "shopify://collections/all",
         "button_style": "outline",
         "bg": "#829266",
@@ -469,65 +431,36 @@
       },
       "disabled": true
     },
-    "sweet": {
-      "type": "sweet-sequence",
-      "settings": {
-        "length": 600,
-        "frame_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
-        "intro": "Sweet enough to eat. Please don’t.",
-        "fact_1_label": "Poured by hand",
-        "fact_1_value": "One at a time",
-        "fact_2_label": "Every order",
-        "fact_2_value": "Gift-wrapped",
-        "big_line": "Sweet enough to eat.",
-        "word_line": "Please don’t — it’s a candle.",
-        "label": "Our promise",
-        "statement": "Every candle is whipped, piped and finished by hand, so it looks like dessert and burns like a candle should.",
-        "end_line_1": "Hand-poured in small batches.",
-        "end_line_2": "Wrapped and ready to gift.",
-        "button_label": "Shop the range",
-        "button_link": "shopify://collections/all",
-        "product_1": "strawberry-whipped-coupe",
-        "product_2": "raspberry-whipped-coupe",
-        "product_3": "mango-matcha-bubble-jar",
-        "product_4": "strawberry-matcha-bubble-jar",
-        "photo_1": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
-        "photo_2": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
-        "photo_3": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg",
-        "photo_4": "shopify://shop_images/noon-strawberry-matcha-bubble-jar.jpg",
-        "dark": "#4B0B19",
-        "pale": "#F8EED5",
-        "light": "#F0EDE6"
-      }
-    },
     "sky-hero": {
       "type": "sky-hero",
       "settings": {
         "line_1": "Noon",
         "line_2": "Candles",
-        "side_left": "Hand-poured dessert candles",
-        "side_right": "[count] candles in the shop",
-        "side_right_empty": "Made in small batches",
+        "side_left": "Handmade scented candles",
+        "side_right": "Made in Bahrain",
+        "side_right_empty": "Made in Bahrain",
         "ink": "#4B0B19",
-        "foot_left": "Wax that looks like whipped cream, berries and ice cream.",
-        "foot_right": "Each candle is whipped, piped and finished by hand in small batches.",
-        "button_label": "Order candles",
+        "foot_left": "Candles for every room, table and gift.",
+        "foot_right": "Light one on an ordinary evening, set a few out for guests, or wrap one for someone you love.",
+        "button_label": "Shop candles",
         "button_link": "shopify://collections/all",
         "card_title": "How we\nmake them",
         "card_image": "shopify://shop_images/noon-scoop-cups.jpg",
         "card_link": "#how-its-made",
-        "moving_line": "Whipped coupes, Bubble jars, Ice-cream scoops, Floral tins, Strawberry candles, Wax peonies"
+        "moving_line": "Jar candles, Floral tins, Flower candles, Fruit candles, Wax melts, Dessert candles",
+        "bg": "#F8ECD5"
       }
     },
     "statement": {
       "type": "big-statement",
       "settings": {
-        "heading": "Dessert candles, whipped, piped and finished by hand.",
+        "heading": "Every kind of candle, desserts included.",
         "image": "shopify://shop_images/noon-berry-cup-cream.jpg",
-        "text": "Each one starts as soft wax, piped like cream into glass. The strawberries, raspberries and mango cubes on top are <em>wax too.</em> Light it, gift it or set it on the table, but please don’t eat it.",
+        "text": "Some scent a room, some are there to be looked at, and a few pass so well for pudding that we have to ask: <em>please don’t eat them.</em>",
         "bg": "#F0EDE6",
         "ink": "#4B0B19",
-        "mark": "#829266"
+        "mark": "#829266",
+        "candles": true
       }
     },
     "feature-coupes": {
@@ -539,11 +472,11 @@
         "shade": "none",
         "shade_color": "#F8EED5",
         "ink": "#4B0B19",
-        "label": "Strawberry and raspberry",
-        "title": "Whipped\ncoupes",
-        "text": "Ribbed glass, a piped rosette of white wax and berries on top.",
-        "cta_label": "See the\ncoupes",
-        "cta_link": "shopify://collections/whipped-coupes",
+        "label": "Candles that look like food",
+        "title": "Dessert\ncandles",
+        "text": "Whipped coupes, ice-cream scoops and layered jars, topped with wax berries.",
+        "cta_label": "Shop dessert\ncandles",
+        "cta_link": "shopify://collections/dessert-candles",
         "card_image": "shopify://shop_images/noon-strawberry-whipped-coupe.jpg",
         "card_alt": "See the Strawberry Whipped Coupe",
         "card_link": "shopify://products/strawberry-whipped-coupe"
@@ -558,14 +491,14 @@
         "shade": "on",
         "shade_color": "#4B0B19",
         "ink": "#F8EED5",
-        "label": "The whole range, set out together",
-        "title": "Dessert\ntable",
-        "text": "Coupes, bubble jars, floral tins, jelly moulds and wax flowers, for a dinner, a party or a gift.",
-        "cta_label": "See all\ncandles",
-        "cta_link": "shopify://collections/all",
+        "label": "Weddings, birthdays, Ramadan and Eid",
+        "title": "Candle\ngifts",
+        "text": "Pick one, mix a set, or write to us about giveaways for your guests.",
+        "cta_label": "Ask about\ngiveaways",
+        "cta_link": "/pages/contact",
         "card_image": "shopify://shop_images/noon-letterboard-coupes.jpg",
-        "card_alt": "See the whipped coupes",
-        "card_link": "shopify://collections/whipped-coupes"
+        "card_alt": "Shop candles",
+        "card_link": "shopify://collections/all"
       }
     },
     "grid": {
@@ -582,9 +515,8 @@
         "raspberry": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/noon-raspberry-whipped-coupe.jpg",
-            "title": "Raspberry\nwhipped coupe",
-            "link": "shopify://products/raspberry-whipped-coupe",
+            "image": "shopify://shop_images/noon-hearts-peonies-strawberries.jpg",
+            "title": "Peonies\nand roses",
             "place": "left"
           }
         },
@@ -600,16 +532,16 @@
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/noon-mango-matcha-bubble-jar.jpg",
-            "title": "Mango matcha\nbubble jar",
-            "link": "shopify://products/mango-matcha-bubble-jar",
+            "title": "Layered\nbubble jars",
+            "link": "shopify://collections/bubble-jars",
             "place": "tall"
           }
         },
         "flowers": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/noon-hearts-peonies-strawberries.jpg",
-            "title": "Hearts and\npeonies",
+            "image": "shopify://shop_images/noon-strawberries-and-cups.jpg",
+            "title": "Strawberry\ncandles",
             "place": "small"
           }
         },
@@ -617,15 +549,15 @@
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/noon-bubble-jars-overhead.jpg",
-            "title": "Bubble jars\nand coupes",
-            "link": "shopify://collections/bubble-jars",
+            "title": "Coupes\nby the table",
+            "link": "shopify://collections/whipped-coupes",
             "place": "foot"
           }
         },
         "cta": {
           "type": "cta",
           "settings": {
-            "title": "Order for\nyour table",
+            "title": "Shop\ncandles",
             "link": "shopify://collections/all"
           }
         }
@@ -641,13 +573,88 @@
       ],
       "settings": {
         "label": "The range",
-        "before": "Coupes, jars",
-        "inline_image": "shopify://shop_images/noon-strawberries-and-cups.jpg",
-        "after": "and tins, scoops and wax flowers",
-        "text": "Every piece is wax. Each one is poured or piped by hand, cured, then finished with its own toppings.",
+        "before": "Candles shaped",
+        "inline_image": "shopify://shop_images/noon-dessert-table-full.jpg",
+        "after": "like flowers, fruit and hearts",
+        "text": "Not every design is in the shop yet. If you see one you’d like, write to us.",
         "bg": "#F0EDE6",
         "ink": "#4B0B19",
         "foot": "#829266"
+      }
+    },
+    "events": {
+      "type": "events",
+      "settings": {
+        "heading": "Come and see us",
+        "text": "Where to meet Noon’s candles in person.",
+        "limit": 3,
+        "show_past": false,
+        "when_empty": "signup",
+        "empty_heading": "No dates announced yet.",
+        "empty_text": "Leave your email and you’ll hear about the next one.",
+        "empty_button": "Tell me",
+        "bg": "#F8EED5",
+        "ink": "#4B0B19"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What kinds of candles do you make?",
+            "answer": "<p>Scented jars, floral tins, flower and fruit shapes, heart wax melts, small figures, and desserts such as whipped coupes and ice-cream scoops.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order candles for a wedding, a new baby or an event?",
+            "answer": "<p><a href=\"/pages/contact\">Write to us</a> with the date, how many you need and the kind you like. We’ll tell you what we can make in time, and the price.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does an order take?",
+            "answer": "<p>We start when you order, and the wax needs days to cure, so allow a few days before it’s sent. Need it for a certain day? Write to us before you buy.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>Checkout shows whether we deliver to your address, and the delivery cost, before you pay. More in <a href=\"/pages/shipping-and-delivery\">shipping and delivery</a>.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Are candles that look like food safe around children?",
+            "answer": "<p>Keep them out of reach of children and pets, lit or not. The cream, berries and fruit look real, but they’re all wax. More in <a href=\"/pages/candle-safety\">candle safety</a>.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "What if my candle arrives broken?",
+            "answer": "<p>Send us a photo within 15 days and we’ll replace it or refund it, whichever you prefer. More in <a href=\"/pages/returns-and-refunds\">returns and refunds</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions about <em>our candles</em>",
+        "background": "none"
       }
     }
   },
@@ -657,16 +664,16 @@
     "feature-coupes",
     "feature-table",
     "grid",
-    "noon-hero",
     "story",
-    "sweet",
     "banner-sweet",
     "banner-together",
     "hero",
     "highlights",
     "shop",
+    "events",
     "about",
     "process",
+    "faq",
     "reels",
     "testimonials",
     "newsletter"

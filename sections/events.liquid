@@ -1,0 +1,132 @@
+{%- comment -%}
+  Upcoming events, from the Event entries in Shopify admin (Content → Metaobjects → Event).
+  - An entry is shown while it is Active, its "Show from" has passed (or is empty) and it isn't over.
+  - Over = "Ends" has passed, or three hours after "Starts" when there is no end.
+  - Next event first. assets/events.js hides one that ends while a cached page is open, and makes
+    the calendar files.
+  Dates can't be sorted directly, so each row is kept behind its start time as text and those are sorted.
+{%- endcomment -%}
+{{ 'events.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'events.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign now = 'now' | date: '%s' | plus: 0
+  assign total = metaobjects.event.values_count | default: 0
+  assign rows = ''
+  assign past_rows = ''
+-%}
+{%- if total > 0 -%}
+  {%- paginate metaobjects.event.values by 250 -%}
+    {%- for event in metaobjects.event.values -%}
+      {%- liquid
+        if event.starts_at.value == blank or event.title.value == blank
+          continue
+        endif
+        assign starts = event.starts_at.value | date: '%s' | plus: 0
+        assign ends = starts | plus: 10800
+        if event.ends_at.value != blank
+          assign ends = event.ends_at.value | date: '%s' | plus: 0
+        endif
+        if event.show_from.value != blank
+          assign show_from = event.show_from.value | date: '%s' | plus: 0
+          if show_from > now
+            continue
+          endif
+        endif
+      -%}
+      {%- capture row -%}{{ starts }}@@{% render 'event-row', event: event, starts: starts, ends: ends %}##{%- endcapture -%}
+      {%- if ends > now -%}
+        {%- assign rows = rows | append: row -%}
+      {%- else -%}
+        {%- assign past_rows = past_rows | append: row -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+{%- endif -%}
+{%- liquid
+  assign upcoming = rows | split: '##' | sort
+  assign past = past_rows | split: '##' | sort | reverse
+  assign hide = false
+  if upcoming.size == 0 and s.when_empty == 'hide'
+    assign hide = true
+  endif
+-%}
+
+{%- if hide == false or request.design_mode -%}
+<section class="events" id="events" data-events style="--ev-bg: {{ s.bg }}; --ev-ink: {{ s.ink }};">
+  <div class="page-width">
+    <div class="events__head">
+      <{% if section.index == 1 and template.name == 'page' %}h1{% else %}h2{% endif %} class="events__title">{{ s.heading | escape }}</{% if section.index == 1 and template.name == 'page' %}h1{% else %}h2{% endif %}>
+      {%- if s.text != blank -%}<p class="events__text">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+
+    <ol class="events__list list-unstyled" role="list" data-events-list{% if upcoming.size == 0 %} hidden{% endif %}>
+      {%- for row in upcoming limit: s.limit -%}{{ row | split: '@@' | last }}{%- endfor -%}
+    </ol>
+
+    <div class="events__none" data-events-none{% if upcoming.size > 0 %} hidden{% endif %}>
+      <p class="events__none-title heavy">{{ s.empty_heading | escape }}</p>
+      {%- if s.empty_text != blank -%}<p class="events__none-text">{{ s.empty_text | escape }}</p>{%- endif -%}
+      {%- assign form_id = 'EventsForm-' | append: section.id -%}
+      {%- form 'customer', id: form_id, class: 'events__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, events">
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+          <div class="events__field">
+            <input class="input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}" aria-label="{{ 'newsletter.placeholder' | t }}">
+            <button class="btn" type="submit"><span>{{ s.empty_button | escape }}</span></button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if request.design_mode and total == 0 -%}<p class="events__hint">Add events in the admin under Content, Metaobjects, Event.</p>{%- endif -%}
+    </div>
+
+    {%- if upcoming.size > s.limit and pages['events'].title != blank -%}
+      <p class="events__more"><a class="btn btn--outline" href="{{ pages['events'].url }}"><span>{{ 'events.all' | t }}</span></a></p>
+    {%- endif -%}
+
+    {%- if s.show_past and past.size > 0 -%}
+      <details class="events__past">
+        <summary>{{ 'events.past' | t }}</summary>
+        <ol class="events__list events__list--past list-unstyled" role="list">
+          {%- for row in past limit: 12 -%}{{ row | split: '@@' | last }}{%- endfor -%}
+        </ol>
+      </details>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Events",
+  "class": "events-section",
+  "settings": [
+    { "type": "paragraph", "content": "Events are added in the admin: Content → Metaobjects → Event. Past events come off by themselves, and “Show from” holds one back until its day." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Come and see us" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Where to meet Noon’s candles in person." },
+    { "type": "range", "id": "limit", "label": "Events to show", "min": 1, "max": 50, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_past", "label": "List past events underneath", "default": false },
+    { "type": "header", "content": "When there are no events" },
+    {
+      "type": "select",
+      "id": "when_empty",
+      "label": "Show",
+      "options": [
+        { "value": "signup", "label": "A sign-up form" },
+        { "value": "hide", "label": "Nothing (hide the section)" }
+      ],
+      "default": "signup"
+    },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "No dates announced yet." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Leave your email and you’ll hear about the next one." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "Tell me" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#F8EED5" },
+    { "type": "color", "id": "ink", "label": "Text", "default": "#4B0B19" }
+  ],
+  "presets": [{ "name": "Events" }]
+}
+{% endschema %}

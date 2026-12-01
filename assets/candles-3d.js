@@ -1,15 +1,18 @@
-/* Noon hero — Noon's own candles in 3D (three.js), modelled from the product photos and
-   passing through the card's oval:
+/* Noon's candles in 3D (three.js), modelled from the product photos:
    - Strawberry whipped coupe: ribbed coupe glass on a slim stem and domed foot, filled with white
      wax, a piped cream rosette and two cone strawberries standing tip-up like ears.
-   - Mango matcha bubble jar: bubble glass (rows of round lobes), mango → yellow → matcha layers with
+   - Mango matcha bubble jar: bubble glass (rows of round lobes), mango, yellow and matcha layers with
      matcha drips, a pale matcha whipped top and mango cubes.
-   - Strawberry matcha bubble jar: pink → cream → matcha layers, lime whipped top with strawberry
+   - Strawberry matcha bubble jar: pink, cream and matcha layers, lime whipped top with strawberry
      crumbs and a cone strawberry.
    - Strawberry candle: the cone strawberry with a flat base and dimpled seeds, wick at the tip.
    Satin wax look: soft sheen and a light clear coat under a soft studio environment.
-   The scene renders into the back canvas (behind the card); the top part of the same frame is copied
-   to the front canvas, clipped above the oval's middle — so objects appear to pass through the window. */
+
+   Two places use them, found by data-candles:
+   - "window" (the footer): the scene renders into the back canvas, behind the card; the top part of the
+     same frame is copied to the front canvas, clipped above the oval's middle, so the candles appear to
+     pass through the window.
+   - "float" (the big statement): candles drift beside the photo on one see-through canvas. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -462,36 +465,43 @@ function studioEnvironment(renderer) {
 
 /* ---------- Scene ---------- */
 
-function initHero(root) {
-  if (root.__nh) return;
-  root.__nh = true;
-  const back = root.querySelector('[data-nh-back]');
-  const front = root.querySelector('[data-nh-front]');
-  const card = root.querySelector('[data-nh-card]');
-  const progressBar = root.querySelector('[data-nh-progress]');
-  const explore = root.querySelector('[data-nh-explore]');
+const flicker = (t, seed) => Math.sin(t * 9.1 + seed) * 0.5 + Math.sin(t * 15.7 + seed * 2) * 0.3 + Math.sin(t * 3.3 + seed) * 0.2;
+const tmp = new THREE.Vector3();
+const VIEW_H = 2 * 10 * Math.tan(THREE.MathUtils.degToRad(15)); // world units the camera sees top to bottom
 
-  if (explore) {
-    explore.addEventListener('click', (e) => {
-      const target = document.getElementById(explore.getAttribute('href').slice(1));
-      if (!target) return;
-      e.preventDefault();
-      if (window.noonScroll) window.noonScroll.scrollTo(target);
-      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-  }
+// White wax and clear glass would vanish against a pale page: the wax is lit a little less and the glass
+// gets a warm grey edge that is strongest where the surface turns away.
+function showOnPale(group) {
+  group.traverse((o) => {
+    const m = o.material;
+    if (!m || o.isSprite) return;
+    if (m.transparent && m.opacity < 0.5) {
+      m.color.set(0x9c8672);
+      m.opacity = Math.min(0.5, m.opacity * 1.1 + 0.06);
+      m.envMapIntensity = 1.1;
+      m.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+          float edge = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.4);
+          diffuseColor.a = clamp(diffuseColor.a + edge * 0.55, 0.0, 0.85);
+          #include <opaque_fragment>`);
+      };
+    } else if (m.isMeshPhysicalMaterial) {
+      m.envMapIntensity *= 0.82;
+    }
+  });
+}
 
+// A lit, transparent stage on one canvas. Returns null where the browser can't draw 3D.
+function createStage(canvas, configs, { exposure = 1.08, onPale = false } = {}) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: back, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   } catch (err) {
-    root.classList.add('nh--nogl');
-    return;
+    return null;
   }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-  const ctx2d = front.getContext('2d');
+  renderer.toneMappingExposure = exposure;
 
   const scene = new THREE.Scene();
   scene.environment = studioEnvironment(renderer);
@@ -510,15 +520,9 @@ function initHero(root) {
   const rig = new THREE.Group();
   scene.add(rig);
 
-  // pos = centre of the object; tilt = lean on screen; spin = turns per second (radians);
-  // m = the portrait (phone) placement, in world units
-  const items = [
-    { make: strawberryCoupe, scale: 1.0, pos: [0.2, 0.36, 0], m: { scale: 0.66, pos: [0, 0.56, 0] }, tilt: -0.16, lean: 0.2, spin: 0.3, delay: 0 },
-    { make: mangoMatchaJar, scale: 0.8, pos: [2.75, -1.42, -1.2], m: { scale: 0.5, pos: [0.74, -0.85, -0.5] }, tilt: 0.3, lean: 0.06, spin: -0.24, delay: 0.25 },
-    { make: () => strawberryCandle(1.15), scale: 1, pos: [-3.05, -1.4, -0.6], m: { scale: 0.58, pos: [-0.78, -0.95, 0.3] }, tilt: -0.26, lean: 0.25, spin: 0.36, delay: 0.4 },
-    { make: strawberryMatchaJar, scale: 0.42, pos: [2.45, 1.3, 0.9], m: { scale: 0.36, pos: [0.82, 1.55, 0.6] }, tilt: 0.42, lean: 0.12, spin: -0.4, delay: 0.55 }
-  ].map((cfg) => {
+  const items = configs.map((cfg) => {
     const obj = cfg.make();
+    if (onPale) showOnPale(obj.group);
     // centre vertically around the middle of the object
     const holder = new THREE.Group();
     obj.group.position.y = -obj.height / 2;
@@ -528,28 +532,108 @@ function initHero(root) {
     let halo = null;
     let light = null;
     if (obj.anchor) {
-      flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: cfg.flameBlend || THREE.AdditiveBlending, depthWrite: false, transparent: true }));
       halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
       light = new THREE.PointLight(0xffb066, 2, 3.2, 2);
       scene.add(flame, halo, light);
     }
-    return { ...cfg, obj, holder, flame, halo, light, at: cfg.pos };
+    return { ...cfg, obj, holder, flame, halo, light, at: cfg.pos || [0, 0, 0] };
   });
 
-  let W = 1;
-  let H = 1;
+  function size(w, h, dpr) {
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  // flame, halo and light follow the wick
+  function burn(it, i, t, intro) {
+    it.holder.updateMatrixWorld();
+    if (!it.flame) return;
+    it.obj.anchor.getWorldPosition(tmp);
+    const f = reduceMotion ? 0 : flicker(t, i * 3.7);
+    const s = it.holder.scale.x * rig.scale.x * (it.obj.flameScale || 1);
+    const sx = 0.22 * s * (1 + f * 0.05);
+    const sy = 0.54 * s * (1 + f * 0.09);
+    it.flame.position.set(tmp.x, tmp.y + sy * 0.32, tmp.z);
+    it.flame.scale.set(sx, sy, 1);
+    it.flame.material.opacity = intro * (0.9 + f * 0.1);
+    it.halo.position.copy(it.flame.position);
+    it.halo.scale.setScalar(1.15 * s * (1 + f * 0.04));
+    it.halo.material.opacity = intro * (it.haloOpacity ?? 0.7);
+    it.light.position.copy(it.flame.position);
+    it.light.intensity = intro * (1.9 + f * 0.35);
+  }
+
+  return { scene, camera, rig, items, size, burn, render: () => renderer.render(scene, camera) };
+}
+
+// Runs the stage only while it is on screen, and plays the entrance the first time it is reached
+function run(root, { resize, frame, onSeen }) {
+  let running = false;
+  let seen = false;
+  let raf = 0;
+  const loop = (now) => {
+    if (!document.documentElement.classList.contains('motion-paused')) frame(now);
+    if (running) raf = requestAnimationFrame(loop);
+  };
+  const io = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !seen) {
+      seen = true;
+      root.classList.add('is-in');
+      if (onSeen) onSeen();
+    }
+    if (entry.isIntersecting && !running && !reduceMotion) {
+      running = true;
+      raf = requestAnimationFrame(loop);
+    } else if (!entry.isIntersecting) {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+  });
+  io.observe(root);
+  resize();
+  frame(performance.now());
+  new ResizeObserver(() => { resize(); frame(performance.now()); }).observe(root);
+  if (reduceMotion) window.addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+}
+
+const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+window.addEventListener('pointermove', (e) => {
+  pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+}, { passive: true });
+
+/* ---------- The footer: candles passing through the card's oval ---------- */
+
+function initWindow(root) {
+  const back = root.querySelector('[data-c3-back]');
+  const front = root.querySelector('[data-c3-front]');
+  const card = root.querySelector('[data-c3-card]');
+  // pos = centre of the object; tilt = lean on screen; spin = turns per second (radians);
+  // m = the portrait (phone) placement, in world units
+  const stage = createStage(back, [
+    { make: strawberryCoupe, scale: 1.0, pos: [0.2, 0.36, 0], m: { scale: 0.66, pos: [0, 0.56, 0] }, tilt: -0.16, lean: 0.2, spin: 0.3, delay: 0, flameBlend: THREE.NormalBlending, haloOpacity: 0.3 },
+    { make: mangoMatchaJar, scale: 0.8, pos: [2.75, -1.42, -1.2], m: { scale: 0.5, pos: [0.74, -0.85, -0.5] }, tilt: 0.3, lean: 0.06, spin: -0.24, delay: 0.25 },
+    { make: () => strawberryCandle(1.15), scale: 1, pos: [-3.05, -1.4, -0.6], m: { scale: 0.58, pos: [-0.78, -0.95, 0.3] }, tilt: -0.26, lean: 0.25, spin: 0.36, delay: 0.4 },
+    { make: strawberryMatchaJar, scale: 0.42, pos: [2.45, 1.3, 0.9], m: { scale: 0.36, pos: [0.82, 1.55, 0.6] }, tilt: 0.42, lean: 0.12, spin: -0.4, delay: 0.55, flameBlend: THREE.NormalBlending, haloOpacity: 0.3 }
+  ]);
+  if (!stage) {
+    root.classList.add('is-nogl', 'is-in');
+    return;
+  }
+  const ctx2d = front.getContext('2d');
+  const { rig, items } = stage;
   let dpr = 1;
   let cut = 0;
   function resize() {
-    W = root.clientWidth;
-    H = root.clientHeight;
+    const W = root.clientWidth;
+    const H = root.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(W, H, false);
+    stage.size(W, H, dpr);
     front.width = Math.round(W * dpr);
     front.height = Math.round(H * dpr);
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
     const aspect = W / H;
     const portrait = aspect < 0.85;
     rig.scale.setScalar(portrait ? 1 : clamp(aspect / 1.55, 0.5, 1));
@@ -562,94 +646,128 @@ function initHero(root) {
     const r = card.getBoundingClientRect();
     const rr = root.getBoundingClientRect();
     cut = r.top - rr.top + r.height * 0.49;
-    root.style.setProperty('--nh-cut', cut + 'px');
+    root.style.setProperty('--fs-cut', cut + 'px');
   }
-
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('pointermove', (e) => {
-    pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
-  }, { passive: true });
-
-  const flicker = (t, seed) => Math.sin(t * 9.1 + seed) * 0.5 + Math.sin(t * 15.7 + seed * 2) * 0.3 + Math.sin(t * 3.3 + seed) * 0.2;
-  const tmp = new THREE.Vector3();
   let start = performance.now();
-  let seen = false;
-
   function frame(now) {
     const t = (now - start) / 1000;
     const rect = root.getBoundingClientRect();
     const q = clamp(-rect.top / Math.max(1, rect.height));
-    if (progressBar) progressBar.style.transform = `scaleX(${0.35 + q * 0.65})`;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
     rig.rotation.y = pointer.x * 0.12;
     rig.rotation.x = pointer.y * 0.06;
-
     items.forEach((it, i) => {
       const intro = reduceMotion ? 1 : easeOut(clamp((t - 0.25 - it.delay) / 1.6));
-      it.holder.position.set(it.at[0], it.at[1] + (1 - intro) * 3.2 + q * (2 + i * 0.6) + Math.sin(t * 0.8 + i) * 0.05, it.at[2]);
-      it.holder.rotation.set(it.lean, (reduceMotion ? 0.6 : t * it.spin) + (1 - intro) * 1.4, it.tilt + q * 0.2 * (i % 2 ? -1 : 1));
-      it.holder.updateMatrixWorld();
-      if (!it.flame) return;
-      it.obj.anchor.getWorldPosition(tmp);
-      const f = reduceMotion ? 0 : flicker(t, i * 3.7);
-      const s = it.holder.scale.x * rig.scale.x * (it.obj.flameScale || 1);
-      const sx = 0.22 * s * (1 + f * 0.05);
-      const sy = 0.54 * s * (1 + f * 0.09);
-      it.flame.position.set(tmp.x, tmp.y + sy * 0.32, tmp.z);
-      it.flame.scale.set(sx, sy, 1);
-      it.flame.material.opacity = intro * (0.9 + f * 0.1);
-      it.halo.position.copy(it.flame.position);
-      it.halo.scale.setScalar(1.15 * s * (1 + f * 0.04));
-      it.halo.material.opacity = intro * 0.7;
-      it.light.position.copy(it.flame.position);
-      it.light.intensity = intro * (1.9 + f * 0.35);
+      it.holder.position.set(it.at[0], it.at[1] + (1 - intro) * 3.2 + q * (0.7 + i * 0.25) + Math.sin(t * 0.8 + i) * 0.06, it.at[2]);
+      it.holder.rotation.set(it.lean, (reduceMotion ? 0.6 : t * it.spin) + (1 - intro) * 1.4, it.tilt + q * 0.14 * (i % 2 ? -1 : 1));
+      stage.burn(it, i, t, intro);
     });
-
-    renderer.render(scene, camera);
+    stage.render();
     // only the part above the cut is ever visible on the front canvas
     const ch = Math.min(front.height, Math.max(1, Math.round(cut * dpr)));
     ctx2d.clearRect(0, 0, front.width, ch);
     ctx2d.drawImage(back, 0, 0, front.width, ch, 0, 0, front.width, ch);
   }
+  run(root, { resize, frame, onSeen: () => { start = performance.now(); } });
+}
 
-  let running = false;
-  let raf = 0;
-  const loop = (now) => {
-    if (!document.documentElement.classList.contains('motion-paused')) frame(now);
-    if (running) raf = requestAnimationFrame(loop);
-  };
-  const io = new IntersectionObserver(([entry]) => {
-    // the entrance plays when the section is first reached
-    if (entry.isIntersecting && !seen) {
-      seen = true;
-      start = performance.now();
-      root.classList.add('is-in');
-    }
-    if (entry.isIntersecting && !running && !reduceMotion) {
-      running = true;
-      raf = requestAnimationFrame(loop);
-    } else if (!entry.isIntersecting) {
-      running = false;
-      cancelAnimationFrame(raf);
-    }
-  });
-  io.observe(root);
+/* ---------- The statement: candles floating beside a photo ---------- */
 
-  resize();
-  frame(performance.now());
-  window.addEventListener('resize', () => { resize(); frame(performance.now()); });
-  if (reduceMotion) window.addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+// Places are measured from the photo (data-c3-around): x runs 0–1 from the edge of the section to the
+// photo, h is the candle's height as a share of the photo, y its centre (0 = photo's top, 1 = its foot).
+// On narrow screens the candles hang over the photo's edges instead (m: x, y in photo widths/heights).
+const FLOATERS = [
+  { make: strawberryCoupe, side: -1, x: 0.58, y: 0.49, h: 0.84, m: { x: 0.01, y: 0.82, h: 0.66 }, tilt: 0.12, lean: 0.16, spin: 0.26, drift: 1, delay: 0.05 },
+  { make: mangoMatchaJar, side: 1, x: 0.5, y: 0.64, h: 0.68, m: { x: 1.0, y: 0.9, h: 0.5 }, tilt: -0.16, lean: 0.14, spin: -0.22, drift: 0.8, delay: 0.18 },
+  { make: () => strawberryCandle(1.15), side: 1, x: 0.8, y: 0.16, h: 0.3, m: { x: 1.05, y: 0.2, h: 0.25 }, tilt: 0.3, lean: 0.2, spin: 0.34, drift: 1.7, delay: 0.32 },
+  { make: strawberryMatchaJar, side: -1, x: 0.16, y: 1.0, h: 0.33, m: null, tilt: -0.24, lean: 0.12, spin: -0.3, drift: 1.4, delay: 0.42 },
+  { make: () => strawberryCandle(1.15), side: -1, x: 0.17, y: 0.1, h: 0.2, m: { x: -0.06, y: 0.14, h: 0.2 }, tilt: -0.4, lean: 0.1, spin: -0.4, drift: 2, delay: 0.5 }
+];
+
+function initFloat(root) {
+  const canvas = root.querySelector('[data-c3-float]');
+  const around = root.querySelector('[data-c3-around]');
+  if (!canvas || !around) return;
+  // light behind the flame, so it is drawn as it is rather than added to the pale background
+  const stage = createStage(canvas, FLOATERS.map((f) => ({ ...f, flameBlend: THREE.NormalBlending, haloOpacity: 0.35 })), { exposure: 0.98, onPale: true });
+  if (!stage) {
+    root.classList.add('is-nogl');
+    return;
+  }
+  const { rig, items } = stage;
+  let unit = 1; // world units per CSS pixel
+  let H = 1;
+  let amp = 1;
+  function resize() {
+    const W = root.clientWidth;
+    H = root.clientHeight;
+    // a tall section at full sharpness would be too many pixels
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(4200000 / (W * H)));
+    stage.size(W, H, dpr);
+    unit = VIEW_H / H;
+    const r = root.getBoundingClientRect();
+    const p = around.getBoundingClientRect();
+    const left = p.left - r.left;
+    const top = p.top - r.top;
+    const narrow = window.matchMedia('(max-width: 989px)').matches; // as in home-sky.css
+    amp = clamp(p.height / 560, 0.45, 1);
+    items.forEach((it) => {
+      const c = narrow ? it.m : it;
+      it.holder.visible = !!c;
+      if (it.flame) it.flame.visible = it.halo.visible = it.light.visible = !!c;
+      if (!c) return;
+      const zone = it.side < 0 ? left : W - left - p.width;
+      let px = p.height * c.h;
+      let x;
+      if (narrow) {
+        x = left + c.x * p.width;
+      } else {
+        px = Math.min(px, zone * 1.05 * (c.h / 0.86) + zone * 0.08);
+        x = it.side < 0 ? zone * c.x : left + p.width + zone * c.x;
+      }
+      it.at = [(x - W / 2) * unit, (H / 2 - (top + c.y * p.height)) * unit, 0];
+      it.holder.scale.setScalar((px * unit) / it.obj.height);
+    });
+  }
+  let start = performance.now();
+  function frame(now) {
+    const t = (now - start) / 1000;
+    const rect = root.getBoundingClientRect();
+    // -1 as the section comes up from below, 1 as it leaves at the top
+    const p = clamp((window.innerHeight / 2 - (rect.top + rect.height / 2)) / ((window.innerHeight + rect.height) / 2), -1, 1);
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    items.forEach((it, i) => {
+      const intro = reduceMotion ? 1 : easeOut(clamp((t - it.delay) / 1.7));
+      const bob = reduceMotion ? 0 : Math.sin(t * 0.7 + i * 1.9) * 12 * amp;
+      const sway = reduceMotion ? 0 : Math.sin(t * 0.43 + i * 2.6) * 7 * amp;
+      const rise = reduceMotion ? 0 : p * 34 * amp * it.drift;
+      const look = pointer.x * 10 * amp * it.drift;
+      it.holder.position.set(it.at[0] + (sway + look) * unit, it.at[1] + (bob + rise - (1 - intro) * 260 * amp) * unit, it.at[2]);
+      it.holder.rotation.set(
+        it.lean + pointer.y * 0.08,
+        (reduceMotion ? 0.6 : t * it.spin) + i * 1.3 + (1 - intro) * 1.6,
+        it.tilt + (reduceMotion ? 0 : Math.sin(t * 0.5 + i) * 0.05)
+      );
+      // the object grows in as it rises
+      stage.burn(it, i, t, intro);
+    });
+    canvas.style.opacity = reduceMotion ? 1 : clamp(t / 0.5);
+    stage.render();
+  }
+  run(root, { resize, frame, onSeen: () => { start = performance.now(); } });
 }
 
 // build the models only once the section is about a screen away
 const near = new IntersectionObserver((entries) => entries.forEach((en) => {
   if (!en.isIntersecting) return;
   near.unobserve(en.target);
-  initHero(en.target);
+  if (en.target.__c3) return;
+  en.target.__c3 = true;
+  (en.target.dataset.candles === 'float' ? initFloat : initWindow)(en.target);
 }), { rootMargin: '120% 0px' });
-const watch = (root) => root.querySelectorAll('[data-noon-hero]').forEach((el) => near.observe(el));
+const watch = (root) => root.querySelectorAll('[data-candles]').forEach((el) => near.observe(el));
 watch(document);
 document.addEventListener('shopify:section:load', (e) => watch(e.target));
 

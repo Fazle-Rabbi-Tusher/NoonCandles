@@ -29,7 +29,7 @@
   </div>
 
   {%- if s.handle != blank -%}
-    <p class="text-center" style="margin-top: 28px">
+    <p class="reels__more">
       <a class="btn btn--outline btn--sm" href="{{ settings.social_instagram | default: '#' }}" target="_blank" rel="noopener">
         {% render 'icon', name: 'instagram' %}<span>{{ s.handle | escape }}</span>
       </a>
@@ -44,7 +44,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inside the studio" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "A peek at the pour" },
-    { "type": "text", "id": "handle", "label": "Instagram button text", "default": "@nooncandles" },
+    { "type": "text", "id": "handle", "label": "Instagram button text", "default": "Follow along" },
     { "type": "range", "id": "slide_width", "label": "Card width", "min": 200, "max": 360, "step": 10, "unit": "px", "default": 260 }
   ],
   "blocks": [

@@ -3,15 +3,15 @@
   assign cart_href = routes.cart_url
 -%}
 <div class="header-wrapper" data-header data-sticky="{{ section.settings.sticky }}">
-  <header class="header{% if section.settings.solid %} header--solid{% endif %}{% if section.settings.tab_label != blank %} header--tab{% endif %}">
+  <header class="header{% if section.settings.solid %} header--solid{% endif %}">
     <div class="page-width header__inner">
       <button class="icon-btn header__burger" type="button" data-open="MenuDrawer" aria-label="{{ 'header.menu' | t }}" aria-controls="MenuDrawer">
         {% render 'icon', name: 'menu' %}
       </button>
 
-      <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">
         {%- if settings.logo_image != blank -%}
-          {{ settings.logo_image | image_url: width: 600 | image_tag: alt: shop.name, loading: 'eager', widths: '200, 300, 400, 600' }}
+          {{ settings.logo_image | image_url: width: 600 | image_tag: alt: settings.brand_name, loading: 'eager', widths: '200, 300, 400, 600' }}
         {%- else -%}
           {% render 'logo', variant: section.settings.logo_variant %}
         {%- endif -%}
@@ -36,13 +36,6 @@
           {%- endfor -%}
         </ul>
       </nav>
-
-      {%- if section.settings.tab_label != blank -%}
-        <a class="header__tab" href="{{ section.settings.tab_link | default: routes.all_products_collection_url }}">
-          <b>{{ section.settings.tab_label | escape }}</b>
-          <span>{{ section.settings.tab_sub | escape }}</span>
-        </a>
-      {%- endif -%}
 
       <div class="header__icons">
         <button class="icon-btn" type="button" data-open="SearchModal" aria-label="{{ 'header.search' | t }}">
@@ -149,11 +142,7 @@
       ],
       "default": "always"
     },
-    { "type": "checkbox", "id": "solid", "label": "Solid background at top of page", "default": false },
-    { "type": "header", "content": "Hanging tab", "info": "Shown in the middle of the header on wide screens. Leave the label empty to hide it." },
-    { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Order" },
-    { "type": "text", "id": "tab_sub", "label": "Tab second line", "default": "Dessert candles" },
-    { "type": "url", "id": "tab_link", "label": "Tab link" }
+    { "type": "checkbox", "id": "solid", "label": "Solid background at top of page", "default": false }
   ],
   "enabled_on": { "groups": ["header"] }
 }

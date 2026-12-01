@@ -1,0 +1,28 @@
+{%- comment -%}
+  Every legal document the store has, as list items: first the policies from Settings → Policies, then
+  the legal pages. A page is left out once the same policy exists in Settings, so nothing shows twice.
+  Usage: {% render 'legal-links', current: page.url %}
+{%- endcomment -%}
+{%- for policy in shop.policies -%}
+  <li><a href="{{ policy.url }}"{% if current == policy.url %} aria-current="page"{% endif %}>{{ policy.title | escape }}</a></li>
+{%- endfor -%}
+{%- assign handles = 'terms-and-conditions,returns-and-refunds,shipping-and-delivery,cookie-policy,candle-safety,accessibility,legal-notice' | split: ',' -%}
+{%- for handle in handles -%}
+  {%- liquid
+    assign doc = pages[handle]
+    assign show = false
+    if doc.title != blank
+      assign show = true
+    endif
+    if handle == 'terms-and-conditions' and shop.terms_of_service.url != blank
+      assign show = false
+    elsif handle == 'returns-and-refunds' and shop.refund_policy.url != blank
+      assign show = false
+    elsif handle == 'shipping-and-delivery' and shop.shipping_policy.url != blank
+      assign show = false
+    endif
+  -%}
+  {%- if show -%}
+    <li><a href="{{ doc.url }}"{% if current == doc.url %} aria-current="page"{% endif %}>{{ doc.title | escape }}</a></li>
+  {%- endif -%}
+{%- endfor -%}

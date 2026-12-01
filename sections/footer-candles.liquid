@@ -1,0 +1,256 @@
+{%- comment -%}
+  Footer. A stage with Noon's candles in 3D passing through an oval window (assets/candles-3d.js),
+  then the directory: brand, socials, sign-up, shop, help, legal, payment and country.
+  Visuals: assets/footer.css
+  The file is named to sort before footer-group.json: Shopify syncs files in alphabetical order, and
+  a group's settings are dropped if its section is not there yet.
+{%- endcomment -%}
+{{ 'footer.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign stage = s.show_stage
+  if template.name == 'cart' or request.page_type contains 'customers'
+    assign stage = false
+  endif
+  assign signup = s.show_newsletter
+  if s.newsletter_hide_home and template.name == 'index'
+    assign signup = false
+  endif
+  assign brand = s.brand_name | default: shop.name
+-%}
+{%- capture socials -%}{% render 'social-links' %}{%- endcapture -%}
+{%- assign socials = socials | strip -%}
+
+<footer class="footer{% if stage %} footer--stage{% endif %}" style="--fs-mid: {{ s.mid }}; --fs-base: {{ s.base }}; --fs-card: {{ s.card }};">
+  {%- if stage -%}
+    <script type="module" src="{{ 'candles-3d.js' | asset_url }}"></script>
+    <div class="fs" data-candles="window">
+      <canvas class="fs__gl fs__gl--back" data-c3-back aria-hidden="true"></canvas>
+
+      <div class="fs__card" data-c3-card>
+        <svg class="fs__card-shape" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="fs-hole-{{ section.id }}">
+              <rect width="1000" height="400" fill="#fff"/>
+              <ellipse cx="500" cy="196" rx="392" ry="118" transform="rotate(-9 500 196)" fill="#000"/>
+            </mask>
+          </defs>
+          <rect width="1000" height="400" fill="currentColor" mask="url(#fs-hole-{{ section.id }})"/>
+        </svg>
+        {%- if s.tagline != blank -%}<p class="fs__tagline heavy">{{ s.tagline | escape | newline_to_br }}</p>{%- endif -%}
+        {%- if s.button_label != blank -%}
+          <a class="btn fs__btn" href="{{ s.button_link | default: routes.all_products_collection_url }}"><span>{{ s.button_label | escape }}</span></a>
+        {%- endif -%}
+      </div>
+
+      <canvas class="fs__gl fs__gl--front" data-c3-front aria-hidden="true"></canvas>
+
+      {%- if s.fallback_image != blank -%}
+        <div class="fs__fallback" aria-hidden="true">
+          {{ s.fallback_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+
+      <p class="fs__type heavy"><span>{{ s.line_1 | escape }}</span> <span>{{ s.line_2 | escape }}</span></p>
+    </div>
+  {%- endif -%}
+
+  <div class="footer__body page-width">
+    <div class="footer__top{% unless signup %} footer__top--wide{% endunless %}">
+      <div class="footer__brand">
+        <a class="footer__logo" href="{{ routes.root_url }}" aria-label="{{ brand | escape }}">{% render 'logo', variant: 'horizontal' %}</a>
+        {%- if s.about != blank -%}<p class="footer__about">{{ s.about | escape }}</p>{%- endif -%}
+      </div>
+
+      {%- if socials != blank -%}
+        <div class="footer__social">
+          <h2 class="footer__heading">{{ s.social_heading | escape }}</h2>
+          <ul class="social list-unstyled" role="list">{{ socials }}</ul>
+        </div>
+      {%- elsif request.design_mode -%}
+        <p class="footer__hint">Add your social links in Theme settings, under Social media, and they appear here.</p>
+      {%- endif -%}
+
+      {%- if signup -%}
+        <div class="footer__signup">
+          <h2 class="footer__heading">{{ s.newsletter_heading | escape }}</h2>
+          {%- form 'customer', id: 'FooterNewsletter', class: 'footer__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+            {%- else -%}
+              {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+              <div class="footer__field">
+                <input class="input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}" aria-label="{{ 'newsletter.placeholder' | t }}">
+                <button class="btn btn--matcha" type="submit"><span>{{ 'newsletter.button' | t }}</span></button>
+              </div>
+              {%- if s.newsletter_note != blank -%}<div class="footer__note">{{ s.newsletter_note }}</div>{%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__cols">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'shop' -%}
+            <nav class="footer__col" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+              <ul class="footer__links list-unstyled" role="list">
+                {%- if block.settings.all_label != blank -%}<li><a href="{{ routes.all_products_collection_url }}">{{ block.settings.all_label | escape }}</a></li>{%- endif -%}
+                {%- for collection in block.settings.collections -%}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{%- endfor -%}
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            </nav>
+          {%- when 'help' -%}
+            <nav class="footer__col" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+              <ul class="footer__links list-unstyled" role="list">
+                {%- if pages['contact'].title != blank -%}<li><a href="{{ pages['contact'].url }}">{{ block.settings.contact_label | escape }}</a></li>{%- endif -%}
+                {%- if pages['events'].title != blank -%}<li><a href="{{ pages['events'].url }}">{{ pages['events'].title | escape }}</a></li>{%- endif -%}
+                {%- if shop.customer_accounts_enabled -%}<li><a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ block.settings.account_label | escape }}</a></li>{%- endif -%}
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            </nav>
+          {%- when 'legal' -%}
+            <nav class="footer__col footer__col--legal" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+              <ul class="footer__links list-unstyled" role="list">
+                {%- render 'legal-links' -%}
+                {%- if block.settings.cookie_label != blank -%}<li hidden data-cookie-prefs><button type="button" class="footer__link-btn">{{ block.settings.cookie_label | escape }}</button></li>{%- endif -%}
+              </ul>
+            </nav>
+          {%- when 'menu' -%}
+            <nav class="footer__col" aria-label="{{ block.settings.heading | default: block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__heading">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
+              <ul class="footer__links list-unstyled" role="list">
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            </nav>
+          {%- when 'text' -%}
+            <div class="footer__col" {{ block.shopify_attributes }}>
+              <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+              <div class="footer__text rte">{{ block.settings.text }}</div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+      {%- if s.safety_text != blank -%}
+        <div class="footer__col footer__safety">
+          <h2 class="footer__heading">{{ s.safety_heading | escape }}</h2>
+          <p>{{ s.safety_text | escape }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ brand | escape }}. {{ 'footer.rights' | t }}</p>
+
+      {%- if s.show_localization and localization.available_countries.size > 1 -%}
+        {%- form 'localization', class: 'localization-form' -%}
+          <select class="select" name="country_code" data-localization-select aria-label="{{ 'footer.country' | t }}">
+            {%- for country in localization.available_countries -%}
+              <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+            {%- endfor -%}
+          </select>
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="payment-icons list-unstyled" role="list">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "3D candles" },
+    { "type": "checkbox", "id": "show_stage", "label": "Show the 3D candles", "info": "Never shown on the cart and account pages.", "default": true },
+    { "type": "text", "id": "line_1", "label": "Big word 1", "default": "All our" },
+    { "type": "text", "id": "line_2", "label": "Big word 2", "default": "Candles" },
+    { "type": "textarea", "id": "tagline", "label": "Line on the card", "default": "Sweet enough to eat.\nPlease don’t." },
+    { "type": "text", "id": "button_label", "label": "Button on the card", "default": "Shop candles" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "fallback_image", "label": "Fallback image", "info": "Shown only if a visitor’s browser can’t draw 3D." },
+    { "type": "header", "content": "Brand" },
+    { "type": "text", "id": "brand_name", "label": "Name in the copyright line", "default": "Noon Candles" },
+    { "type": "textarea", "id": "about", "label": "Short brand text", "default": "Handmade scented candles, candle gifts and dessert candles from Bahrain." },
+    { "type": "text", "id": "social_heading", "label": "Heading above the social links", "default": "Follow along", "info": "The links are in Theme settings, under Social media." },
+    { "type": "header", "content": "Sign-up" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show the sign-up form", "default": true },
+    { "type": "checkbox", "id": "newsletter_hide_home", "label": "Hide it on the home page", "info": "For when the home page has its own sign-up section.", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Join the glow list" },
+    { "type": "richtext", "id": "newsletter_note", "label": "Small print", "default": "<p>By joining you agree to our emails. You can unsubscribe at any time.</p>" },
+    { "type": "header", "content": "Safety note" },
+    { "type": "text", "id": "safety_heading", "label": "Heading", "default": "Please don’t eat them" },
+    { "type": "textarea", "id": "safety_text", "label": "Text", "default": "Every topping is wax. Keep candles away from children and pets, and never leave a flame unattended." },
+    { "type": "header", "content": "Bottom line" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country / currency selector", "default": true },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "mid", "label": "Behind the card", "default": "#F8EED5" },
+    { "type": "color", "id": "base", "label": "Footer", "default": "#4B0B19" },
+    { "type": "color", "id": "card", "label": "Card", "default": "#F0EDE6" }
+  ],
+  "blocks": [
+    {
+      "type": "shop",
+      "name": "Shop links",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "text", "id": "all_label", "label": "Link to every product", "default": "All candles" },
+        { "type": "collection_list", "id": "collections", "label": "Collections", "limit": 8 },
+        { "type": "link_list", "id": "menu", "label": "More links (menu)" }
+      ]
+    },
+    {
+      "type": "help",
+      "name": "Help links",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Links to the Contact page, the Events page and accounts when they exist." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Help" },
+        { "type": "text", "id": "contact_label", "label": "Contact link", "default": "Contact us" },
+        { "type": "text", "id": "account_label", "label": "Account link", "default": "Your account" },
+        { "type": "link_list", "id": "menu", "label": "More links (menu)" }
+      ]
+    },
+    {
+      "type": "legal",
+      "name": "Legal links",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Lists the policies set in Settings → Policies and the legal pages that have been published." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Legal" },
+        { "type": "text", "id": "cookie_label", "label": "Cookie preferences link", "default": "Cookie preferences", "info": "Shown only while Shopify’s cookie banner is on." }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Visit us" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell customers where you make your candles, or how to reach you.</p>" }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

@@ -3,27 +3,44 @@
   "name": "Footer group",
   "sections": {
     "footer": {
-      "type": "footer",
+      "type": "footer-candles",
       "blocks": {
-        "menu-shop": {
-          "type": "menu",
-          "settings": { "heading": "Shop", "menu": "main-menu" }
+        "shop": {
+          "type": "shop",
+          "settings": { "heading": "Shop", "all_label": "All candles", "collections": ["dessert-candles", "whipped-coupes", "bubble-jars"] }
         },
-        "menu-help": {
-          "type": "menu",
-          "settings": { "heading": "Help", "menu": "footer" }
+        "help": {
+          "type": "help",
+          "settings": { "heading": "Help", "contact_label": "Contact us", "account_label": "Your account", "menu": "footer" }
         },
-        "newsletter": {
-          "type": "newsletter",
-          "settings": { "heading": "Join the glow list" }
+        "legal": {
+          "type": "legal",
+          "settings": { "heading": "Legal", "cookie_label": "Cookie preferences" }
         }
       },
-      "block_order": ["menu-shop", "menu-help", "newsletter"],
+      "block_order": ["shop", "help", "legal"],
       "settings": {
-        "about": "Hand-poured candles, made in small batches. The flame is the dot of the ن — our little light for your home.",
+        "show_stage": true,
+        "line_1": "All our",
+        "line_2": "candles",
+        "tagline": "",
+        "button_label": "Shop candles",
+        "button_link": "shopify://collections/all",
+        "fallback_image": "shopify://shop_images/noon-bubble-jars-table.jpg",
+        "brand_name": "Noon Candles",
+        "about": "Handmade scented candles, candle gifts and dessert candles from Bahrain.",
+        "social_heading": "Follow along",
+        "show_newsletter": true,
+        "newsletter_hide_home": true,
+        "newsletter_heading": "Join the glow list",
+        "newsletter_note": "<p>By joining you agree to our emails. You can unsubscribe at any time.</p>",
+        "safety_heading": "Candle safety",
+        "safety_text": "Nothing on our candles is food. Keep them away from children and pets, and never leave a flame unattended.",
         "show_payment": true,
         "show_localization": true,
-        "show_giant_logo": true
+        "mid": "#F8EED5",
+        "base": "#4B0B19",
+        "card": "#F0EDE6"
       }
     }
   },

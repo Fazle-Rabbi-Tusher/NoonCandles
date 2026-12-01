@@ -1,0 +1,62 @@
+{
+  "note": "Ready to write into Shopify once the owner agrees. Titles leave room for ' – Noon Candles', which the theme adds.",
+  "collections": [
+    {
+      "create": true,
+      "title": "Dessert Candles",
+      "handle": "dessert-candles",
+      "rule": "product tag is 'coupe' or 'bubble-jar'",
+      "seo_title": "Dessert Candles That Look Like Food",
+      "seo_description": "Handmade dessert candles from Bahrain: whipped cream coupes with wax berries and layered matcha bubble jars. They look like food, and they’re all wax.",
+      "description": "<p>Candles that look like food: coupes piped like whipped cream, and bubble jars layered like a drink.</p>"
+    },
+    {
+      "handle": "whipped-coupes",
+      "seo_title": "Whipped Cream Candles in Coupe Glasses",
+      "seo_description": "Whipped cream candles piped into ribbed coupe glasses and topped with wax strawberries or raspberries. Handmade to order in Bahrain.",
+      "description": "<p>Wax piped like whipped cream into ribbed coupe glasses, with wax berries on top.</p>"
+    },
+    {
+      "handle": "bubble-jars",
+      "seo_title": "Bubble Jar Candles in Layered Colours",
+      "seo_description": "Bubble glass jar candles in layers of mango, strawberry and matcha coloured wax, each with a whipped top. Handmade to order in Bahrain.",
+      "description": "<p>Round bubble glass filled with layers of coloured wax, so every jar shows its stripes.</p>"
+    }
+  ],
+  "products": [
+    {
+      "handle": "strawberry-whipped-coupe",
+      "seo_title": "Strawberry Whipped Cream Candle",
+      "seo_description": "A strawberry whipped cream candle in a ribbed coupe glass: white wax piped into a rosette and topped with two wax strawberries. Handmade in Bahrain.",
+      "description": "<p>A strawberry whipped cream candle in a ribbed coupe glass. The white wax is piped into a rosette, then topped with two wax strawberries.</p><p>It makes a small centrepiece, lit or not.</p>"
+    },
+    {
+      "handle": "raspberry-whipped-coupe",
+      "seo_title": "Raspberry Whipped Cream Candle",
+      "seo_description": "A raspberry whipped cream candle: a tall swirl of piped wax dotted with wax raspberries, in a ribbed coupe glass. Handmade in Bahrain.",
+      "description": "<p>A tall swirl of piped wax, dotted with wax raspberries, in a ribbed coupe glass.</p><p>Set a row of them down the middle of a table, or give one on its own.</p>"
+    },
+    {
+      "handle": "mango-matcha-bubble-jar",
+      "seo_title": "Mango Matcha Candle in a Bubble Jar",
+      "seo_description": "A mango matcha candle in a bubble glass jar: layers of yellow and green wax, a whipped top and wax mango cubes. Handmade in Bahrain.",
+      "description": "<p>Mango-yellow and matcha-green wax, layered in a round bubble glass jar, with a whipped top and wax mango cubes.</p><p>The layers show through the glass, so it looks different from every side.</p>"
+    },
+    {
+      "handle": "strawberry-matcha-bubble-jar",
+      "seo_title": "Strawberry Matcha Candle in a Bubble Jar",
+      "seo_description": "A strawberry matcha candle in a bubble glass jar: pink, cream and green wax in layers, with a whipped top and a wax strawberry. Handmade in Bahrain.",
+      "description": "<p>Pink, cream and matcha-green wax in layers, like an iced latte, in a bubble glass jar. A whipped top and one wax strawberry finish it.</p>"
+    }
+  ],
+  "pages": [
+    { "handle": "contact", "seo_title": "Contact: Orders, Gifts and Candle Giveaways", "seo_description": "Write to Noon Candles in Bahrain about an order, a gift or candle giveaways for a wedding, a new baby, Ramadan or Eid." },
+    { "handle": "events", "seo_title": "Candle Events and Markets in Bahrain", "seo_description": "Where to see and buy Noon’s handmade candles in person: markets and events in Bahrain, with dates, places and times." }
+  ],
+  "menu_main": ["Home", "Shop (all candles)", "Dessert candles", "Events", "Contact"],
+  "photo_descriptions": {
+    "noon-dessert-table-full.jpg": "Handmade candles on a wooden table: coupes, bubble jars, scoops, strawberries, peonies and heart wax melts",
+    "noon-dessert-table-flatlay.jpg": "Candles shaped like strawberries, peonies and hearts beside ice-cream scoop candles and wax melts",
+    "noon-dessert-table-jars.jpg": "Bubble jar candles, ice-cream scoop candles, strawberry candles and heart wax melts on a table"
+  }
+}

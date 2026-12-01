@@ -1,0 +1,18 @@
+{%- comment -%}
+  When an event is, in words: "Saturday 12 December 2026, 7:00 PM to 10:00 PM", or
+  "12 December 2026, 4:00 PM to 13 December 2026, 9:00 PM" across days. Times are in the store's time zone.
+  Usage: {% render 'event-when', event: event %}
+{%- endcomment -%}
+{%- liquid
+  assign from = event.starts_at.value
+  assign to = event.ends_at.value
+  assign from_day = from | date: '%Y-%m-%d'
+  assign to_day = to | date: '%Y-%m-%d'
+-%}
+{%- if to == blank -%}
+  <time datetime="{{ from | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ from | date: '%A %-d %B %Y, %-I:%M %p' | replace: ' AM', '&nbsp;AM' | replace: ' PM', '&nbsp;PM' }}</time>
+{%- elsif from_day == to_day -%}
+  <time datetime="{{ from | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ from | date: '%A %-d %B %Y, %-I:%M %p' | replace: ' AM', '&nbsp;AM' | replace: ' PM', '&nbsp;PM' }}</time> to&nbsp;{{ to | date: '%-I:%M %p' | replace: ' AM', '&nbsp;AM' | replace: ' PM', '&nbsp;PM' }}
+{%- else -%}
+  <time datetime="{{ from | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ from | date: '%-d %B %Y, %-I:%M %p' | replace: ' AM', '&nbsp;AM' | replace: ' PM', '&nbsp;PM' }}</time> to <time datetime="{{ to | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ to | date: '%-d %B %Y, %-I:%M %p' | replace: ' AM', '&nbsp;AM' | replace: ' PM', '&nbsp;PM' }}</time>
+{%- endif -%}

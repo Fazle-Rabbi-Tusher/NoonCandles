@@ -17,7 +17,10 @@
       "badge_new_tag": "new",
       "cart_type": "drawer",
       "cart_show_note": true,
-      "free_shipping_threshold": 0
+      "free_shipping_threshold": 0,
+      "share_image": "shopify://shop_images/noon-dessert-table-wide.jpg",
+      "social_instagram": "https://www.instagram.com/nadafatima_art",
+      "social_tiktok": "https://www.tiktok.com/@nadafatima_art"
     }
   }
 }

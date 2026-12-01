@@ -1,0 +1,53 @@
+{%- comment -%} Questions and answers. Each one opens on its own, with or without JavaScript. Visuals: assets/faq.css {%- endcomment -%}
+{%- assign s = section.settings -%}
+{{ 'faq.css' | asset_url | stylesheet_tag }}
+<section class="section faq{% if s.background == 'cream' %} section--cream{% endif %}">
+  <div class="page-width faq__grid">
+    <div class="faq__head">
+      {%- if s.eyebrow != blank -%}<span class="eyebrow" data-reveal>{{ s.eyebrow | escape }}</span>{%- endif -%}
+      <h2 data-reveal>{{ s.heading }}</h2>
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank -%}
+          <details class="faq__item" {{ block.shopify_attributes }}>
+            <summary><h3 class="faq__q">{{ block.settings.question | escape }}</h3><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="rte faq__a">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "Questions" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions about <em>our candles</em>" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "cream", "label": "Whipped Cream" }
+      ],
+      "default": "none"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Questions" }]
+}
+{% endschema %}

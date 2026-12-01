@@ -17,15 +17,15 @@
         "msg-1": {
           "type": "announcement",
           "settings": {
-            "highlight": "Hand-poured",
-            "text": "Small batches, made to order"
+            "highlight": "Made to order",
+            "text": "Allow a few days before we send it"
           }
         },
         "msg-2": {
           "type": "announcement",
           "settings": {
             "highlight": "Gift-ready",
-            "text": "Every order wrapped with care"
+            "text": "Every order comes wrapped"
           }
         }
       },
@@ -43,10 +43,7 @@
         "logo_variant": "horizontal",
         "menu": "main-menu",
         "sticky": "always",
-        "solid": false,
-        "tab_label": "Order",
-        "tab_sub": "Dessert candles",
-        "tab_link": "shopify://collections/all"
+        "solid": false
       }
     }
   },

@@ -8,6 +8,19 @@
     "theme_support_url": "https://github.com/Fazle-Rabbi-Tusher/NoonCandles"
   },
   {
+    "name": "Search engines & sharing",
+    "settings": [
+      { "type": "paragraph", "content": "Used in Google and when a link is shared. A title or description you set on a product, collection or page, or under Online Store → Preferences, always wins over these." },
+      { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Noon Candles", "info": "Ends every page title. Empty: the store name." },
+      { "type": "text", "id": "home_title", "label": "Home page title", "default": "Handmade Scented Candles in Bahrain | Noon Candles", "info": "About 60 letters show in Google." },
+      { "type": "textarea", "id": "home_description", "label": "Home page description", "default": "Handmade scented candles from Bahrain: jars, floral tins, flowers, wax melts, candle gifts, and dessert candles that look good enough to eat.", "info": "About 155 letters show in Google." },
+      { "type": "text", "id": "catalog_heading", "label": "All candles: heading", "default": "All candles" },
+      { "type": "text", "id": "catalog_title", "label": "All candles: title", "default": "Shop Scented Candles and Candle Gifts Online" },
+      { "type": "textarea", "id": "catalog_description", "label": "All candles: description", "default": "Handmade candles, made to order in Bahrain: whipped cream coupes, layered bubble jars and dessert candles, wrapped ready to give." },
+      { "type": "image_picker", "id": "share_image", "label": "Picture for shared links", "info": "Used when a page has no picture of its own. 1200 × 630 works best." }
+    ]
+  },
+  {
     "name": "Brand colours",
     "settings": [
       {
@@ -126,7 +139,10 @@
       { "type": "text", "id": "social_instagram", "label": "Instagram", "placeholder": "https://instagram.com/nooncandles" },
       { "type": "text", "id": "social_tiktok", "label": "TikTok", "placeholder": "https://tiktok.com/@nooncandles" },
       { "type": "text", "id": "social_facebook", "label": "Facebook", "placeholder": "https://facebook.com/nooncandles" },
-      { "type": "text", "id": "social_pinterest", "label": "Pinterest", "placeholder": "https://pinterest.com/nooncandles" }
+      { "type": "text", "id": "social_whatsapp", "label": "WhatsApp", "placeholder": "https://wa.me/973XXXXXXXX" },
+      { "type": "text", "id": "social_snapchat", "label": "Snapchat", "placeholder": "https://snapchat.com/add/nooncandles" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest", "placeholder": "https://pinterest.com/nooncandles" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube", "placeholder": "https://youtube.com/@nooncandles" }
     ]
   }
 ]
