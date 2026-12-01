@@ -55,7 +55,7 @@ They show in the Events section on the home page (`sections/events.liquid`), on 
 
 ## Text sizes
 
-Every text size is one of six, set at the top of `assets/base.css` (`--t-h` for headings, `--t-sub`, `--t-body`, `--t-nav`, `--t-small`, `--t-num`). They match the phone screenshot the owner picked as the reference. Only the hero's name is set apart, in `assets/home-sky.css`. Fields stay at 16px on phones, because iPhones zoom the page in on anything smaller.
+Every text size is one of six, set at the top of `assets/base.css` (`--t-h` for headings, `--t-sub`, `--t-body`, `--t-nav`, `--t-small`, `--t-num`). Text matches the phone screenshot the owner picked as the reference; headings are 30px. Only the hero's name is set apart, in `assets/home-sky.css`. Fields stay at 16px on phones, because iPhones zoom the page in on anything smaller.
 
 ## 3D candles
 

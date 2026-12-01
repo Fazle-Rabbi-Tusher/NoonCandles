@@ -15,9 +15,9 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
 .sky {
   --line-h: clamp(46px, 3.8vw, 58px);
   position: relative;
-  height: 176vh;
-  height: 176svh;
-  min-height: 1090px;
+  height: 200vh;
+  height: 200svh;
+  min-height: 1240px;
   overflow: hidden;
   isolation: isolate;
   background: var(--sky-bg, #f8ecd5);
@@ -25,18 +25,18 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
 }
 .sky__bg { position: absolute; inset: -6% 0; z-index: -2; will-change: transform; }
 .sky__bg img { width: 100%; height: 100%; object-fit: cover; }
-.sky__head { position: absolute; left: 0; right: 0; top: max(calc(var(--header-h) + 66px), 16vh); z-index: 1; will-change: transform; }
+.sky__head { position: absolute; left: 0; right: 0; top: max(calc(var(--header-h) + 3vh), 15vh); z-index: 1; will-change: transform; }
 .sky__title {
   margin: 0;
   text-align: center;
-  font-size: clamp(64px, min(6.6vw, 11svh), 132px);
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  font-size: clamp(120px, min(20vw, 31svh), 400px);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
   color: inherit;
   text-wrap: nowrap;
 }
 .sky__row { display: block; }
-.sky__sides { position: absolute; left: 0; right: 0; bottom: calc(100% + 16px); display: flex; justify-content: center; gap: 2.4em; padding: 0 var(--gutter); }
+.sky__sides { display: flex; justify-content: space-between; width: min(90vw, 168svh); margin: 1.4vh auto 0; }
 .sky__sides p { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-nav); line-height: 1.2; letter-spacing: 0; }
 .sky > .bubbles { z-index: 2; }
 .sky__cup {
@@ -171,7 +171,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   /* One middle line for the whole first screen. --t is the size of the name and --cup-w the width of the photo;
      everything below them follows. The glass sits at 56% of its own picture, so it is hung from there. */
   .sky {
-    --t: min(12.4vw, 17svh);
+    --t: min(22vw, 27svh);
     --cup-w: min(90vw, 78svh);
     --head-top: calc(var(--header-h) + 48px);
     --cup-top: calc(var(--head-top) + var(--t) * 1.47);
@@ -180,8 +180,8 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
     padding-top: calc(var(--cup-top) + var(--cup-w) * 1.16);
   }
   .sky__head { top: var(--head-top); }
-  .sky__title { font-size: var(--t); line-height: 0.92; letter-spacing: -0.01em; }
-  .sky__sides { bottom: calc(100% + 12px); gap: 1.6em; }
+  .sky__title { font-size: var(--t); line-height: 0.86; letter-spacing: -0.02em; }
+  .sky__sides { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); width: auto; margin: 0; padding: 0 var(--gutter); }
   .sky__sides p { font-family: var(--font-display); font-weight: 600; font-size: var(--t-nav); white-space: nowrap; }
   .sky__cup { top: var(--cup-top); bottom: auto; height: auto; min-height: 0; width: var(--cup-w); }
   .sky__cup--held { --cup-axis: 55.8%; }
@@ -193,7 +193,7 @@ main > .sky-section:first-child .sky { margin-top: calc(-1 * var(--header-h)); }
   .sky__col--end .btn { width: 100%; }
 }
 @media (min-width: 750px) and (max-width: 989px) {
-  .sky { --t: min(9vw, 17svh); --cup-w: min(72vw, max(60svh, 320px)); --head-top: calc(var(--header-h) + 72px); }
+  .sky { --t: min(20vw, 27svh); --cup-w: min(72vw, max(60svh, 320px)); --head-top: calc(var(--header-h) + 72px); }
 
   .sky__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
   .sky__card { grid-column: 1 / -1; aspect-ratio: 3.2; }

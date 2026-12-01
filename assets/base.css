@@ -4,11 +4,11 @@
    ========================================================================== */
 
 /* ---------- Type scale ----------
-   Matched to the phone screenshot the owner chose as the reference: capitals 15px tall in headings
-   and 9px in the text. Every font-size in the theme is one of these, so one line here changes it
-   everywhere. The hero's name (.sky__title) is the only size set apart. */
+   Text is matched to the phone screenshot the owner chose as the reference (capitals 9px tall);
+   headings are the 30px the owner asked for. Every font-size in the theme is one of these, so one
+   line here changes it everywhere. The hero's name (.sky__title) is the only size set apart. */
 :root {
-  --t-h: 1.3125rem;    /* 21px: headings */
+  --t-h: 1.875rem;     /* 30px: headings, on every screen */
   --t-sub: 0.9375rem;  /* 15px: small headings, card titles */
   --t-body: 0.8125rem; /* 13px: reading text, buttons, links */
   --t-nav: 0.75rem;    /* 12px: menu, small lines above headings */
@@ -16,7 +16,7 @@
   --t-num: 1.75rem;    /* 28px: the day in an event date */
 }
 @media (min-width: 990px) {
-  :root { --t-h: 1.4375rem; --t-sub: 1rem; --t-body: 0.875rem; --t-nav: 0.8125rem; }
+  :root { --t-sub: 1rem; --t-body: 0.875rem; --t-nav: 0.8125rem; }
 }
 
 /* ---------- Reset ---------- */
