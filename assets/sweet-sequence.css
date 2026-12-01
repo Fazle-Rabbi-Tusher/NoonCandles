@@ -31,9 +31,9 @@
 .sq__glass-circle img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12) rotate(-8deg); }
 .sq__facts { position: absolute; right: var(--gutter); top: 34%; width: min(380px, 28vw); margin: 0; color: var(--c-cream); z-index: 2; }
 .sq__facts div { padding: 22px 0; border-top: 1px solid rgba(var(--c-cream-rgb), 0.2); }
-.sq__facts dt { font-size: 0.95rem; color: rgba(var(--c-cream-rgb), 0.8); }
-.sq__facts dd { margin: 8px 0 0; font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.01em; }
-.sq__intro { position: absolute; left: var(--gutter); bottom: 9vh; z-index: 2; max-width: 16ch; font-family: var(--font-heavy); font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.15; color: var(--c-cream); }
+.sq__facts dt { font-size: var(--t-body); color: rgba(var(--c-cream-rgb), 0.8); }
+.sq__facts dd { margin: 8px 0 0; font-size: var(--t-sub); letter-spacing: 0; }
+.sq__intro { position: absolute; left: var(--gutter); bottom: 9vh; z-index: 2; max-width: 16ch; font-family: var(--font-heavy); font-size: var(--t-sub); line-height: 1.25; color: var(--c-cream); }
 
 /* 2 · light panel (clipped from the bottom up) */
 .sq__light { position: absolute; inset: 0; z-index: 3; background: var(--sq-light); clip-path: inset(100% 0 0 0); }
@@ -69,7 +69,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
-  font-size: 0.75rem;
+  font-size: var(--t-small);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -90,34 +90,34 @@
   text-align: center;
   font-family: var(--font-heavy);
   font-weight: 400;
-  font-size: clamp(2.8rem, 7.6vw, 8.2rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: var(--t-h);
+  line-height: 1.25;
+  letter-spacing: 0;
   color: var(--c-cherry);
   opacity: 0;
   z-index: 20;
 }
-.sq__words { position: absolute; right: var(--gutter); bottom: 8vh; margin: 0; font-family: var(--font-heavy); font-size: clamp(1.5rem, 2.8vw, 2.7rem); letter-spacing: 0; color: var(--c-cherry); opacity: 0; }
+.sq__words { position: absolute; right: var(--gutter); bottom: 8vh; margin: 0; font-family: var(--font-heavy); font-size: var(--t-sub); letter-spacing: 0; color: var(--c-cherry); opacity: 0; }
 .sq__words span { opacity: 0.18; transition: opacity 0.25s; }
 .sq__words span.is-on { opacity: 1; }
 
 /* 5 · statement */
 .sq__promise { position: absolute; left: 53%; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4vw; align-items: start; opacity: 0; }
-.sq__label { margin: 0; white-space: nowrap; font-family: var(--font-heavy); font-size: clamp(1.6rem, 2.4vw, 2.4rem); line-height: 1.05; }
-.sq__statement { margin: 0; font-family: var(--font-heavy); font-size: clamp(1.3rem, 2.1vw, 2.2rem); line-height: 1.2; letter-spacing: 0; }
+.sq__label { margin: 0; white-space: nowrap; font-family: var(--font-heavy); font-size: var(--t-sub); line-height: 1.25; }
+.sq__statement { margin: 0; font-family: var(--font-heavy); font-size: var(--t-sub); line-height: 1.25; letter-spacing: 0; }
 .sq__end { position: absolute; left: 66%; bottom: 8vh; display: grid; gap: 16px; justify-items: start; opacity: 0; }
 .sq__end > .icon-spark { width: 56px; height: 56px; color: var(--c-matcha-deep); animation: spark-twinkle 4s ease-in-out infinite; }
-.sq__end p { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+.sq__end p { margin: 0; font-size: var(--t-body); line-height: 1.5; }
 
 @media (max-width: 899px) {
   .sq__facts { left: var(--gutter); right: var(--gutter); top: auto; bottom: 6vh; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .sq__facts div { padding: 12px 0; }
-  .sq__facts dd { font-size: 1.15rem; }
+  .sq__facts dd { font-size: var(--t-body); }
   .sq__intro { display: none; }
-  .sq__big { top: 62%; font-size: clamp(2.4rem, 10.6vw, 3.8rem); }
-  .sq__words { left: var(--gutter); right: var(--gutter); bottom: 6vh; font-size: 1.4rem; }
+  .sq__big { top: 62%; font-size: var(--t-h); }
+  .sq__words { left: var(--gutter); right: var(--gutter); bottom: 6vh; font-size: var(--t-sub); }
   .sq__promise { left: var(--gutter); top: auto; bottom: 18vh; transform: none; grid-template-columns: 1fr; gap: 10px; }
-  .sq__statement { font-size: 1.35rem; }
+  .sq__statement { font-size: var(--t-sub); }
   .sq__end { left: var(--gutter); bottom: 4vh; grid-auto-flow: column; align-items: center; }
   .sq__end > .icon-spark { width: 30px; height: 30px; }
   .sq__end .btn { display: none; }

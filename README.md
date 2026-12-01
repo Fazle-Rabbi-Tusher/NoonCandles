@@ -53,6 +53,10 @@ Events are edited in the admin: **Content → Metaobjects → Event**. The defin
 
 They show in the Events section on the home page (`sections/events.liquid`), on the Events page (`templates/page.events.json`) and on each event's own page (`/pages/event/…`, `templates/metaobject/event.json`). Times are in the store's time zone.
 
+## Text sizes
+
+Every text size is one of six, set at the top of `assets/base.css` (`--t-h` for headings, `--t-sub`, `--t-body`, `--t-nav`, `--t-small`, `--t-num`). They match the phone screenshot the owner picked as the reference. Only the hero's name is set apart, in `assets/home-sky.css`. Fields stay at 16px on phones, because iPhones zoom the page in on anything smaller.
+
 ## 3D candles
 
 `assets/candles-3d.js` (three.js from jsDelivr) draws Noon's candles in three places: beside the photo in the big statement, round the photo grid's headline, and passing through the oval in the footer. They are still under reduced motion, stop off screen, and fall back when the browser has no WebGL.

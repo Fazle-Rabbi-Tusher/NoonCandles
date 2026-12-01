@@ -20,7 +20,7 @@
           {%- if form.errors -%}
             <p class="form-message form-message--error" style="background: var(--c-cream)">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
           {%- endif -%}
-          {%- if s.small != blank -%}<p class="muted" style="color: rgba(var(--c-white-rgb), .6); font-size: .82rem">{{ s.small | escape }}</p>{%- endif -%}
+          {%- if s.small != blank -%}<p class="muted" style="color: rgba(var(--c-white-rgb), .6); font-size: var(--t-small)">{{ s.small | escape }}</p>{%- endif -%}
         {%- endif -%}
       {%- endform -%}
     </div>

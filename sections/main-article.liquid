@@ -20,7 +20,7 @@
           {%- for comment in article.comments -%}
             <div class="comment">
               <div class="rte">{{ comment.content }}</div>
-              <p class="muted" style="font-size: .85rem; margin-top: 8px">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
+              <p class="muted" style="font-size: var(--t-nav); margin-top: 8px">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
             </div>
           {%- endfor -%}
           {% render 'pagination', paginate: paginate %}

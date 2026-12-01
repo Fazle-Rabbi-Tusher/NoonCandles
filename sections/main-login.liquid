@@ -17,7 +17,7 @@
             <span class="field__label">{{ 'customer.fields.password' | t }}</span>
             <input class="input" type="password" name="customer[password]" autocomplete="current-password" required>
           </label>
-          <a href="#recover" class="muted" style="font-size: .9rem">{{ 'customer.login.forgot' | t }}</a>
+          <a href="#recover" class="muted" style="font-size: var(--t-nav)">{{ 'customer.login.forgot' | t }}</a>
         {%- endif -%}
         <button class="btn btn--block" type="submit"><span>{{ 'customer.login.submit' | t }}</span></button>
         <p class="text-center muted">{{ 'customer.login.new_html' | t: link: routes.account_register_url }}</p>

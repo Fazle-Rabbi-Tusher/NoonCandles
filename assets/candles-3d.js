@@ -748,8 +748,8 @@ const FIELD = [
   { make: heartPeony('peach'), x: 0.87, y: 0.75, w: 0.17, m: { x: 0.79, y: 0.805, w: 0.27 }, tilt: -0.14, lean: 1.15, sway: 0.4, drift: 1.2, delay: 0.15 },
   { make: heartPeony('lavender'), x: 0.145, y: 0.13, w: 0.115, m: { x: 0.13, y: 0.075, w: 0.17 }, tilt: 0.2, lean: 1.15, sway: 0.5, drift: 1.2, delay: 0.3 },
   { make: roundPeony('lavender'), x: 0.86, y: 0.13, w: 0.125, m: { x: 0.87, y: 0.075, w: 0.17 }, tilt: -0.2, lean: 0.95, spin: -0.15, drift: 1.2, delay: 0.38 },
-  { make: strawberryCandle, x: 0.345, y: 0.63, w: 0.058, m: { x: 0.495, y: 0.82, w: 0.11 }, tilt: -0.24, lean: 0.2, spin: 0.3, drift: 1.8, delay: 0.45 },
-  { make: strawberryCandle, x: 0.655, y: 0.635, w: 0.048, m: null, tilt: 0.3, lean: 0.16, spin: -0.34, drift: 2, delay: 0.5 }
+  { make: strawberryCandle, x: 0.345, y: 0.575, w: 0.058, m: { x: 0.495, y: 0.82, w: 0.11 }, tilt: -0.24, lean: 0.2, spin: 0.3, drift: 1.8, delay: 0.45 },
+  { make: strawberryCandle, x: 0.655, y: 0.58, w: 0.048, m: null, tilt: 0.3, lean: 0.16, spin: -0.34, drift: 2, delay: 0.5 }
 ];
 
 // Candles on one see-through canvas: "float" hangs them round a photo, "field" spreads them over the canvas

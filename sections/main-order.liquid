@@ -23,7 +23,7 @@
               <td data-label="{{ 'customer.order.product' | t }}">
                 {{ line_item.title | link_to: line_item.product.url }}
                 {%- if line_item.fulfillment -%}
-                  <div class="muted" style="font-size: .85rem">
+                  <div class="muted" style="font-size: var(--t-nav)">
                     {{ 'customer.order.fulfilled' | t: date: line_item.fulfillment.created_at }}
                     {%- if line_item.fulfillment.tracking_url %} · <a href="{{ line_item.fulfillment.tracking_url }}">{{ 'customer.order.track' | t }}</a>{% endif -%}
                   </div>

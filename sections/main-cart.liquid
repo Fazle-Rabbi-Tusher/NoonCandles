@@ -13,7 +13,7 @@
 
         <aside class="cart-page__summary">
           {%- for discount in cart.cart_level_discount_applications -%}
-            <div class="cart-totals" style="font-size: .95rem; font-weight: 500">
+            <div class="cart-totals" style="font-size: var(--t-body); font-weight: 500">
               <span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span>
             </div>
           {%- endfor -%}

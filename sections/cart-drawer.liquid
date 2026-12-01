@@ -7,7 +7,7 @@
       <div class="drawer__header">
         <h2 id="CartDrawerTitle" class="h3">
           {{ 'cart.title' | t }}
-          {%- if cart.item_count > 0 %} <sup class="muted" style="font-size: .55em">{{ cart.item_count }}</sup>{% endif %}
+          {%- if cart.item_count > 0 %} <sup class="muted" style="font-size: var(--t-small)">{{ cart.item_count }}</sup>{% endif %}
         </h2>
         <button class="icon-btn" type="button" data-close aria-label="{{ 'general.close' | t }}">
           {% render 'icon', name: 'close' %}
@@ -40,7 +40,7 @@
       {%- if cart.item_count > 0 -%}
         <div class="drawer__footer">
           {%- for discount in cart.cart_level_discount_applications -%}
-            <div class="cart-totals" style="font-size: .9rem; font-weight: 500">
+            <div class="cart-totals" style="font-size: var(--t-body); font-weight: 500">
               <span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span>
             </div>
           {%- endfor -%}
